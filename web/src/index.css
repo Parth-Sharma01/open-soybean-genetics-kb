@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page-bg: #eef2e8;
+  --panel-bg: #faf9f4;
+  --surface: #ffffff;
+  --surface-soft: #f3f6ee;
+  --nav-bg: #fbfaf5;
+  --text-primary: #123722;
+  --text-secondary: #395543;
+  --text-muted: #617767;
+  --forest: #17452b;
+  --forest-hover: #0f321e;
+  --botanical: #2e7d4f;
+  --badge-bg: #e3efe3;
+  --badge-text: #1c5734;
+  --oa-bg: #e8f3dc;
+  --oa-text: #2a6321;
+  --border: #d2ddcf;
+  --border-strong: #b6c8b2;
+  --stat-glass: rgba(246, 249, 241, 0.88);
+  --table-head: #f2f5ec;
+  --table-hover: #f7faf3;
+  --link: #1f5f8b;
+  --shadow-panel: 0 6px 22px -6px rgba(18, 55, 34, 0.12);
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-bg: #0c1b13;
+  --panel-bg: #12261b;
+  --surface: #162e21;
+  --surface-soft: #1b3828;
+  --nav-bg: #102319;
+  --text-primary: #ecf4ee;
+  --text-secondary: #b9cfc0;
+  --text-muted: #8aa694;
+  --forest: #2b7a4b;
+  --forest-hover: #21613b;
+  --botanical: #5cc185;
+  --badge-bg: #1e422e;
+  --badge-text: #a5e6bc;
+  --oa-bg: #214424;
+  --oa-text: #a7e49d;
+  --border: #284936;
+  --border-strong: #376148;
+  --stat-glass: rgba(18, 38, 27, 0.88);
+  --table-head: #193426;
+  --table-hover: #1d3b2b;
+  --link: #7ac0eb;
+  --shadow-panel: 0 8px 26px -6px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-heading {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+}
+
+.panel-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
+.botanical-bg {
+  background-image: linear-gradient(
+      to right,
+      var(--panel-bg) 0%,
+      var(--panel-bg) 42%,
+      rgba(250, 249, 244, 0.55) 72%,
+      rgba(250, 249, 244, 0.18) 100%
+    ),
+    url("/soybean-bg.jpg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+html.dark .botanical-bg {
+  background-image: linear-gradient(
+      to right,
+      var(--panel-bg) 0%,
+      var(--panel-bg) 45%,
+      rgba(18, 38, 27, 0.72) 78%,
+      rgba(18, 38, 27, 0.48) 100%
+    ),
+    url("/soybean-bg.jpg");
+}
