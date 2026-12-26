@@ -18,6 +18,40 @@ export interface VerificationEvidence {
   notes?: string[];
 }
 
+export interface SoyQtlDbMatch {
+  indexed: boolean;
+  soyqtldb_id?: string | null;
+  records: number;
+  record_types?: string | null;
+  url?: string | null;
+  checked_at?: string;
+}
+
+export interface RejectedLiteraturePaper {
+  id: string;
+  title: string;
+  authors: string[];
+  year: number | null;
+  journal: string;
+  doi: string | null;
+  pmid: string | null;
+  source_url: string | null;
+  verification_status: 'REJECTED';
+  reason: string;
+  checked_at?: string;
+}
+
+export interface AuditSummary {
+  checked_at: string;
+  soyqtldb_publications_total: number;
+  verified_literature_total: number;
+  verified_indexed_in_soyqtldb: number;
+  verified_new_not_in_soyqtldb: number;
+  pending_review_total: number;
+  pending_indexed_in_soyqtldb: number;
+  rejected_total: number;
+}
+
 export interface LiteraturePaper {
   id: string;
   title: string;
@@ -41,6 +75,7 @@ export interface LiteraturePaper {
   verification_status?: VerificationStatus;
   last_verified?: string | null;
   evidence?: VerificationEvidence | null;
+  soyqtldb_match?: SoyQtlDbMatch | null;
 }
 
 export interface QTLRecord {
@@ -57,15 +92,20 @@ export interface QTLRecord {
   population: string;
   parents: string;
   environment: string;
+  method?: string;
   genome_build: string;
+  placement?: string;
   published_position?: string;
   candidate_gene?: string | null;
   reference?: string;
   year?: number | null;
   doi: string;
+  crossref_verified?: boolean;
+  crossref_title?: string;
   source_database?: string;
   source_file?: string;
   source_url?: string;
+  evidence?: string | null;
   verification_status?: VerificationStatus;
   last_verified?: string;
 }
@@ -80,18 +120,25 @@ export interface GWASRecord {
   end_pos?: number | null;
   p_value: number | null;
   minus_log10_p: number | null;
+  r2_percent?: number | null;
   maf: number | null;
   effect_size: number | null;
   candidate_genes: string | null;
-  panel_size: number | null;
+  panel_size: string | number | null;
+  method?: string;
+  environment?: string;
   genome_build: string;
+  placement?: string;
   published_position?: string;
   reference?: string;
   year?: number | null;
   doi: string;
+  crossref_verified?: boolean;
+  crossref_title?: string;
   source_database?: string;
   source_file?: string;
   source_url?: string;
+  evidence?: string | null;
   verification_status?: VerificationStatus;
   last_verified?: string;
 }

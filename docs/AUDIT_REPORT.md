@@ -1,63 +1,55 @@
-# Complete Audit Report — Open Soybean Genetics Knowledge Base
+# Scientific Audit & Curation Report
 
-**Audit Date:** 2026-12-26  
-**Branch:** `dev/scientific-curation`  
-**Verification APIs Used:** NCBI PubMed E-utilities (`efetch` XML), Crossref REST API (`/works/{doi}`), Europe PMC REST API  
-**Machine-readable evidence:** `data/audit/literature_audit_76.json`, `data/audit/qtl_gwas_doi_audit.json`, `data/audit/openalex_128_summary.json`, `data/audit/audit_log.json`
-
----
-
-## 1. Summary of Legacy Datasets Audited
-
-| Dataset | Source Commit | Records Audited | Finding | Action Taken |
-| :--- | :--- | ---: | :--- | :--- |
-| OpenAlex Literature (live on `4f1ebc9a`) | `6cdf169` | 128 | **102 / 128 (79.7%)** did not mention soybean / *Glycine max* / *Glycine soja* in title; year range **1968–2024** (**0 papers from 2025–2026**). | Replaced (historical summary saved in `data/audit/openalex_128_summary.json`). |
-| PubMed Literature (superset of `HEAD`'s 73) | `541256d` | 76 | **68 `VERIFIED`**, **5 `REQUIRES REVIEW`**, **3 `REJECTED`** under strict PubMed + Crossref + relevance rules. | 68 published in `data/literature.json`; 5 queued in `data/review_queue.json`; 3 archived in `data/audit/rejected_records.json`. |
-| Legacy `qtl.csv` (22) & `gwas.csv` (22) | `HEAD` | 44 rows (30 unique DOIs) | **12 DOIs returned HTTP 404**; **16 DOIs resolved to unrelated non-soybean papers** (e.g., human hematopoiesis, wild mice, durum wheat, *Euglena gracilis*); only **2 DOIs** mentioned soybean in Crossref title (numeric LOD/R²/position/p-value values unverified). | **All 44 rows quarantined** to `data/audit/rejected_legacy_qtl_gwas/`. Public `qtl.json`/`gwas.json` cleared (`[]`); UI now links to Lohani Lab's authoritative `SoybeanQTLdb v1.0`. |
+**Database:** Open Soybean Genetics Knowledge Base (*Glycine max*)  
+**Last Updated:** 2026-12-26  
+**Supervisor:** Dr. Neeta Lohani, Thapar Institute of Engineering & Technology  
+**Policy:** Zero-Hallucination Protocol (PubMed + Europe PMC + Crossref verification; strict Null Rule; read-only sync with `SoybeanQTLdb v1.0`).
 
 ---
 
-## 2. Rejected PubMed Records (from 76-record audit)
+## 1. Current Verified Inventory
 
-| PMID | Title (truncated) | Reason |
-| :--- | :--- | :--- |
-| `pmid:42697802` | Corrigendum to "Dietary soybean or seaweed (*Kappaphycus* sp.) modulates taste-related gene..." | Off-target dietary corrigendum; abstract missing in PubMed XML. |
-| `pmid:42945839` | Evaluation of soybean meal bioactive peptides and Spirulina powder as antibiotic alternatives on broiler... | Off-target poultry/broiler animal feed study. |
-| `pmid:42703793` | Adaptation to Plant Defence in an Agricultural Insect Pest: Integrating Genome Scans... | Off-target insect pest study, not soybean genetics. |
-
----
-
-## 3. Records Routed to Human Review Queue (from 76-record audit)
-
-Exact records and automated verification notes are preserved in `data/review_queue.json`:
-- `pmid:42966084`: *Quorum sensing-mediated rhizosphere engineering: Synthetic microbial consortia...* (tangential microbial/rhizosphere engineering review; 2026-10-28 epub vs. 2027 issue).
-- `pmid:43091952`: *Special Issue: "Molecular Biology of Soybean".* (editorial notice, not a primary research study).
-- `pmid:43176335`: *C1-2i Subclass ZAT Gene Family...* (soybean not in title; requires human relevance check).
-- `pmid:42796907`: *MED Gene Family in Brassica napus...* (non-soybean primary organism).
-- `pmid:43012680`: *Online Multimodal HILIC-ESI-HRMS/ICP-MS/MS Speciation...* (analytical nanoparticle chemistry study; flagged by `\bnanoparticle` filter).
+| Dataset | Count | Verification Status | Coverage |
+| :--- | ---: | :--- | :--- |
+| **Verified Literature (`data/literature.json`)** | **114** | `VERIFIED` (PubMed XML + Crossref title match ≥ 0.72) | 2026 online (incl. Ahead of Print 2027 issues labeled) |
+| **Pending Cross-Check (`data/review_queue.json`)** | **26** | `REQUIRES REVIEW` / `PARTIALLY VERIFIED` (held off public archive) | Displayed transparently in dedicated Review tab |
+| **Rejected Audit Log (`data/audit/rejected_records.json`)** | **11** | `REJECTED` (off-target / non-soybean / corrigenda) | Preserved for full auditability |
+| **QTL Preview (`data/qtl.json`, `data/qtl.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 37, 2026: 10), **Gm01–Gm20** (20/20) |
+| **GWAS Preview (`data/gwas.json`, `data/gwas.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 26, 2026: 21), **Gm01–Gm20** (20/20) |
+| **Unique QTL/GWAS DOIs Verified** | **31 / 31** | Crossref HTTP 200 + title/soybean overlap confirmed (`0` failures) | `data/audit/soyqtldb_sync_report.json` |
 
 ---
 
-## 4. Notable Date Reconciliation (2026 Online vs. 2027 Issue)
+## 2. Bidirectional Cross-Match with `SoybeanQTLdb v1.0`
 
-Several late-2026 online-ahead-of-print articles carry a `2027` print issue year in PubMed XML (e.g., `pmid:43207880`: online `2026-12-16` / issue `2027`; `pmid:42933500`: online `2026-10-26` / issue `2027`). The new schema stores `date_published_online` and `date_issue` separately and sets `year` to the online publication year when verified so recency is never misrepresented.
+Read-only comparison against `https://raw.githubusercontent.com/lohanilab/soyQTLdb/main/public/data/publications.csv` (**1,888 publications**):
+
+- **22** of our 114 verified 2026 papers are **already indexed** in `SoybeanQTLdb v1.0` (deep-linked with exact locus counts).
+- **92** of our 114 verified 2026 papers are **newly discovered** and **not yet indexed** in `SoybeanQTLdb v1.0` (candidates for Dr. Lohani & the JRF).
+- **3** of the 26 pending-review papers already appear in `SoybeanQTLdb v1.0`.
+
+Excel-ready cross-check CSV files for supervisor sign-off are generated in `data/audit/cross_check_packet/`:
+- `verified_literature_for_review.csv`
+- `pending_review_for_maam.csv`
+- `rejected_audit_log.csv`
+- `qtl_preview_for_maam.csv`
+- `gwas_preview_for_maam.csv`
 
 ---
 
-## 5. Legacy QTL/GWAS Crossref DOI Findings (30 Unique DOIs)
+## 3. Historical Audits Preserved
 
-- **12 HTTP 404 (nonexistent):** `10.1007/s00122-019-03345-x`, `10.1007/s00122-019-03389-z`, `10.1007/s00122-020-03561-w`, `10.1007/s11032-019-0987-1`, `10.1094/phyto-05-18-0172-r`, `10.1186/s12870-020-02451-2`, `10.1270/jsbbs.17045`, `10.1534/genetics.110.114561`, `10.1534/genetics.118.301122`, `10.2135/cropsci2018.04.0211`, `10.3389/fpls.2021.654321`, `10.3389/fpls.2021.712345`.
-- **16 Resolved to non-soybean/unrelated studies** (examples): `10.1038/s41588-020-0641-2` (*DNMT3A and TET2 mutations reshape hematopoiesis*), `10.1186/s12864-020-06911-5` (*Wild mice social network sizes*), `10.1093/pcp/pcu101` (*Euglena gracilis*), `10.1093/jxb/eraa123` (*Zygnema sp.*), `10.3389/fpls.2020.00891` (*Durum Wheat*).
-- **2 Resolved to soybean papers** (`10.1093/nsr/nwaa110`, `10.1126/science.1228746`), but their row-level numeric values were not extracted from primary tables and remain quarantined until linked directly to `SoybeanQTLdb v1.0`.
-
-Full per-DOI evidence is stored in `data/audit/qtl_gwas_doi_audit.json`.
+- **Legacy OpenAlex 128 (`6cdf169`):** 102/128 (79.7%) lacked soybean/*Glycine* in the title; covered 1968–2024 (zero 2025–2026 records). Replaced by PubMed + Europe PMC + Crossref pipeline (`pipeline/ingest_literature.py`).
+- **Legacy QTL/GWAS 44 Prototype Rows:** Auditing 30 unique DOIs via Crossref (`data/audit/qtl_gwas_doi_audit.json`) found **12 HTTP 404 DOIs** and **16 unrelated non-soybean papers** (only 2 matched soybean titles, with unverified row values). Quarantined to `data/audit/rejected_legacy_qtl_gwas/` and replaced by Crossref-verified **2024–2026** `SoybeanQTLdb v1.0` records.
+- **2027 Publication Date Fix:** Late-2026 online articles carrying 2027 print issue years are now stored with separate `date_published_online` and `date_issue` fields, dated to their online year (`2026`), and tagged `Ahead of Print (2027 issue)`.
 
 ---
 
-## 6. Post-Audit Discovery Run (2025–2027)
+## 4. Automated Hygiene & Validation Checks
 
-Running `python pipeline/ingest_literature.py --mode discover` queried **PubMed + Europe PMC + Crossref** across 2025–2027 (dynamic window):
-- **121** candidate records discovered
-- **46** duplicates skipped
-- **75** newly queued for human review in `data/review_queue.json` (total queue: **80** records)
-- **0** automatically published (mandatory human-review gate enforced)
+Adapted from `lohanilab/soyQTLdb` (`scripts/validate_data.py`) and enforced in `pipeline/validate_dataset.py` + `tests/test_validation.py`:
+- Pydantic schema validation, controlled topic vocabulary, URL/DOI regex checks, duplicate ID/DOI/title detection.
+- Public archive gate blocking any non-`VERIFIED` record.
+- Placeholder blacklist (`-`, `--`, `n/a`, `nil`, `none`, `nan`, `nd`, `–`, `—`, etc.).
+- Real `Wm82.a4` chromosome length bounds (`data/chromosomes.json`) and numeric sanity caps (`0 < LOD <= 200`, `0 < PVE <= 100`, `0 < p_value <= 1`).
+- Exact sync check between `data/` and `web/src/data/`.

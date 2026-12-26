@@ -50,6 +50,15 @@ class VerificationEvidence(BaseModel):
     notes: list[str] = Field(default_factory=list)
 
 
+class SoyQtlDbMatch(BaseModel):
+    indexed: bool = False
+    soyqtldb_id: Optional[str] = None
+    records: int = 0
+    record_types: Optional[str] = None
+    url: Optional[str] = None
+    checked_at: str
+
+
 class LiteratureRecord(BaseModel):
     """Schema for verified and candidate soybean genetics literature records."""
 
@@ -74,6 +83,7 @@ class LiteratureRecord(BaseModel):
     verification_status: VerificationStatus
     last_verified: Optional[str] = None
     evidence: Optional[VerificationEvidence] = None
+    soyqtldb_match: Optional[SoyQtlDbMatch] = None
     # Legacy compatibility field (kept empty unless sourced from verified QTL/GWAS links)
     genes: list[str] = Field(default_factory=list)
 

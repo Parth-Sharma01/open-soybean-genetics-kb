@@ -120,5 +120,25 @@ def test_invalid_chromosome_and_coordinates_caught(tmp_path):
     gwas = tmp_path / "gwas.json"
     qtl.write_text('[{"qtl_id":"q1","chromosome":"Chr99","start_pos":500,"end_pos":100}]', encoding="utf-8")
     gwas.write_text('[{"gwas_id":"g1","chromosome":"Gm21","position":-5}]', encoding="utf-8")
-    errs = validate_qtl_gwas_public(qtl, gwas)
+    errs = validate_qtl_gwas_public(qtl, gwas, chr_lengths={})
     assert len(errs) == 4
+
+
+def test_placeholder_and_sanity_bounds_caught(tmp_path):
+    qtl = tmp_path / "qtl.json"
+    gwas = tmp_path / "gwas.json"
+    qtl.write_text(
+        '[{"qtl_id":"q1","chromosome":"Gm01","start_pos":100,"end_pos":200,"lod_score":999,"r2_percent":120,"candidate_gene":"N/A","doi":"bad"}]',
+        encoding="utf-8",
+    )
+    gwas.write_text(
+        '[{"gwas_id":"g1","chromosome":"Gm01","position":99999999,"p_value":2.0,"r2_percent":-1,"candidate_genes":"-"}]',
+        encoding="utf-8",
+    )
+    errs = validate_qtl_gwas_public(qtl, gwas, chr_lengths={"Gm01": 57932355})
+    assert any("lod_score" in e for e in errs)
+    assert any("r2_percent" in e for e in errs)
+    assert any("placeholder" in e for e in errs)
+    assert any("invalid DOI" in e for e in errs)
+    assert any("out of Gm01 bounds" in e for e in errs)
+    assert any("p_value" in e for e in errs)

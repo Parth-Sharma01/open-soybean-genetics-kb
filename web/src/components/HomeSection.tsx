@@ -21,7 +21,8 @@ interface HomeSectionProps {
   papers: LiteraturePaper[];
   qtlCount: number;
   gwasCount: number;
-  onOpenLiterature: (topic?: string) => void;
+  pendingCount: number;
+  onOpenLiterature: (topic?: string, litTab?: 'verified' | 'pending' | 'rejected') => void;
   onOpenSoyQtlDb: () => void;
   onOpenMethodology: () => void;
   onOpenAbout: () => void;
@@ -85,6 +86,7 @@ export function HomeSection({
   papers,
   qtlCount,
   gwasCount,
+  pendingCount,
   onOpenLiterature,
   onOpenSoyQtlDb,
   onOpenMethodology,
@@ -125,8 +127,8 @@ export function HomeSection({
     return lo === hi ? String(lo) : `${lo}–${hi}`;
   }, [papers]);
 
-  const oaVerifiedCount = useMemo(
-    () => papers.filter((p) => p.open_access_verified).length,
+  const newForSoyQtlDbCount = useMemo(
+    () => papers.filter((p) => p.soyqtldb_match && !p.soyqtldb_match.indexed).length,
     [papers],
   );
 
@@ -229,23 +231,28 @@ export function HomeSection({
                 </div>
                 <div className="px-2 py-2 text-center">
                   <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{qtlCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">QTL Preview*</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">QTL (2024–26)*</div>
                 </div>
                 <div className="px-2 py-2 text-center">
                   <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{gwasCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">GWAS Preview*</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">GWAS (2024–26)*</div>
                 </div>
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{oaVerifiedCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">PMC Open Access</div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenLiterature(undefined, 'pending')}
+                  className="px-2 py-2 text-center transition-colors hover:bg-[var(--surface-soft)] cursor-pointer"
+                  title="Inspect papers held for supervisor cross-check"
+                >
+                  <div className="font-serif-heading text-2xl font-bold text-[#9a6700] dark:text-[#f0cb78]">{pendingCount}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Pending Review</div>
+                </button>
               </div>
               <p className="mt-2.5 text-[10px] text-[var(--text-muted)]">
-                *Verified Wm82.a4 preview synced from{' '}
+                *Verified 2024–2026 preview across Gm01–Gm20 synced from{' '}
                 <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="underline">
                   SoybeanQTLdb v1.0
                 </a>{' '}
-                (16,661 total loci).
+                (16,661 total loci). <strong>{newForSoyQtlDbCount}</strong> verified 2026 papers are newly discovered and not yet indexed in soyQTLdb.
               </p>
             </div>
           </div>
@@ -334,7 +341,7 @@ export function HomeSection({
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Lohani Lab&apos;s live, actively maintained soybean locus database already houses <strong>7,674 QTL</strong> and <strong>8,987 GWAS</strong> records, <strong>457 meta-QTL</strong>, <strong>269 cloned genes</strong>, and <strong>1,888 linked papers</strong>. Legacy prototype rows in this repo were quarantined after Crossref auditing.
+                Lohani Lab&apos;s live, actively maintained soybean locus database already houses <strong>7,674 QTL</strong> and <strong>8,987 GWAS</strong> records, <strong>457 meta-QTL</strong>, <strong>269 cloned genes</strong>, and <strong>1,888 linked papers</strong>. Browse our Crossref-verified <strong>{qtlCount} QTL + {gwasCount} GWAS (2024–2026)</strong> preview across all 20 chromosomes here with visual strength indicators.
               </p>
 
               <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">

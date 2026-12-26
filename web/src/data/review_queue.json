@@ -1,0 +1,1591 @@
+[
+  {
+    "id": "pmid:42966084",
+    "title": "Quorum sensing-mediated rhizosphere engineering: Synthetic microbial consortia as a next-generation strategy to induce soybean resistance against Heterodera glycines",
+    "authors": [
+      "Jiatu Li",
+      "Baiyan Cai",
+      "Jingping Ge"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-28",
+    "date_issue": "2027-02",
+    "journal": "Microbiological research",
+    "doi": "10.1016/j.micres.2026.128800",
+    "pmid": "42966084",
+    "pmcid": null,
+    "abstract": "Soybean cyst nematode (Heterodera glycines, SCN) severely threatens global soybean yields. Traditional genetic resistance relying on Rhg1 and Rhg4 loci is increasingly compromised by virulent SCN populations. This review synthesizes current knowledge on the molecular interplay among soybean (Glycine max), SCN, and rhizosphere microbiome with a specific focus on quorum sensing (QS) as a central regulatory mechanism enabling novel biotechnological interventions. Emphasis is placed on how soil molecular microbiology approaches can facilitate the transfer of disease-suppressive microbiomes from resistant to susceptible soybean genotypes through strategic inoculation. QS molecules, including N-acyl homoserine lactones (AHLs) and autoinducer-2 (AI-2), prime plant immune responses, while root exudates mediate bidirectional plant-microbe feedback loops. It is proposed that rationally designed synthetic microbial consortia (SynComs), microbiome-smart breeding, and optimized inoculation technologies offer complementary strategies to conventional genetic resistance for sustainable SCN management.",
+    "topics": [
+      "Molecular Breeding",
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Plant defense",
+      "Quorum sensing",
+      "Rhizosphere microbiome",
+      "Root exudates",
+      "Soil molecular biology",
+      "Soybean cyst nematode resistance"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42966084",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42966084/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Editorial or tangential topic pattern in title: \\brhizosphere engineering\\b",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Online publication date (2026-10-28) differs from issue date (2027-02); year set to online publication year 2026.",
+        "Editorial or tangential topic pattern in title: \\brhizosphere engineering\\b"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43176335",
+    "title": "Genome-Wide Identification and Characterization of the C1-2i Subclass ZAT Gene Family Reveal the Potential Role of GmZAT8a in Regulating Salt Stress Response in Arabidopsis",
+    "authors": [
+      "Tongfei Tan",
+      "Lifeng Zhang",
+      "Benshuai Yu",
+      "Xiaoyan Zhang",
+      "Xinru Zheng",
+      "Ran Xu",
+      "Wei Liu",
+      "Yubin Wang",
+      "Yanwei Zhang",
+      "Xiao Wang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-12-02",
+    "date_issue": "2026-12",
+    "journal": "International journal of molecular sciences",
+    "doi": "10.3390/ijms272310897",
+    "pmid": "43176335",
+    "pmcid": "PMC13859464",
+    "abstract": "Soybean (Glycine max) is a major source of oil, grain, and feed; however, its production is increasingly challenged by soil salinization. The C1-2i subclass of the C2H2-type zinc finger ZAT family is recognized for its role in abiotic stress responses, yet this subclass has not been thoroughly investigated in soybean, and the specific functions of these genes under salt stress remain largely unknown. Here, a genome-wide analysis identified 37 C1-2i subclass ZAT genes in soybean, which were phylogenetically classified into five clades. Expression analyses under salt stress implicated GmZAT18s, GmZAT8s, GmZAT11s, and GmZAT12s in the salinity response, with their transcript levels significantly induced by 9- to 196- fold following salt treatment. This led to the selection of GmZAT8a, GmZAT11b, GmZAT12b, and GmZAT18c for further functional investigation. Overexpression of any of these four genes in Arabidopsis conferred greater salt sensitivity during germination than in wild type seeds. In mature plants, only 35S:GmZAT8a lines showed reduced salt tolerance. Transient assays revealed that GmZAT8a attenuated GmSOS2 and GmSOS3 promoter activity, and yeast two-hybrid assays identified GmCSN5a, GmCSN5b and GmSnRK1 as its interacting proteins. Taken together, this work provides a systematic characterization of the C1-2i subclass ZAT gene family in soybean and offers a useful molecular framework for future functional studies, although the roles of these genes in soybean salt tolerance remain to be established.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "C1-2i subclass ZAT family",
+      "GmZAT8a",
+      "protein interaction",
+      "salt stress",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43176335",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43176335/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859464/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Soybean not in title (possible multi-crop or tangential mention)",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Soybean not in title (possible multi-crop or tangential mention)"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43091952",
+    "title": "Special Issue: \"Molecular Biology of Soybean\"",
+    "authors": [
+      "Zhengjun Xia"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-17",
+    "date_issue": "2026-11",
+    "journal": "International journal of molecular sciences",
+    "doi": "10.3390/ijms272210330",
+    "pmid": "43091952",
+    "pmcid": "PMC13802913",
+    "abstract": "Soybean (Glycine max [L [...].",
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43091952",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43091952/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802913/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Editorial or tangential topic pattern in title: ^special issue:",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Editorial or tangential topic pattern in title: ^special issue:"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43012680",
+    "title": "Online Multimodal HILIC-ESI-HRMS/ICP-MS/MS Speciation Reveals Remodeling of Sulfur- and Phosphorus-Containing Metabolites Associated with Gold Nanoparticle Exposure in Transgenic (cp4 EPSPS Gene) Soybean Callus",
+    "authors": [
+      "Lilian Seiko Kato",
+      "Elisânia Kelly Barbosa Fonseca",
+      "Vinnícius Henrique Cerqueira da Silva",
+      "Diego Campaci de Andrade",
+      "Guilherme Crispim de Faria Cruz",
+      "Jorge Henrique Pedrobom",
+      "Marco Aurélio Zezzi Arruda"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-06",
+    "date_issue": "2026-11",
+    "journal": "Journal of agricultural and food chemistry",
+    "doi": "10.1021/acs.jafc.6c09256",
+    "pmid": "43012680",
+    "pmcid": "PMC13761271",
+    "abstract": "A multimodal HILIC-ESI-HRMS/ICP-MS/MS workflow profiled sulfur- and phosphorus-containing metabolites in transgenic soybean (Glycine max) calli exposed to 100 μg L-1 gold nanoparticles (Au NPs). Calli were cultured on proliferation medium for 30 days, with or without Au NPs. Thirty-eight analytically supported P- or S-containing features corresponded to 28 putative annotations. Exploratory analysis showed lower relative signals for reduced sulfur metabolites in Au NP-treated calli: methionine (log2FC = -5.20) and l-homomethionine (log2FC = -4.10). Oxidized sulfur metabolites (methionine sulfoxide, cysteine sulfinic and sulfonic acids, cystine, and sulfolactate) were detected only in the Au NP-treated profile. At the same time, thiamine showed a higher relative signal (log2FC = +2.13) in the treated sample. Phosphorylcholine showed a lower relative signal (log2FC = -6.21), whereas LPC(16:0) showed a higher relative signal (log2FC = +1.82) in the Au NP-treated profile. These patterns are consistent with differences in sulfur redox, thiamine-associated, nucleotide-sugar, and phospholipid metabolism.",
+    "topics": [
+      "Seed Composition",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Glycine max",
+      "Au NPs",
+      "Top-down metabolite profiling",
+      "metal-based nanoparticles (MNPs)",
+      "nanobiotechnology",
+      "plant metallomics",
+      "redox-active sulfur pathways",
+      "speciomics"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43012680",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43012680/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13761271/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.871,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Editorial or tangential topic pattern in title: \\bnanoparticle",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Editorial or tangential topic pattern in title: \\bnanoparticle"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42796907",
+    "title": "Integrated Phylogenomics and Expression Profiling of the MED Gene Family in Brassica napus Uncover Their Roles in Plant Development and Stress Tolerance",
+    "authors": [
+      "Zhixing Jin",
+      "Yuning Wu",
+      "Ruisen Wang",
+      "Huiqi Zhang",
+      "Yang Zhu",
+      "Xiangtan Yao",
+      "Shengguan Cai",
+      "Imran Haider Shamsi",
+      "Cheng Qin"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-20",
+    "date_issue": "2026-09",
+    "journal": "Plants (Basel, Switzerland)",
+    "doi": "10.3390/plants15182877",
+    "pmid": "42796907",
+    "pmcid": "PMC13610452",
+    "abstract": "Rapeseed (Brassica napus L.) is a globally vital oilseed crop for edible oil, biofuel and animal feed production, yet its yield and quality are severely threatened by a narrow genetic foundation, scarce germplasm and recurrent abiotic stresses including drought and salinity. Mediator subunits have been proven to be critical for abiotic stress tolerance in model plants, but systematic research on the Brassica napus Mediator (BnaMED) gene family and its stress regulatory mechanism in Brassica napus remains largely lacking. In this study, we identified 189 BnaMED members phylogenetically clustered into five subfamilies, with extensive family expansion mainly driven by whole-genome duplications, accompanied by functional differentiation and redundancy to bolster polyploid adaptability. Chromosomal mapping revealed 176 BnaMED genes unevenly distributed across A/C subgenomes. Through gene collinearity analysis among Brassica napus, Arabidopsis thaliana, Glycine max, Oryza sativa, and Zea mays, we found that Brassica napus shares high collinearity with dicotyledonous species, such as Glycine max and Arabidopsis thaliana, indicating evolutionary conservation specific to dicots. Protein physicochemical properties and promoter cis-element analysis uncovered diverse structural features and extensive involvement in light, hormone and stress signaling pathways. Tissue expression profiling demonstrated distinct subfamily specificity and functional divergence. The quantitative real-time PCR (qRT-PCR) analysis revealed that under salt stress, endogenous transcript levels of BnaMED family members BnaA09g34000D, BnaA09g23620D, BnaC03g31860D and BnaA06g10800D were up-regulated, whereas BnaA08g23170D and BnaA08g22420D were transcriptionally repressed. Following drought-stress treatment, all six genes (BnaA09g34000D, BnaA09g23620D, BnaA09g50540D, BnaA06g10800D, BnaA08g23170D and BnaA08g22420D) displayed markedly reduced expression. These observations reflect stress-specific regulatory strategies underlying abiotic-stress adaptation. In addition, several BnaMED genes showed dynamic expression during floral transition in the semi-winter Zhong Shuang 11 (ZS11) cultivar. This study provides a foundational insight into functional roles of BnaMED genes in rapeseed abiotic stress responses.",
+    "topics": [
+      "Population Genetics",
+      "Genetic Diversity",
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Genomics and Bioinformatics",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Brassica napus",
+      "MED (Mediator) gene",
+      "abiotic stress",
+      "bioinformatics analysis"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42796907",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42796907/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13610452/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Soybean not in title (possible multi-crop or tangential mention)",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Soybean not in title (possible multi-crop or tangential mention)"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43031332",
+    "title": "A wild soybean-derived endophytic synthetic community for broad-spectrum crop protection and growth promotion",
+    "authors": [
+      "Linye Tang",
+      "Wenmin Song",
+      "Yi Wei",
+      "Ram Prasad",
+      "Shihong Zhang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-13",
+    "date_issue": "2026-11",
+    "journal": "Pest management science",
+    "doi": "10.1002/ps.71479",
+    "pmid": "43031332",
+    "pmcid": null,
+    "abstract": "Agricultural domestication has increased crop yields, yet it also has profoundly reshaped the host's symbiotic microbial communities, leading to the loss of stress-resistant phytomicrobiome. As an ancestor of cultivated soybeans, wild soybeans (WS) harbor a highly promising reservoir of high-quality microbial resources. This study systematically analyzed the succession patterns of endophytic microbial communities and their counterparts. Amplicon sequencing and symbiotic network analysis revealed significant asymmetry in the endosymbiotic communities' responses to domestication: bacterial communities remained relatively stable, whereas fungal community diversity in cultivated soybeans declined severely, and network topology became increasingly fragile. By contrast, WS maintained a highly connected cross-boundary symbiotic network. Based on network topology predictions and multidimensional in vitro functional validation, we isolated and reconstructed a cross-kingdom synthetic community, SynCom TL, derived from WS, comprising four bacterial strains and one fungal strain. In vivo validation demonstrated that SynCom TL not only significantly promotes the growth of the homologous host soybean, but also exhibits strong resistance to the soil-borne pathogen Fusarium solani. SynCom TL transcends host phylogenetic limitations, demonstrating exceptional broad-spectrum growth-promoting capabilities in the monocot food crops rice and maize, while also significantly activating the expression of conserved systemic defense genes in these heterologous hosts. This study not only provides robust ecological evidence for the rewilding of the plant microbiome, but also offers an innovative paradigm for developing a new generation of broad-spectrum agricultural microbial formulations with cross-species universality. © 2026 Society of Chemical Industry.",
+    "topics": [
+      "Population Genetics",
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "broad‐spectrum growth promotion",
+      "co‐occurrence network",
+      "cross‐kingdom SynCom",
+      "endophytic phytomicrobiome",
+      "soybean compartment",
+      "wild soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43031332",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43031332/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42830570",
+    "title": "Microbial Partnerships for Sustainable Soybean Cultivation: Mechanisms, Applications and Prospects",
+    "authors": [
+      "Carolina A Contador",
+      "Sau-Shan Cheng",
+      "Yun-Lam Ho",
+      "Feng Zhang",
+      "Hon-Ming Lam"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-04",
+    "date_issue": "2026-10",
+    "journal": "Plant, cell & environment",
+    "doi": "10.1111/pce.70951",
+    "pmid": "42830570",
+    "pmcid": null,
+    "abstract": "Soybean production is increasingly threatened by fluctuating environmental conditions and nutrient limitations. While synthetic fertilisers can alleviate these constraints, their excessive use has raised concerns regarding long-term soil health. Consequently, leveraging beneficial soil microbes, a diverse group of microorganisms that reside in the soil ecosystem, as biofertilizers represents a promising solution for sustainable agriculture. This review examined a tripartite framework involving microbial interactions, host genetic control and environmental influences. By addressing the not-yet fully understood mechanisms, including the genetic determinants of microbial recruitment and the degree of functional redundancy among microbial groups, we discussed how soybean genotypes shape rhizosphere niches via variations in root system architecture, immune signalling cascades, and root exudate profiles, assessing how these traits have been altered through domestication. Furthermore, how genotype-specific interactions can be strategically managed through crop rotation and intercropping practices in the field was also explored. By synthesising these co-dependent relationships, this review provides a roadmap for developing low-input, resilient soybean systems to optimise nutrition in an era of changing climate conditions.",
+    "topics": [
+      "Population Genetics",
+      "Genetic Diversity",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "abiotic stress tolerance",
+      "microbial inoculants",
+      "nutrient cycling",
+      "rhizosphere",
+      "soybean",
+      "sustainable agriculture"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42830570",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42830570/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42733238",
+    "title": "The Wild Soybean C3HC4-Type RING Zinc-Finger Protein ZFP4 Enhances Resistance to Soybean Mosaic Virus",
+    "authors": [
+      "Yixiang Pu",
+      "Yingying Song",
+      "Rufei Yang",
+      "Changyun Yang",
+      "Zhongyi Yang",
+      "Shupeng Dong",
+      "Wei Zhao",
+      "Jiao Wang",
+      "Zhiping Huang",
+      "Wei Li",
+      "Yingdong Bi",
+      "Yongcai Lai",
+      "Hengyou Zhang",
+      "Hui Wang",
+      "Deyue Yu",
+      "Qian Wu",
+      "Hao Cheng"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-13",
+    "date_issue": "2026-12",
+    "journal": "Plant, cell & environment",
+    "doi": "10.1111/pce.70880",
+    "pmid": "42733238",
+    "pmcid": "PMC13725243",
+    "abstract": "Soybean [Glycine max (L.) Merr.] is a globally important source of protein and edible oil, but is severely threatened by soybean mosaic virus (SMV). Wild soybean [Glycine soja Sieb. & Zucc.], the wild ancestor of cultivated soybean, exhibits high genetic diversity and strong resistance to pathogens. In this study, we identified a novel SMV resistance locus RSC7-4 and its candidate gene ZFP4 from wild soybean, encoding a C3HC4-type RING zinc-finger protein. The knockout mutants of ZFP4 showed enhanced susceptibility to SMV strains SC7 and SC3, while its overexpressing lines conferred resistance without yield penalty; ZFP4 mediates resistance by inhibiting GSTT1 to increase glutathione and reduce excessive reactive oxygen species accumulation. Domestication analysis revealed reduced genetic diversity of ZFP4 in cultivated soybean, with the resistant ZFP4Hap1 underutilized in breeding. In summary, this study provides not only excellent genetic resources for SMV-resistant soybean breeding but also new insights into the regulatory mechanisms of soybean resistance to SMV.",
+    "topics": [
+      "GWAS",
+      "Population Genetics",
+      "Genetic Diversity",
+      "Functional Genomics",
+      "Molecular Breeding",
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "ZFP4",
+      "genome‐wide association study",
+      "molecular mechanism",
+      "resistance",
+      "soybean mosaic virus",
+      "wild soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42733238",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42733238/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13725243/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "not_found",
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Crossref status=not_found",
+        "DOI returned HTTP 404 in Crossref"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43110414",
+    "title": "Mechanistic insights into auxin and nitrogen acquisition in Arabidopsis, rice and soybean for sustainable agriculture",
+    "authors": [
+      "Huifang Xu",
+      "Chaofan Chen",
+      "Xu Chen"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-28",
+    "date_issue": "2026-11",
+    "journal": "Journal of genetics and genomics = Yi chuan xue bao",
+    "doi": "10.1016/j.jgg.2026.11.012",
+    "pmid": "43110414",
+    "pmcid": null,
+    "abstract": "Nitrogen is an indispensable macronutrient for plant growth. However, excessive fertilizer uses results in soil acidification, eutrophication, and biodiversity loss. Improving crop nitrogen acquisition efficiency is therefore central to sustainable agriculture. Rice (Oryza sativa) maximizes nitrogenuse efficiency (NUE) through root uptake, whereas legume soybean (Glycine max) supplements soil nitrate assimilation with symbiotic nitrogen fixation in rhizobia-induced root nodules. Auxin (indole-3-acetic acid, IAA), a major regulator of plant development, modulates nitrogen uptake in cereals and nodule organogenesis in legumes. In this review, we summarize recent advances in auxin-nitrogen crosstalk in Arabidopsis, rice, and soybean, highlighting how auxin signaling and transport coordinate root-system architecture, nitrate-transporter expression, and nodule identity. We discuss the synergistic and antagonistic crosstalk between auxin and other phytohormones including cytokinin, gibberellin, and ethylene in regulating nitrogen acquisition. We examine how hub transcription factors integrate hormone and nitrogen signals to balance direct uptake and symbiotic fixation. Finally, we elucidate the dynamic regulatory mechanisms underlying the hormone-nitrogen network, providing a theoretical foundation for molecular breeding of crops with improved NUE.",
+    "topics": [
+      "Molecular Breeding",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Auxin",
+      "Nitrogen acquisition",
+      "Nitrogen fixation",
+      "Nitrogen use efficiency",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43110414",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43110414/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42987462",
+    "title": "Exploring the wild soybean derived cross-kingdom SynCom for mitigating continuous cropping obstacles: potential links to fungus-associated bacterial dispersal and root exudate reprogramming",
+    "authors": [
+      "Wenmin Song",
+      "Yi Wei",
+      "Linye Tang",
+      "Fuk-Ling Wong",
+      "Hon-Ming Lam",
+      "Ram Prasad",
+      "Shihong Zhang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-04",
+    "date_issue": "2026-11",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111928",
+    "pmid": "42987462",
+    "pmcid": null,
+    "abstract": "Continuous cropping obstacles severely constrain global soybean productivity, yet scalable biological solutions remain limited. While continuous monoculture typically causes yield decline in cultivated soybean, its wild relative persists in the same soils for decades without apparent decline, suggesting the presence of a protective native rhizosphere. By integrating long-term field surveys, metagenomic profiling, and stress-directed cultivation, we established a multi-tiered rational design framework to construct a functionally complementary, cross-kingdom synthetic community from wild soybean rhizospheres. Using a reductionist hydroponic model to isolate direct microbial effects from the complexities of the soil matrix, a simplified bacterial-fungal consortium successfully mitigated CCO-associated stresses. Specifically, SSC mitigated the growth inhibition caused by continuous cropping obstacles, enhanced disease resistance, and reduced the accumulation of phenolic autotoxins in the rhizosphere. Regarding the mechanism of action, compartmentalized experiments suggest that fungal hyphae can act as bacterial carriers, facilitating bacterial dispersal and increasing the accumulation of beneficial bacteria in the plant rhizosphere, thereby promoting rapid root colonization. SSC reprograms root exudates, significantly upregulating the biosynthesis of flavone and flavonol biosynthesis, which may act as chemotactic inducers to recruit beneficial microorganisms to soybean roots. Our research reveals that the wild soybean microbiome is an exploitable reservoir, providing a practical framework for translating the resilience of the native microbiome into sustainable agricultural solutions.",
+    "topics": [
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Continuous cropping obstacles",
+      "Cross-kingdom synthetic community",
+      "Fungus-associated bacterial dispersal",
+      "Glycine max",
+      "Glycine soja",
+      "Root exudate reprogramming"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42987462",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42987462/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43160004",
+    "title": "A natural Ensifer sesbaniae variant harbors a Sinorhizobium fredii-like plasmid to remodel soybean compatibility",
+    "authors": [
+      "Yuchen Wang",
+      "Zhijuan Feng",
+      "Yuanpeng Bu",
+      "Yaming Gong",
+      "Zeming Huang",
+      "Qianli An",
+      "Zhe Yan",
+      "Yan Liang",
+      "Yiting Ruan"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-12-01",
+    "date_issue": "2027-03",
+    "journal": "Microbiological research",
+    "doi": "10.1016/j.micres.2026.128863",
+    "pmid": "43160004",
+    "pmcid": null,
+    "abstract": "Legume-rhizobium symbiosis is essential for biological nitrogen fixation and is often constrained by host specificity. Horizontal acquisition of symbiotic elements can expand or redirect rhizobial host compatibility, but naturally occurring examples from agricultural systems remain limited. In this study, we isolated a strain, designated E2, from nodules of soybean plants grown in a soybean-Sesbania intercropping system and characterized it as a natural variant of Ensifer sesbaniae based on its 16S rRNA sequence. Unlike the E. sesbaniae type strain CCBAU65729, which nodulates Sesbania cannabina, E2 failed to nodulate this species but was capable of nodulating diverse soybean cultivars from both southern and northern China. Whole-genome and comparative genomic analyses showed that E2 retains an E. sesbaniae genomic background but carries a symbiotic plasmid (pSym) closely related to those of soybean-associated Sinorhizobium fredii. This pSym contains genes involved in Nod factor (NF) biosynthesis and Type III secretion system (T3SS) function. Deletion of nodC and nopB significantly impaired nodule formation in soybean, suggesting that NF and T3SS contribute to the ability of E2 to nodulate soybean. Our findings identify a soybean-compatible E. sesbaniae variant carrying an S. fredii-like pSym and support the notion that, in nature, rhizobia may acquire heterologous symbiotic plasmids to expand their host range.",
+    "topics": [
+      "Yield and Agronomic Traits",
+      "Genomics and Bioinformatics",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Nod factor",
+      "Soybean",
+      "Symbiosis",
+      "Type III secretion system"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43160004",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43160004/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Online publication date (2026-12-01) differs from issue date (2027-03); year set to online publication year 2026."
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43124512",
+    "title": "Functional Characterization of β-1,3-Glucanase Targeting the Phytophthora Cell Wall and Its Biocontrol of Soybean Root Rot Disease",
+    "authors": [
+      "Jihong Wang",
+      "Songchen Jiang",
+      "Jin Lin",
+      "Lin Liu",
+      "Guirong Yang",
+      "Fangyu Pang",
+      "Yue Zhang",
+      "Yan Huang",
+      "Xianfeng Ye",
+      "Lei Zhang",
+      "Muxing Liu",
+      "Qun Zhang",
+      "Zhongli Cui",
+      "Zhoukun Li"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-30",
+    "date_issue": "2026-12",
+    "journal": "Journal of agricultural and food chemistry",
+    "doi": "10.1021/acs.jafc.6c12103",
+    "pmid": "43124512",
+    "pmcid": null,
+    "abstract": "Oomycete pathogens such as Phytophthora sojae cause destructive soybean root rot, and increasing pathotype diversity continues to undermine conventional resistance strategies. Here, we show that the rice glycoside hydrolase family 17 (GH17) endo-β-1,3-glucanase OsGLN2 enhances resistance to soybean root rot, which hydrolyzes isolated P. sojae cell walls and inhibits pathogen growth and infectivity in a concentration-dependent manner. OsGLN2 also exhibited inhibitory activity against three additional Phytophthora species, while showing no detectable hydrolytic activity toward the fungal cell walls tested. Expression of OsGLN2 in soybean hairy roots reduced P. sojae biomass in roots and rhizosphere soil, alleviated root rot severity, and partially mitigated pathogen-induced reductions in plant growth and yield-related performance. OsGLN2 expression also attenuated pathogen-associated shifts in rhizosphere bacterial communities during P. sojae infection. Together, these findings identify OsGLN2-mediated selective Phytophthora cell wall degradation as a potential strategy for soybean root rot control and support OsGLN2 as a candidate resistance gene for developing disease-resistant soybean.",
+    "topics": [
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "3-glucanase",
+      "Phytophthora",
+      "biocontrol",
+      "cell wall",
+      "soybean root rot",
+      "β-1"
+    ],
+    "source_database": "PubMed",
+    "source_id": "43124512",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43124512/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.947,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42813405",
+    "title": "GmCCD4 Acts as a Molecular Hub Balancing Drought Tolerance and Branch Growth in Soybean via ABA-Mediated Signalling",
+    "authors": [
+      "Xie S",
+      "Wang X",
+      "Liu H",
+      "Yu H",
+      "Zhang Y",
+      "Feng X",
+      "Gao J."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-30",
+    "date_issue": "2027",
+    "journal": "Plant Cell Environ",
+    "doi": "10.1111/pce.70930",
+    "pmid": "42813405",
+    "pmcid": "PMC13855090",
+    "abstract": null,
+    "topics": [
+      "Abiotic Stress",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42813405",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42813405/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13855090/",
+    "open_access_verified": true,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42813405",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Online publication date (2026-09-30) differs from issue date (2027); year set to online publication year 2026.",
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43174113",
+    "title": "Quantitative Assessment of the Pubescence of Soybean and Wheat Leaves Based on RGB Images Using Deep Learning Methods",
+    "authors": [
+      "Genaev MA",
+      "Menkov MT",
+      "Kruchinina YV",
+      "Rozanova IV",
+      "Khlestkina EK",
+      "Afonnikov DA."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-12-01",
+    "date_issue": "2026",
+    "journal": "Plants (Basel)",
+    "doi": "10.3390/plants15233784",
+    "pmid": "43174113",
+    "pmcid": "PMC13861521",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43174113",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43174113/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13861521/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "43174113",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43146609",
+    "title": "Catechyl Lignin Is Absent from Soybean Seed Coats but Occurs at Trace Levels in Vegetative Tissues",
+    "authors": [
+      "Zhu W",
+      "Pu Y",
+      "Liu L",
+      "Kumar V",
+      "Kousika R",
+      "Fritschi FB",
+      "Wan C",
+      "Ragauskas AJ",
+      "Barros-Rios J."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-12-01",
+    "date_issue": "2026",
+    "journal": "J Agric Food Chem",
+    "doi": "10.1021/acs.jafc.6c13011",
+    "pmid": "43146609",
+    "pmcid": "PMC13884706",
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43146609",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43146609/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13884706/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "43146609",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43119921",
+    "title": "Elusive yet redundant: A roadmap to clear up the confusion among soybean Rps genes",
+    "authors": [
+      "Asselin Y",
+      "Belzile F",
+      "Bélanger RR."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-12-01",
+    "date_issue": "2026",
+    "journal": "Plant Genome",
+    "doi": "10.1002/tpg2.70351",
+    "pmid": "43119921",
+    "pmcid": "PMC13823941",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43119921",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43119921/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13823941/",
+    "open_access_verified": true,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.933,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "43119921",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42397950",
+    "title": "Deciphering soybean-microbiome interactions: from rhizosphere dynamics to sustainable yield enhancement",
+    "authors": [
+      "Karthik Y",
+      "Nanjareddy K",
+      "Arthikala MK."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-07-03",
+    "date_issue": "2026",
+    "journal": "Plant Signal Behav",
+    "doi": "10.1080/15592324.2026.2693436",
+    "pmid": "42397950",
+    "pmcid": "PMC13336268",
+    "abstract": null,
+    "topics": [
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42397950",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42397950/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13336268/",
+    "open_access_verified": true,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42397950",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42083739",
+    "title": "Trends and intellectual property landscape in soybean breeding: a patent and paper Bibliometric analysis",
+    "authors": [
+      "Sua-Rojas MF",
+      "Neris D",
+      "Menossi M."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-05-05",
+    "date_issue": "2026",
+    "journal": "GM Crops Food",
+    "doi": "10.1080/21645698.2026.2662120",
+    "pmid": "42083739",
+    "pmcid": "PMC13154963",
+    "abstract": null,
+    "topics": [
+      "Molecular Breeding"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42083739",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42083739/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13154963/",
+    "open_access_verified": true,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42083739",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43092223",
+    "title": "From Water Status to Hydraulic Performance: Synthesizing Responses to Water Deficit in Soybean and Common Bean",
+    "authors": [
+      "Vallejos V",
+      "Gómez-Espinoza O",
+      "Martínez-Barradas V",
+      "Reyes-Díaz M",
+      "Delgado M",
+      "Banerjee A",
+      "Peña C",
+      "Inostroza-Blancheteau C",
+      "Núñez-Montero K",
+      "Arce-Johnson P."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-17",
+    "date_issue": "2026",
+    "journal": "Plants (Basel)",
+    "doi": "10.3390/plants15223593",
+    "pmid": "43092223",
+    "pmcid": "PMC13807424",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43092223",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43092223/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13807424/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "43092223",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42714171",
+    "title": "Genomic Regions Associated with Resistance to Soybean Cyst Nematode (&lt;i&gt;Heterodera&lt;/i&gt; &lt;i&gt;glycines&lt;/i&gt;) Population HG Type 1.2.5.7 in Dry Beans (&lt;i&gt;Phaseolus vulgaris&lt;/i&gt;)",
+    "authors": [
+      "Poudyal P",
+      "Figueroa-Cerna J",
+      "Osorno JM",
+      "Singh G",
+      "Yan G."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-05",
+    "date_issue": "2026",
+    "journal": "Phytopathology",
+    "doi": "10.1094/phyto-05-26-0166-r",
+    "pmid": "42714171",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Disease Resistance"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42714171",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42714171/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.923,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42714171",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0626",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:43169336",
+    "title": "The role of soybean &lt;i&gt;SPO11-1&lt;/i&gt; in meiotic DNA double-strand break formation and spindle morphology",
+    "authors": [
+      "Li X",
+      "Xiao D",
+      "Ye Y",
+      "Ye W",
+      "Huang C",
+      "Wang Y",
+      "Huang J."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-27",
+    "date_issue": "2027",
+    "journal": "aBIOTECH",
+    "doi": "10.1016/j.abiote.2026.100109",
+    "pmid": "43169336",
+    "pmcid": "PMC13852818",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "43169336",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43169336/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852818/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.842,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "43169336",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Online publication date (2026-10-27) differs from issue date (2027); year set to online publication year 2026.",
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42761369",
+    "title": "A rapid visual detection system for nitrogen-fixation activity in soybean root nodules",
+    "authors": [
+      "Zhou M",
+      "Zhang DX",
+      "Liu ZA",
+      "Wang Y",
+      "Ou ZT",
+      "Zhong XB",
+      "Tian CF",
+      "Jiao J",
+      "Chen ZC."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-08-04",
+    "date_issue": "2026",
+    "journal": "aBIOTECH",
+    "doi": "10.1016/j.abiote.2026.100084",
+    "pmid": "42761369",
+    "pmcid": "PMC13587053",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42761369",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42761369/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587053/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42761369",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42410688",
+    "title": "Soybean Screening Identifies Resistant Lines and Reveals Virulence Variation and Genomic Diversity Among Minnesota &lt;i&gt;Sclerotinia sclerotiorum&lt;/i&gt; Isolates",
+    "authors": [
+      "Talmo NP",
+      "Evans J",
+      "Lorenz A",
+      "Malvick D",
+      "Ranjan A."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-11-18",
+    "date_issue": "2026",
+    "journal": "Plant Dis",
+    "doi": "10.1094/pdis-03-26-0637-re",
+    "pmid": "42410688",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Genetic Diversity",
+      "Disease Resistance"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42410688",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42410688/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.895,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42410688",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41936134",
+    "title": "Can GM soybean be reliably quantified after screening? A risk-based approach for optimizing GMO testing workflow",
+    "authors": [
+      "La Rocca D",
+      "Spinella K",
+      "Franceschi P",
+      "Verginelli D",
+      "Ciuffa S",
+      "Misto M",
+      "Quarchioni C",
+      "Fusco C",
+      "Peddis S",
+      "Bonini P",
+      "Peroni L",
+      "Marchesi U."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-04-05",
+    "date_issue": "2026",
+    "journal": "GM Crops Food",
+    "doi": "10.1080/21645698.2026.2653897",
+    "pmid": "41936134",
+    "pmcid": "PMC13051587",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "41936134",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41936134/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13051587/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "41936134",
+      "relevance_passed": false,
+      "relevance_reason": "Soybean in title, but lacks genetics/genomics/molecular biology keywords",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source",
+        "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42641813",
+    "title": "Genome-wide identification of CXE gene family in soybean and functional characterization of GmCXE31 in lipid biosynthesis and salt tolerance",
+    "authors": [
+      "Guo Z",
+      "Wang X",
+      "Wang T",
+      "Li Y",
+      "Li M",
+      "Qiu W",
+      "Miao C",
+      "Guan S",
+      "Wang P",
+      "Zhang Q",
+      "Liu S."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-08-25",
+    "date_issue": "2026",
+    "journal": "Plant Sci",
+    "doi": "10.1016/j.plantsci.2026.113398",
+    "pmid": "42641813",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42641813",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42641813/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42641813",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0624",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42298819",
+    "title": "A promoter indel in GmSTOP1a drives soybean adaptation to low-phosphorus acidic soils in low-latitude regions",
+    "authors": [
+      "Guo Z",
+      "Duan M",
+      "Chen B",
+      "Liu J",
+      "Jiang H",
+      "Yu Y",
+      "Xing S",
+      "Guo S",
+      "Liu C",
+      "Lian T",
+      "Ma Q",
+      "Cheng Y",
+      "Cai Z",
+      "Nian H",
+      "Ge L."
+    ],
+    "year": 2026,
+    "date_published_online": "2026-06-15",
+    "date_issue": "2026",
+    "journal": "Plant Commun",
+    "doi": "10.1016/j.xplc.2026.101967",
+    "pmid": "42298819",
+    "pmcid": "PMC13777496",
+    "abstract": null,
+    "topics": [
+      "Seed Composition",
+      "Molecular Biology"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42298819",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42298819/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777496/",
+    "open_access_verified": true,
+    "verification_status": "PARTIALLY VERIFIED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": true,
+      "europe_pmc_id": "42298819",
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:52:31Z",
+      "notes": [
+        "Abstract not provided by source"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0575",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
+  }
+]

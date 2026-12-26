@@ -52,7 +52,15 @@
         "Editorial or tangential topic pattern in title: \\brhizosphere engineering\\b"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43176335",
@@ -112,7 +120,15 @@
         "Soybean not in title (possible multi-crop or tangential mention)"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43091952",
@@ -154,7 +170,15 @@
         "Editorial or tangential topic pattern in title: ^special issue:"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43012680",
@@ -212,7 +236,15 @@
         "Editorial or tangential topic pattern in title: \\bnanoparticle"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42796907",
@@ -274,7 +306,15 @@
         "Soybean not in title (possible multi-crop or tangential mention)"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43031332",
@@ -328,7 +368,15 @@
       "retrieved_at": "2026-12-26T15:52:31Z",
       "notes": []
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42830570",
@@ -384,7 +432,15 @@
       "retrieved_at": "2026-12-26T15:52:31Z",
       "notes": []
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42733238",
@@ -458,7 +514,15 @@
         "DOI returned HTTP 404 in Crossref"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43110414",
@@ -509,7 +573,15 @@
       "retrieved_at": "2026-12-26T15:52:31Z",
       "notes": []
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42987462",
@@ -565,7 +637,15 @@
       "retrieved_at": "2026-12-26T15:52:31Z",
       "notes": []
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43160004",
@@ -622,7 +702,15 @@
         "Online publication date (2026-12-01) differs from issue date (2027-03); year set to online publication year 2026."
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43124512",
@@ -684,7 +772,15 @@
       "retrieved_at": "2026-12-26T15:52:31Z",
       "notes": []
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42813405",
@@ -735,7 +831,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43174113",
@@ -783,7 +887,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43146609",
@@ -834,7 +946,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43119921",
@@ -878,7 +998,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42397950",
@@ -922,7 +1050,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42083739",
@@ -966,7 +1102,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43092223",
@@ -1018,7 +1162,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42714171",
@@ -1064,7 +1216,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0626",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:43169336",
@@ -1114,7 +1274,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42761369",
@@ -1165,7 +1333,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42410688",
@@ -1212,7 +1388,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:41936134",
@@ -1266,7 +1450,15 @@
         "Soybean in title, but lacks genetics/genomics/molecular biology keywords"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42641813",
@@ -1321,7 +1513,15 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0624",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
   },
   {
     "id": "pmid:42298819",
@@ -1378,6 +1578,14 @@
         "Abstract not provided by source"
       ]
     },
-    "genes": []
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": true,
+      "soyqtldb_id": "P0575",
+      "records": 0,
+      "record_types": null,
+      "url": "https://lohanilab.github.io/soyQTLdb/publications",
+      "checked_at": "2026-12-26"
+    }
   }
 ]

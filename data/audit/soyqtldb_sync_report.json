@@ -1,9 +1,64 @@
 {
-  "synced_at": "2026-12-26T16:15:26Z",
+  "synced_at": "2026-12-26T16:25:37Z",
   "source_url": "https://raw.githubusercontent.com/lohanilab/soyQTLdb/main/public/data/qtl.csv",
   "total_rows_in_soyqtldb": 16661,
-  "verified_qtls_synced": 36,
-  "verified_gwas_synced": 36,
+  "verified_qtls_synced": 60,
+  "verified_gwas_synced": 60,
+  "qtl_chromosomes": [
+    "Gm01",
+    "Gm02",
+    "Gm03",
+    "Gm04",
+    "Gm05",
+    "Gm06",
+    "Gm07",
+    "Gm08",
+    "Gm09",
+    "Gm10",
+    "Gm11",
+    "Gm12",
+    "Gm13",
+    "Gm14",
+    "Gm15",
+    "Gm16",
+    "Gm17",
+    "Gm18",
+    "Gm19",
+    "Gm20"
+  ],
+  "gwas_chromosomes": [
+    "Gm01",
+    "Gm02",
+    "Gm03",
+    "Gm04",
+    "Gm05",
+    "Gm06",
+    "Gm07",
+    "Gm08",
+    "Gm09",
+    "Gm10",
+    "Gm11",
+    "Gm12",
+    "Gm13",
+    "Gm14",
+    "Gm15",
+    "Gm16",
+    "Gm17",
+    "Gm18",
+    "Gm19",
+    "Gm20"
+  ],
+  "qtl_years": {
+    "2024": 13,
+    "2025": 37,
+    "2026": 10
+  },
+  "gwas_years": {
+    "2024": 13,
+    "2025": 26,
+    "2026": 21
+  },
   "skipped_failed_crossref": [],
-  "unique_dois_checked": 18
+  "unique_dois_checked": 31,
+  "unique_dois_verified": 31
 }

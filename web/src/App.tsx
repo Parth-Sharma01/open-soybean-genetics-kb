@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
+  AlertCircle,
   Bookmark,
   BookOpen,
   Calendar,
@@ -8,9 +9,9 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Copy,
   Download,
-  ExternalLink,
   GitBranch,
   Home,
   Info,
@@ -26,20 +27,34 @@ import {
   Unlock,
   Upload,
   X,
+  XCircle,
 } from 'lucide-react';
 import literatureData from './data/literature.json';
+import reviewQueueData from './data/review_queue.json';
+import rejectedRecordsData from './data/rejected_records.json';
+import auditSummaryData from './data/audit_summary.json';
 import qtlData from './data/qtl.json';
 import gwasData from './data/gwas.json';
 import { HomeSection } from './components/HomeSection';
+import { QtlGwasSection } from './components/QtlGwasSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
-import type { GWASRecord, LiteraturePaper, QTLRecord } from './types';
+import { GENETICS_GLOSSARY } from './utils/genetics';
+import type {
+  AuditSummary,
+  GWASRecord,
+  LiteraturePaper,
+  QTLRecord,
+  RejectedLiteraturePaper,
+} from './types';
 
 const papers = (literatureData as LiteraturePaper[]).filter(
   (p) => p.verification_status === 'VERIFIED',
 );
+const pendingPapers = reviewQueueData as LiteraturePaper[];
+const rejectedPapers = rejectedRecordsData as RejectedLiteraturePaper[];
+const auditSummary = auditSummaryData as AuditSummary;
 const qtls = (qtlData as QTLRecord[]).filter((q) => q.verification_status === 'VERIFIED');
 const gwasList = (gwasData as GWASRecord[]).filter((g) => g.verification_status === 'VERIFIED');
-const ALL_CHROMOSOMES = Array.from({ length: 20 }, (_, i) => `Gm${String(i + 1).padStart(2, '0')}`);
 
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 const LOHANILAB_URL = 'https://lohanilab.com';
@@ -48,6 +63,7 @@ const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffector
 const PAPERS_PER_PAGE = 6;
 
 type ActiveView = 'home' | 'literature' | 'soyqtldb' | 'methodology' | 'about';
+type LitTab = 'verified' | 'pending' | 'rejected';
 
 function SoybeanLeafLogo() {
   return (
@@ -142,16 +158,82 @@ function formatDateBadge(paper: LiteraturePaper): { primary: string; note?: stri
   return { primary: String(paper.year ?? 'n.d.') };
 }
 
+function stripHtml(text: string): string {
+  return (text || '').replace(/<\/?[a-zA-Z][^>]*>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function humanizeReason(raw: string): string {
+  return raw
+    .split(';')
+    .map((p) => p.trim())
+    .filter((p) => p && !p.includes('differs from issue date'))
+    .map((p) => {
+      const m = p.match(/^(Off-target\/non-primary|Editorial or tangential) topic pattern in title:\s*(.+)$/);
+      if (m) {
+        const term = m[2].replace(/\\b/g, '').replace(/[\^$]/g, '').trim().replace(/:$/, '');
+        return `${m[1]}: "${term}"`;
+      }
+      return p.replace(/\\b/g, '').replace(/\^/g, '');
+    })
+    .join(' · ');
+}
+
+function pendingReason(paper: LiteraturePaper): string {
+  const ev = paper.evidence;
+  const parts: string[] = [];
+  if (paper.verification_status === 'PARTIALLY VERIFIED') {
+    parts.push('Partially verified — incomplete metadata or Crossref DOI mismatch');
+  }
+  if (ev?.relevance_passed === false && ev.relevance_reason) {
+    parts.push(humanizeReason(ev.relevance_reason));
+  }
+  if (ev?.crossref_checked && ev.crossref_status && ev.crossref_status !== 'ok') {
+    parts.push(`Crossref: ${ev.crossref_status}`);
+  }
+  if (ev?.crossref_title_match != null && ev.crossref_title_match < 0.72) {
+    parts.push(`Low Crossref title match (${Math.round(ev.crossref_title_match * 100)}%)`);
+  }
+  for (const n of ev?.notes ?? []) {
+    const hn = humanizeReason(n);
+    if (hn && !parts.includes(hn)) parts.push(hn);
+  }
+  return parts.length > 0 ? parts.join(' · ') : 'Flagged for supervisor relevance & metadata cross-check';
+}
+
+function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string; query: string } {
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const v = sp.get('view');
+    const view: ActiveView =
+      v === 'literature' || v === 'soyqtldb' || v === 'methodology' || v === 'about' || v === 'home'
+        ? v
+        : 'home';
+    const t = sp.get('tab');
+    const litTab: LitTab = t === 'pending' || t === 'rejected' || t === 'verified' ? t : 'verified';
+    return {
+      view,
+      litTab,
+      topic: sp.get('topic') || 'all',
+      query: sp.get('q') || '',
+    };
+  } catch {
+    return { view: 'home', litTab: 'verified', topic: 'all', query: '' };
+  }
+}
+
 export function App() {
+  const init = useMemo(() => readInitialParams(), []);
   const [dark, setDark] = useState(false);
-  const [activeNav, setActiveNav] = useState<ActiveView>('home');
+  const [activeNav, setActiveNav] = useState<ActiveView>(init.view);
 
   // Literature state
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [litTab, setLitTab] = useState<LitTab>(init.litTab);
+  const [searchInput, setSearchInput] = useState(init.query);
+  const [searchQuery, setSearchQuery] = useState(init.query);
   const [selectedYear, setSelectedYear] = useState('all');
-  const [selectedTopic, setSelectedTopic] = useState('all');
+  const [selectedTopic, setSelectedTopic] = useState(init.topic);
   const [selectedJournal, setSelectedJournal] = useState('all');
+  const [soyMatchFilter, setSoyMatchFilter] = useState<'all' | 'indexed' | 'new'>('all');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'title'>('newest');
   const [oaOnly, setOaOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
@@ -169,19 +251,29 @@ export function App() {
   const [suggestText, setSuggestText] = useState('');
   const [suggestCopied, setSuggestCopied] = useState(false);
 
-  // Verified QTL & GWAS preview state (from SoybeanQTLdb v1.0)
-  const [catTab, setCatTab] = useState<'qtl' | 'gwas'>('qtl');
-  const [selectedChr, setSelectedChr] = useState('all');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [minScore, setMinScore] = useState('');
-  const [genomeChr, setGenomeChr] = useState('Gm08');
-
   const searchRef = useRef<HTMLInputElement>(null);
   const importSavedRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
+
+  // Keep shareable URL synced cleanly (inspired by SoybeanQTLdb)
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams();
+      if (activeNav !== 'home') sp.set('view', activeNav);
+      if (activeNav === 'literature') {
+        if (litTab !== 'verified') sp.set('tab', litTab);
+        if (selectedTopic !== 'all') sp.set('topic', selectedTopic);
+        if (searchQuery.trim()) sp.set('q', searchQuery.trim());
+      }
+      const next = sp.toString() ? `${window.location.pathname}?${sp.toString()}` : window.location.pathname;
+      window.history.replaceState({}, '', next);
+    } catch {
+      // ignore history errors
+    }
+  }, [activeNav, litTab, selectedTopic, searchQuery]);
 
   useEffect(() => {
     try {
@@ -241,6 +333,55 @@ export function App() {
     URL.revokeObjectURL(url);
   };
 
+  const exportCrossCheckCsv = (kind: 'verified' | 'pending') => {
+    if (kind === 'verified') {
+      downloadCsv(
+        'verified_literature_for_dr_lohani.csv',
+        papers.map((r) => ({
+          id: r.id,
+          status: r.verification_status,
+          year_online: r.year ?? '',
+          date_published_online: r.date_published_online ?? '',
+          date_issue: r.date_issue ?? '',
+          title: r.title,
+          authors: r.authors.slice(0, 5).join('; '),
+          journal: r.journal,
+          doi: r.doi ?? '',
+          pmid: r.pmid ?? '',
+          crossref_title_match: r.evidence?.crossref_title_match ?? '',
+          in_soyqtldb: r.soyqtldb_match?.indexed ? 'Yes' : 'No',
+          soyqtldb_loci: r.soyqtldb_match?.records ?? 0,
+          source_url: r.source_url ?? '',
+          dr_lohani_decision: '',
+          notes: '',
+        })),
+      );
+    } else {
+      downloadCsv(
+        'pending_cross_check_for_dr_lohani.csv',
+        pendingPapers.map((r) => ({
+          id: r.id,
+          status: r.verification_status,
+          why_pending: pendingReason(r),
+          year_online: r.year ?? '',
+          date_published_online: r.date_published_online ?? '',
+          date_issue: r.date_issue ?? '',
+          title: r.title,
+          authors: r.authors.slice(0, 5).join('; '),
+          journal: r.journal,
+          doi: r.doi ?? '',
+          pmid: r.pmid ?? '',
+          crossref_status: r.evidence?.crossref_status ?? '',
+          crossref_title_match: r.evidence?.crossref_title_match ?? '',
+          in_soyqtldb: r.soyqtldb_match?.indexed ? 'Yes' : 'No',
+          source_url: r.source_url ?? '',
+          dr_lohani_decision: '',
+          notes: '',
+        })),
+      );
+    }
+  };
+
   const years = useMemo(
     () =>
       Array.from(new Set(papers.map((p) => p.year).filter((y): y is number => y !== null))).sort(
@@ -251,37 +392,6 @@ export function App() {
   const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), []);
   const journals = useMemo(() => Array.from(new Set(papers.map((p) => p.journal).filter(Boolean))).sort(), []);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
-  const qtlGwasCategories = useMemo(
-    () =>
-      Array.from(
-        new Set([...qtls.map((q) => q.trait_category), ...gwasList.map((g) => g.trait_category)]),
-      ).sort(),
-    [],
-  );
-  const filteredQtls = useMemo(() => {
-    const min = minScore ? parseFloat(minScore) : null;
-    return qtls.filter((q) => {
-      if (selectedChr !== 'all' && q.chromosome !== selectedChr) return false;
-      if (selectedCategory !== 'all' && q.trait_category !== selectedCategory) return false;
-      if (min !== null && !Number.isNaN(min) && (q.lod_score ?? -1) < min) return false;
-      return true;
-    });
-  }, [selectedChr, selectedCategory, minScore]);
-  const filteredGwas = useMemo(() => {
-    const min = minScore ? parseFloat(minScore) : null;
-    return gwasList.filter((g) => {
-      if (selectedChr !== 'all' && g.chromosome !== selectedChr) return false;
-      if (selectedCategory !== 'all' && g.trait_category !== selectedCategory) return false;
-      if (min !== null && !Number.isNaN(min) && (g.minus_log10_p ?? -1) < min) return false;
-      return true;
-    });
-  }, [selectedChr, selectedCategory, minScore]);
-  const maxCoord = useMemo(
-    () => Math.max(...qtls.map((q) => q.end_pos ?? 0), ...gwasList.map((g) => g.position ?? 0), 55_000_000),
-    [],
-  );
-  const genomeQtls = useMemo(() => qtls.filter((q) => q.chromosome === genomeChr), [genomeChr]);
-  const genomeGwas = useMemo(() => gwasList.filter((g) => g.chromosome === genomeChr), [genomeChr]);
 
   const filteredPapers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -291,6 +401,8 @@ export function App() {
       if (selectedYear !== 'all' && String(p.year) !== selectedYear) return false;
       if (selectedTopic !== 'all' && !p.topics.includes(selectedTopic)) return false;
       if (selectedJournal !== 'all' && p.journal !== selectedJournal) return false;
+      if (soyMatchFilter === 'indexed' && !p.soyqtldb_match?.indexed) return false;
+      if (soyMatchFilter === 'new' && p.soyqtldb_match?.indexed) return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -316,7 +428,7 @@ export function App() {
       }
       return a.title.localeCompare(b.title);
     });
-  }, [searchQuery, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, sortBy]);
+  }, [searchQuery, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPapers.length / PAPERS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -333,7 +445,8 @@ export function App() {
     return Array.from({ length: end - start + 1 }, (_, i) => start + i);
   }, [safePage, totalPages]);
 
-  const openLiteratureWithTopic = (topic?: string) => {
+  const openLiteratureWithTopic = (topic?: string, targetTab: LitTab = 'verified') => {
+    setLitTab(targetTab);
     if (topic) {
       setSelectedTopic(topic);
       setPage(1);
@@ -382,7 +495,7 @@ export function App() {
                   active={activeNav === 'soyqtldb'}
                   onClick={() => setActiveNav('soyqtldb')}
                   icon={<GitBranch className="h-3.5 w-3.5" />}
-                  label="QTL & GWAS (soyQTLdb)"
+                  label="QTL & GWAS (2024–26)"
                 />
                 <NavButton
                   active={activeNav === 'methodology'}
@@ -403,6 +516,7 @@ export function App() {
                   type="button"
                   onClick={() => {
                     setActiveNav('literature');
+                    setLitTab('verified');
                     setTimeout(() => searchRef.current?.focus(), 60);
                   }}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
@@ -428,6 +542,7 @@ export function App() {
               papers={papers}
               qtlCount={qtls.length}
               gwasCount={gwasList.length}
+              pendingCount={pendingPapers.length}
               onOpenLiterature={openLiteratureWithTopic}
               onOpenSoyQtlDb={() => {
                 setActiveNav('soyqtldb');
@@ -445,26 +560,85 @@ export function App() {
             />
           )}
 
-          {/* LITERATURE ARCHIVE VIEW */}
+          {/* LITERATURE ARCHIVE + TRANSPARENT VERIFICATION TABS */}
           {activeNav === 'literature' && (
             <section className="panel-card overflow-hidden rounded-2xl">
-              <div className="botanical-bg px-5 pt-7 pb-5 sm:px-7">
+              <div className="botanical-bg px-5 pt-7 pb-0 sm:px-7">
                 <div className="grid items-end gap-6 lg:grid-cols-12">
                   <div className="lg:col-span-7">
                     <h2 className="font-serif-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[2.25rem]">
-                      Verified Soybean Literature Archive
+                      Soybean Literature Archive &amp; Audit
                     </h2>
                     <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {papers.length} <em>Glycine max</em> publications cross-verified via NCBI PubMed XML and Crossref DOI metadata. Unverified and rejected records are excluded from public view.
+                      Clearly separated by verification status for supervisor cross-check: <strong>{papers.length} Verified</strong> (PubMed + Crossref), <strong>{pendingPapers.length} Pending Cross-Check</strong>, and <strong>{rejectedPapers.length} Rejected</strong> off-target records.
                     </p>
+                  </div>
 
+                  <div className="lg:col-span-5">
+                    <div
+                      className="grid grid-cols-2 divide-x divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] backdrop-blur-md sm:grid-cols-4 sm:divide-y-0"
+                      style={{ backgroundColor: 'var(--stat-glass)' }}
+                    >
+                      <StatCell icon={<CheckCircle2 className="h-4 w-4 text-[var(--forest)]" />} value={papers.length} label="Verified" />
+                      <StatCell icon={<Clock className="h-4 w-4 text-[#9a6700] dark:text-[#f0cb78]" />} value={pendingPapers.length} label="Pending Review" />
+                      <StatCell icon={<XCircle className="h-4 w-4 text-[#9b3d3d] dark:text-[#e99696]" />} value={rejectedPapers.length} label="Rejected Log" />
+                      <StatCell icon={<GitBranch className="h-4 w-4 text-[var(--botanical)]" />} value={auditSummary.verified_indexed_in_soyqtldb} label="In soyQTLdb" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* VERIFICATION STATUS TABS */}
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setLitTab('verified')}
+                    className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                      litTab === 'verified'
+                        ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Verified Archive ({papers.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLitTab('pending')}
+                    className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                      litTab === 'pending'
+                        ? 'border-[#8a5b00] bg-[#8a5b00] text-white'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[#664400] dark:text-[#f0cb78]'
+                    }`}
+                  >
+                    <Clock className="h-3.5 w-3.5" />
+                    Pending Dr. Lohani&apos;s Review ({pendingPapers.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLitTab('rejected')}
+                    className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                      litTab === 'rejected'
+                        ? 'border-[#5a6560] bg-[#46524d] text-white'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    <XCircle className="h-3.5 w-3.5" />
+                    Rejected Audit Log ({rejectedPapers.length})
+                  </button>
+                </div>
+              </div>
+
+              {/* TAB 1: VERIFIED ARCHIVE */}
+              {litTab === 'verified' && (
+                <div className="px-5 pt-5 pb-5 sm:px-7">
+                  <div className="mb-4 space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3.5">
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
                         setSearchQuery(searchInput);
                         setPage(1);
                       }}
-                      className="mt-5 flex overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] shadow-xs"
+                      className="flex overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] shadow-xs"
                     >
                       <div className="flex flex-1 items-center gap-2.5 px-4">
                         <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
@@ -478,18 +652,18 @@ export function App() {
                             setPage(1);
                           }}
                           placeholder="Search title, author, abstract, DOI, PMID, topic, or keyword..."
-                          className="w-full bg-transparent py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                          className="w-full bg-transparent py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="bg-[var(--forest)] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--forest-hover)] cursor-pointer"
+                        className="bg-[var(--forest)] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--forest-hover)] cursor-pointer"
                       >
                         Search
                       </button>
                     </form>
 
-                    <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <FilterSelect
                         icon={<Calendar className="h-3.5 w-3.5" />}
                         value={selectedYear}
@@ -521,6 +695,21 @@ export function App() {
                         options={journals.map((j) => ({ value: j, label: j }))}
                       />
                       <FilterSelect
+                        icon={<GitBranch className="h-3.5 w-3.5" />}
+                        value={soyMatchFilter}
+                        onChange={(v) => {
+                          setSoyMatchFilter(v as 'all' | 'indexed' | 'new');
+                          setPage(1);
+                        }}
+                        defaultLabel="soyQTLdb: All"
+                        includeDefault={false}
+                        options={[
+                          { value: 'all', label: 'soyQTLdb: All' },
+                          { value: 'indexed', label: `In soyQTLdb (${auditSummary.verified_indexed_in_soyqtldb})` },
+                          { value: 'new', label: `New 2026 (${auditSummary.verified_new_not_in_soyqtldb})` },
+                        ]}
+                      />
+                      <FilterSelect
                         icon={<SlidersHorizontal className="h-3.5 w-3.5" />}
                         value={sortBy}
                         onChange={(v) => setSortBy(v as 'newest' | 'oldest' | 'title')}
@@ -545,7 +734,7 @@ export function App() {
                         }`}
                       >
                         <Unlock className="h-3.5 w-3.5" />
-                        PMC Open Access
+                        OA ({oaCount})
                       </button>
                       <button
                         type="button"
@@ -561,6 +750,22 @@ export function App() {
                       >
                         <Bookmark className="h-3.5 w-3.5" fill={savedOnly ? 'currentColor' : 'none'} />
                         Saved ({bookmarks.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => exportCrossCheckCsv('verified')}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--forest)] hover:border-[var(--botanical)] cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Cross-Check CSV
+                      </button>
+                      <button
+                        type="button"
+                        onClick={exportAllBibtex}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        BibTeX
                       </button>
                       <button
                         type="button"
@@ -588,14 +793,6 @@ export function App() {
                       />
                       <button
                         type="button"
-                        onClick={exportAllBibtex}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        Export BibTeX
-                      </button>
-                      <button
-                        type="button"
                         onClick={() => setShowSuggestModal(true)}
                         className="inline-flex items-center gap-1 rounded-lg bg-[var(--forest)] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
                       >
@@ -604,553 +801,403 @@ export function App() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5">
-                    <div
-                      className="grid grid-cols-2 divide-x divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] backdrop-blur-md sm:grid-cols-3 sm:divide-y-0"
-                      style={{ backgroundColor: 'var(--stat-glass)' }}
-                    >
-                      <StatCell icon={<CheckCircle2 className="h-5 w-5" />} value={papers.length} label="VERIFIED Papers" />
-                      <StatCell icon={<Unlock className="h-5 w-5" />} value={oaCount} label="PMC Open Access" />
-                      <StatCell icon={<Tag className="h-5 w-5" />} value={topics.length} label="Controlled Topics" />
+                  <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                    <table className="w-full min-w-[1120px] border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
+                          <th className="w-10 px-3 py-2.5 text-center">#</th>
+                          <th className="w-24 px-3 py-2.5">Date</th>
+                          <th className="w-[23%] px-3 py-2.5">Title &amp; Authors</th>
+                          <th className="w-[11%] px-3 py-2.5">Journal</th>
+                          <th className="w-[13%] px-3 py-2.5">Topics</th>
+                          <th className="w-[12%] px-3 py-2.5">Sources</th>
+                          <th className="w-[15%] px-3 py-2.5" title={GENETICS_GLOSSARY.verified}>
+                            Verification &amp; soyQTLdb
+                          </th>
+                          <th className="w-[11%] px-3 py-2.5 text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)]">
+                        {pagePapers.map((paper, idx) => {
+                          const rowNum = (safePage - 1) * PAPERS_PER_PAGE + idx + 1;
+                          const isSaved = bookmarks.includes(paper.id);
+                          const dateInfo = formatDateBadge(paper);
+                          const crScore = paper.evidence?.crossref_title_match;
+                          return (
+                            <tr key={paper.id} className="align-top transition-colors hover:bg-[var(--table-hover)]">
+                              <td className="px-3 py-3 text-center text-[var(--text-muted)]">{rowNum}</td>
+                              <td className="px-3 py-3 whitespace-nowrap">
+                                <span className="font-semibold text-[var(--text-primary)]">{dateInfo.primary}</span>
+                                {dateInfo.note && (
+                                  <span className="mt-0.5 block rounded bg-[#f8efd9] px-1.5 py-0.5 text-[9.5px] font-medium text-[#855a0a] dark:bg-[#3d3013] dark:text-[#f0cb78]">
+                                    {dateInfo.note}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="px-3 py-3">
+                                <div className="font-semibold leading-snug text-[var(--text-primary)]">
+                                  {stripHtml(paper.title)}
+                                </div>
+                                <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+                                  {shortAuthors(paper.authors)}
+                                </div>
+                              </td>
+                              <td className="px-3 py-3 italic text-[var(--text-secondary)]">
+                                {paper.journal || 'Not reported'}
+                              </td>
+                              <td className="px-3 py-3">
+                                <div className="flex flex-wrap gap-1">
+                                  {paper.topics.slice(0, 2).map((t) => (
+                                    <button
+                                      key={t}
+                                      type="button"
+                                      onClick={() => {
+                                        setSelectedTopic(t);
+                                        setPage(1);
+                                      }}
+                                      className="rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--badge-text)] hover:opacity-85 cursor-pointer"
+                                    >
+                                      {t}
+                                    </button>
+                                  ))}
+                                </div>
+                              </td>
+                              <td className="px-3 py-3 whitespace-nowrap">
+                                <div className="flex flex-col gap-1">
+                                  {paper.doi && (
+                                    <a
+                                      href={`https://doi.org/${paper.doi}`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      title={paper.doi}
+                                      className="inline-flex w-fit items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:border-[var(--botanical)] hover:underline"
+                                    >
+                                      <Link2 className="h-3 w-3 shrink-0" />
+                                      DOI ↗
+                                    </a>
+                                  )}
+                                  {paper.source_url && (
+                                    <a
+                                      href={paper.source_url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex w-fit items-center gap-1 text-[10px] font-semibold text-[var(--botanical)] hover:underline"
+                                    >
+                                      {paper.source_database || 'PubMed'} {paper.source_id} ↗
+                                    </a>
+                                  )}
+                                  {paper.open_access_verified && paper.open_access_url ? (
+                                    <a
+                                      href={paper.open_access_url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex w-fit items-center gap-1 text-[10px] font-medium text-[var(--oa-text)] hover:underline"
+                                    >
+                                      <Unlock className="h-2.5 w-2.5" />
+                                      PMC Open Access
+                                    </a>
+                                  ) : (
+                                    <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
+                                      <Lock className="h-2.5 w-2.5" />
+                                      Publisher page
+                                    </span>
+                                  )}
+                                </div>
+                              </td>
+                              <td className="px-3 py-3 whitespace-nowrap">
+                                <div className="flex flex-col gap-1">
+                                  <span
+                                    title={GENETICS_GLOSSARY.verified}
+                                    className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]"
+                                  >
+                                    <CheckCircle2 className="h-2.5 w-2.5" />
+                                    VERIFIED{crScore != null ? ` (${Math.round(crScore * 100)}%)` : ''}
+                                  </span>
+                                  {paper.soyqtldb_match?.indexed ? (
+                                    <a
+                                      href={paper.soyqtldb_match.url || SOYQTLDB_URL}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      title={GENETICS_GLOSSARY.soyqtldb_match}
+                                      className="inline-flex w-fit items-center gap-1 rounded-full bg-[#e3eef9] px-2 py-0.5 text-[9.5px] font-semibold text-[#1e4f8a] hover:underline dark:bg-[#172f4d] dark:text-[#95c4f4]"
+                                    >
+                                      <GitBranch className="h-2.5 w-2.5" />
+                                      {paper.soyqtldb_match.records > 0
+                                        ? `In soyQTLdb (${paper.soyqtldb_match.records} loci) ↗`
+                                        : 'Listed in soyQTLdb (screened) ↗'}
+                                    </a>
+                                  ) : (
+                                    <span
+                                      title="Verified 2026 paper not yet indexed in SoybeanQTLdb v1.0 publications.csv"
+                                      className="inline-flex w-fit items-center rounded-full bg-[var(--surface-soft)] px-2 py-0.5 text-[9.5px] font-medium text-[var(--text-secondary)]"
+                                    >
+                                      New · Not in soyQTLdb yet
+                                    </span>
+                                  )}
+                                </div>
+                              </td>
+                              <td className="px-3 py-3">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => copyCitation(paper.id, toBibtex(paper))}
+                                    className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)] cursor-pointer"
+                                    title="Copy BibTeX"
+                                    aria-label="Copy BibTeX"
+                                  >
+                                    {copiedId === paper.id ? (
+                                      <Check className="h-3.5 w-3.5 text-[var(--botanical)]" />
+                                    ) : (
+                                      <Copy className="h-3.5 w-3.5" />
+                                    )}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleBookmark(paper.id)}
+                                    className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+                                      isSaved
+                                        ? 'border-[var(--forest)] bg-[var(--badge-bg)] text-[var(--forest)]'
+                                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)]'
+                                    }`}
+                                    title={isSaved ? 'Remove bookmark' : 'Bookmark paper'}
+                                    aria-label="Bookmark paper"
+                                  >
+                                    <Bookmark className="h-3.5 w-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setActivePaper(paper)}
+                                    className="rounded-md bg-[var(--forest)] px-2.5 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap hover:bg-[var(--forest-hover)] cursor-pointer"
+                                  >
+                                    View
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                        {pagePapers.length === 0 && (
+                          <tr>
+                            <td colSpan={8} className="py-10 text-center text-sm text-[var(--text-muted)]">
+                              No verified papers match your current search or filter settings.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                    <p>
+                      {filteredPapers.length === 0
+                        ? 'Showing 0 papers'
+                        : `Showing ${(safePage - 1) * PAPERS_PER_PAGE + 1}–${Math.min(
+                            safePage * PAPERS_PER_PAGE,
+                            filteredPapers.length,
+                          )} of ${filteredPapers.length} verified papers`}
+                    </p>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={safePage <= 1}
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
+                        aria-label="Previous page"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                      </button>
+                      {pageNumbers.map((num) => (
+                        <button
+                          key={num}
+                          type="button"
+                          onClick={() => setPage(num)}
+                          className={`flex h-7 min-w-7 items-center justify-center rounded-md border px-2 text-xs font-semibold cursor-pointer ${
+                            num === safePage
+                              ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)]'
+                          }`}
+                        >
+                          {num}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        disabled={safePage >= totalPages}
+                        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
+                        aria-label="Next page"
+                      >
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              <div className="px-5 pt-2 pb-4 sm:px-7">
-                <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                  <table className="w-full min-w-[1120px] border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
-                        <th className="w-10 px-3 py-2.5 text-center">#</th>
-                        <th className="w-20 px-3 py-2.5">Date</th>
-                        <th className="w-[21%] px-3 py-2.5">Title</th>
-                        <th className="w-[10%] px-3 py-2.5">Authors</th>
-                        <th className="w-[11%] px-3 py-2.5">Journal</th>
-                        <th className="w-[13%] px-3 py-2.5">Topics</th>
-                        <th className="w-[12%] px-3 py-2.5">Sources</th>
-                        <th className="w-[10%] px-3 py-2.5">Status</th>
-                        <th className="w-[11%] px-3 py-2.5 text-right">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border)]">
-                      {pagePapers.map((paper, idx) => {
-                        const rowNum = (safePage - 1) * PAPERS_PER_PAGE + idx + 1;
-                        const isSaved = bookmarks.includes(paper.id);
-                        const dateInfo = formatDateBadge(paper);
-                        return (
-                          <tr key={paper.id} className="align-middle transition-colors hover:bg-[var(--table-hover)]">
-                            <td className="px-3 py-3 text-center text-[var(--text-muted)]">{rowNum}</td>
+              {/* TAB 2: PENDING CROSS-CHECK QUEUE (FOR DR. LOHANI) */}
+              {litTab === 'pending' && (
+                <div className="px-5 pt-5 pb-5 sm:px-7">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3c882] bg-[#fcf6e3] p-4 text-xs dark:border-[#6e5520] dark:bg-[#2b220f]">
+                    <div className="flex items-start gap-2.5 max-w-3xl">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9a6700] dark:text-[#f0cb78]" />
+                      <div>
+                        <p className="font-bold text-[#6e4900] dark:text-[#f5d88a]">
+                          Not Verified Yet — Held Back for Dr. Neeta Lohani&apos;s Cross-Check
+                        </p>
+                        <p className="mt-0.5 leading-relaxed text-[#7c5812] dark:text-[#e3c98a]">
+                          These <strong>{pendingPapers.length} records</strong> are excluded from the public Verified Archive because of incomplete metadata, Crossref match issues, or borderline topic relevance. Export the CSV below (it includes blank <em>Decision</em> and <em>Notes</em> columns for Excel sign-off).
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => exportCrossCheckCsv('pending')}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#9a6700] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#7d5300] cursor-pointer"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Export Pending CSV ({pendingPapers.length})
+                    </button>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                    <table className="w-full min-w-[980px] border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
+                          <th className="w-10 px-3 py-2.5 text-center">#</th>
+                          <th className="px-3 py-2.5">Status</th>
+                          <th className="w-[30%] px-3 py-2.5">Title &amp; Authors</th>
+                          <th className="w-[24%] px-3 py-2.5">Why Pending Cross-Check</th>
+                          <th className="px-3 py-2.5">Sources</th>
+                          <th className="px-3 py-2.5 text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)]">
+                        {pendingPapers.map((p, idx) => (
+                          <tr key={p.id} className="align-top hover:bg-[var(--table-hover)]">
+                            <td className="px-3 py-3 text-center text-[var(--text-muted)]">{idx + 1}</td>
                             <td className="px-3 py-3 whitespace-nowrap">
-                              <span className="font-semibold text-[var(--text-primary)]">{dateInfo.primary}</span>
-                              {dateInfo.note && (
-                                <span className="block text-[10px] text-[var(--text-muted)]">{dateInfo.note}</span>
-                              )}
-                            </td>
-                            <td className="px-3 py-3 font-semibold leading-snug text-[var(--text-primary)]">
-                              {paper.title}
-                            </td>
-                            <td className="px-3 py-3 text-[var(--text-secondary)]">
-                              {shortAuthors(paper.authors)}
-                            </td>
-                            <td className="px-3 py-3 italic text-[var(--text-secondary)]">
-                              {paper.journal || 'Not reported'}
-                            </td>
-                            <td className="px-3 py-3">
-                              <div className="flex flex-wrap gap-1">
-                                {paper.topics.slice(0, 2).map((t) => (
-                                  <button
-                                    key={t}
-                                    type="button"
-                                    onClick={() => {
-                                      setSelectedTopic(t);
-                                      setPage(1);
-                                    }}
-                                    className="rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--badge-text)] hover:opacity-85 cursor-pointer"
-                                  >
-                                    {t}
-                                  </button>
-                                ))}
-                              </div>
-                            </td>
-                            <td className="px-3 py-3 whitespace-nowrap">
-                              <div className="flex flex-col gap-1">
-                                {paper.doi && (
-                                  <a
-                                    href={`https://doi.org/${paper.doi}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    title={paper.doi}
-                                    className="inline-flex w-fit items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:border-[var(--botanical)] hover:underline"
-                                  >
-                                    <Link2 className="h-3 w-3 shrink-0" />
-                                    DOI ↗
-                                  </a>
-                                )}
-                                {paper.source_url && (
-                                  <a
-                                    href={paper.source_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex w-fit items-center gap-1 text-[10px] font-semibold text-[var(--botanical)] hover:underline"
-                                  >
-                                    {paper.source_database || 'Source'} {paper.source_id} ↗
-                                  </a>
-                                )}
-                              </div>
-                            </td>
-                            <td className="px-3 py-3 whitespace-nowrap">
-                              <div className="flex flex-col gap-1">
-                                <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
-                                  <CheckCircle2 className="h-2.5 w-2.5" />
-                                  VERIFIED
-                                </span>
-                                {paper.open_access_verified && paper.open_access_url ? (
-                                  <a
-                                    href={paper.open_access_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex w-fit items-center gap-1 text-[10px] font-medium text-[var(--botanical)] hover:underline"
-                                  >
-                                    <Unlock className="h-2.5 w-2.5" />
-                                    PMC Full Text
-                                  </a>
-                                ) : (
-                                  <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-                                    <Lock className="h-2.5 w-2.5" />
-                                    Publisher
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#f8efd9] px-2 py-0.5 text-[10px] font-bold text-[#855a0a] dark:bg-[#3d3013] dark:text-[#f0cb78]">
+                                <Clock className="h-2.5 w-2.5" />
+                                {p.verification_status}
+                              </span>
+                              <div className="mt-1 text-[10px] text-[var(--text-muted)]">
+                                {formatDateBadge(p).primary}
+                                {p.soyqtldb_match?.indexed && (
+                                  <span className="block font-semibold text-[#1e4f8a] dark:text-[#95c4f4]">
+                                    Already in soyQTLdb ✓
                                   </span>
                                 )}
                               </div>
                             </td>
                             <td className="px-3 py-3">
-                              <div className="flex items-center justify-end gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => copyCitation(paper.id, toBibtex(paper))}
-                                  className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)] cursor-pointer"
-                                  title="Copy BibTeX"
-                                  aria-label="Copy BibTeX"
-                                >
-                                  {copiedId === paper.id ? (
-                                    <Check className="h-3.5 w-3.5 text-[var(--botanical)]" />
-                                  ) : (
-                                    <Copy className="h-3.5 w-3.5" />
-                                  )}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => toggleBookmark(paper.id)}
-                                  className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors cursor-pointer ${
-                                    isSaved
-                                      ? 'border-[var(--forest)] bg-[var(--badge-bg)] text-[var(--forest)]'
-                                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)]'
-                                  }`}
-                                  title={isSaved ? 'Remove bookmark' : 'Bookmark paper'}
-                                  aria-label="Bookmark paper"
-                                >
-                                  <Bookmark className="h-3.5 w-3.5" fill={isSaved ? 'currentColor' : 'none'} />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setActivePaper(paper)}
-                                  className="rounded-md bg-[var(--forest)] px-2.5 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap hover:bg-[var(--forest-hover)] cursor-pointer"
-                                >
-                                  View Abstract
-                                </button>
+                              <div className="font-semibold leading-snug text-[var(--text-primary)]">{stripHtml(p.title)}</div>
+                              <div className="mt-1 text-[10.5px] text-[var(--text-muted)]">
+                                {shortAuthors(p.authors)} · <em>{p.journal}</em>
                               </div>
                             </td>
+                            <td className="px-3 py-3 text-[11px] font-medium leading-relaxed text-[#5c3e05] dark:text-[#e8ce8f]">
+                              {pendingReason(p)}
+                            </td>
+                            <td className="px-3 py-3 whitespace-nowrap">
+                              <div className="flex flex-col gap-1">
+                                {p.doi && (
+                                  <a
+                                    href={`https://doi.org/${p.doi}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex w-fit items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:underline"
+                                  >
+                                    <Link2 className="h-3 w-3" /> DOI ↗
+                                  </a>
+                                )}
+                                {p.source_url && (
+                                  <a
+                                    href={p.source_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-[10px] font-semibold text-[var(--botanical)] hover:underline"
+                                  >
+                                    PubMed {p.source_id} ↗
+                                  </a>
+                                )}
+                              </div>
+                            </td>
+                            <td className="px-3 py-3 text-right whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={() => setActivePaper(p)}
+                                className="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[#9a6700] cursor-pointer"
+                              >
+                                Inspect
+                              </button>
+                            </td>
                           </tr>
-                        );
-                      })}
-                      {pagePapers.length === 0 && (
-                        <tr>
-                          <td colSpan={9} className="py-10 text-center text-sm text-[var(--text-muted)]">
-                            No verified papers match your current search or filter settings.
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                  <p>
-                    {filteredPapers.length === 0
-                      ? 'Showing 0 papers'
-                      : `Showing ${(safePage - 1) * PAPERS_PER_PAGE + 1}–${Math.min(
-                          safePage * PAPERS_PER_PAGE,
-                          filteredPapers.length,
-                        )} of ${filteredPapers.length} verified papers`}
-                  </p>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      disabled={safePage <= 1}
-                      onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
-                      aria-label="Previous page"
-                    >
-                      <ChevronLeft className="h-3.5 w-3.5" />
-                    </button>
-                    {pageNumbers.map((num) => (
-                      <button
-                        key={num}
-                        type="button"
-                        onClick={() => setPage(num)}
-                        className={`flex h-7 min-w-7 items-center justify-center rounded-md border px-2 text-xs font-semibold cursor-pointer ${
-                          num === safePage
-                            ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--botanical)]'
-                        }`}
-                      >
-                        {num}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      disabled={safePage >= totalPages}
-                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
-                      aria-label="Next page"
-                    >
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
-              </div>
+              )}
+
+              {/* TAB 3: REJECTED AUDIT LOG */}
+              {litTab === 'rejected' && (
+                <div className="px-5 pt-5 pb-5 sm:px-7">
+                  <div className="mb-4 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-4 text-xs text-[var(--text-secondary)]">
+                    <strong>Audit Transparency:</strong> These <strong>{rejectedPapers.length} records</strong> were deliberately rejected during PubMed/manual screening (e.g., animal feed trials, insect pests, bacterial taxonomy, optical sensors, or corrigenda) and are preserved here instead of being silently deleted.
+                  </div>
+                  <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                    <table className="w-full min-w-[900px] border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
+                          <th className="w-10 px-3 py-2.5 text-center">#</th>
+                          <th className="px-3 py-2.5">ID / Status</th>
+                          <th className="w-[38%] px-3 py-2.5">Title &amp; Journal</th>
+                          <th className="w-[30%] px-3 py-2.5">Rejection Reason</th>
+                          <th className="px-3 py-2.5">Source</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)]">
+                        {rejectedPapers.map((p, idx) => (
+                          <tr key={p.id} className="align-top hover:bg-[var(--table-hover)]">
+                            <td className="px-3 py-3 text-center text-[var(--text-muted)]">{idx + 1}</td>
+                            <td className="px-3 py-3 whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#f5e1e1] px-2 py-0.5 text-[10px] font-bold text-[#8c2d2d] dark:bg-[#3f1f1f] dark:text-[#f0a5a5]">
+                                <XCircle className="h-2.5 w-2.5" /> REJECTED
+                              </span>
+                              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">{p.id}</div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="font-medium text-[var(--text-primary)]">{stripHtml(p.title)}</div>
+                              <div className="mt-0.5 text-[10.5px] italic text-[var(--text-muted)]">
+                                {p.journal} {p.year ? `(${p.year})` : ''}
+                              </div>
+                            </td>
+                            <td className="px-3 py-3 text-[11px] text-[var(--text-secondary)]">{p.reason}</td>
+                            <td className="px-3 py-3 whitespace-nowrap">
+                              {p.source_url && (
+                                <a
+                                  href={p.source_url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-[10.5px] font-semibold text-[var(--link)] hover:underline"
+                                >
+                                  PubMed ↗
+                                </a>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </section>
           )}
 
-          {/* PART 2: VERIFIED QTL & GWAS PREVIEW + SOYQTLDB INTEGRATION */}
+          {/* PART 2: CLEAN, VISUAL 2024–2026 QTL & GWAS CATALOGUE */}
           {activeNav === 'soyqtldb' && (
-            <div className="space-y-4">
-              <section className="panel-card overflow-hidden rounded-2xl">
-                <div className="botanical-bg px-5 pt-6 pb-4 sm:px-7">
-                  <div className="grid gap-4 lg:grid-cols-12">
-                    <div className="lg:col-span-8">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
-                        Part 2 · Verified Preview synced from Lohani Lab SoybeanQTLdb v1.0 (Wm82.a4)
-                      </p>
-                      <h2 className="font-serif-heading mt-1 text-3xl font-bold text-[var(--text-primary)]">
-                        QTL &amp; GWAS Catalogue
-                      </h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                        Showing <strong>{qtls.length} verified QTL</strong> and <strong>{gwasList.length} verified GWAS</strong> loci across Gm01–Gm20 (every DOI cross-checked via Crossref). For all <strong>16,661 loci</strong>, meta-QTL, gene expression, and synteny, open{' '}
-                        <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="font-semibold text-[var(--botanical)] underline">
-                          SoybeanQTLdb v1.0 ↗
-                        </a>
-                        .
-                      </p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedChr('all')}
-                          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
-                            selectedChr === 'all'
-                              ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
-                          }`}
-                        >
-                          All
-                        </button>
-                        {ALL_CHROMOSOMES.map((chr) => (
-                          <button
-                            key={chr}
-                            type="button"
-                            onClick={() => {
-                              setSelectedChr(chr === selectedChr ? 'all' : chr);
-                              setGenomeChr(chr);
-                            }}
-                            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                              selectedChr === chr
-                                ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)]'
-                            }`}
-                          >
-                            {chr}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-4">
-                      <div
-                        className="space-y-2.5 rounded-xl border border-[var(--border)] p-3.5 backdrop-blur-md"
-                        style={{ backgroundColor: 'var(--stat-glass)' }}
-                      >
-                        <p className="text-xs font-bold text-[var(--text-primary)]">Quick Filters</p>
-                        <select
-                          value={selectedCategory}
-                          onChange={(e) => setSelectedCategory(e.target.value)}
-                          aria-label="Trait Category"
-                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none"
-                        >
-                          <option value="all">All Trait Categories</option>
-                          {qtlGwasCategories.map((c) => (
-                            <option key={c} value={c}>{c}</option>
-                          ))}
-                        </select>
-                        <input
-                          type="number"
-                          step="0.5"
-                          value={minScore}
-                          onChange={(e) => setMinScore(e.target.value)}
-                          placeholder={catTab === 'qtl' ? 'Min LOD' : 'Min -log10(p)'}
-                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
-                        />
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              catTab === 'qtl'
-                                ? downloadCsv('soyqtldb_verified_qtl_preview.csv', filteredQtls as unknown as Record<string, unknown>[])
-                                : downloadCsv('soyqtldb_verified_gwas_preview.csv', filteredGwas as unknown as Record<string, unknown>[])
-                            }
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--forest)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
-                          >
-                            <Download className="h-3.5 w-3.5" />
-                            Export CSV
-                          </button>
-                          <a
-                            href={SOYQTLDB_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)]"
-                          >
-                            Full DB <ExternalLink className="h-3 w-3" />
-                          </a>
-                        </div>
-                        {(selectedChr !== 'all' || selectedCategory !== 'all' || minScore !== '') && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedChr('all');
-                              setSelectedCategory('all');
-                              setMinScore('');
-                            }}
-                            className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] cursor-pointer"
-                          >
-                            Reset Filters
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setCatTab('qtl')}
-                      className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
-                        catTab === 'qtl'
-                          ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
-                      }`}
-                    >
-                      QTL Preview ({filteredQtls.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCatTab('gwas')}
-                      className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
-                        catTab === 'gwas'
-                          ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
-                      }`}
-                    >
-                      GWAS Preview ({filteredGwas.length})
-                    </button>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 sm:px-7">
-                  <div className="overflow-x-auto rounded-b-xl rounded-tr-xl border border-[var(--border)] bg-[var(--surface)]">
-                    {catTab === 'qtl' ? (
-                      <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
-                        <thead>
-                          <tr className="border-b border-[var(--border)] bg-[var(--table-head)] font-semibold text-[var(--text-primary)]">
-                            <th className="px-3 py-2">ID</th>
-                            <th className="px-3 py-2">QTL Name</th>
-                            <th className="px-3 py-2">Trait</th>
-                            <th className="px-3 py-2">Category</th>
-                            <th className="px-3 py-2">Chr</th>
-                            <th className="px-3 py-2">Interval (Wm82.a4)</th>
-                            <th className="px-3 py-2">Markers</th>
-                            <th className="px-3 py-2">LOD</th>
-                            <th className="px-3 py-2">PVE (%)</th>
-                            <th className="px-3 py-2">Year</th>
-                            <th className="px-3 py-2">Source / DOI</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[var(--border)]">
-                          {filteredQtls.map((q) => (
-                            <tr key={q.qtl_id} className="hover:bg-[var(--table-hover)]">
-                              <td className="px-3 py-2 font-mono font-semibold text-[var(--forest)] whitespace-nowrap">{q.qtl_id}</td>
-                              <td className="px-3 py-2 font-medium">{q.qtl_name || q.qtl_id}</td>
-                              <td className="px-3 py-2">{q.trait}</td>
-                              <td className="px-3 py-2 whitespace-nowrap">{q.trait_category}</td>
-                              <td className="px-3 py-2 font-mono font-medium">{q.chromosome}</td>
-                              <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                {q.start_pos !== null && q.end_pos !== null
-                                  ? `${q.start_pos.toLocaleString()}–${q.end_pos.toLocaleString()}`
-                                  : 'Not reported'}
-                              </td>
-                              <td className="px-3 py-2 max-w-[160px] truncate" title={q.flanking_markers}>{q.flanking_markers}</td>
-                              <td className="px-3 py-2 font-mono">{q.lod_score ?? '—'}</td>
-                              <td className="px-3 py-2 font-mono">{q.r2_percent ?? '—'}</td>
-                              <td className="px-3 py-2">{q.year ?? '—'}</td>
-                              <td className="px-3 py-2 whitespace-nowrap">
-                                <a
-                                  href={`https://doi.org/${q.doi}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  title={q.reference || q.doi}
-                                  className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:underline"
-                                >
-                                  <Link2 className="h-3 w-3" /> Open DOI ↗
-                                </a>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    ) : (
-                      <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
-                        <thead>
-                          <tr className="border-b border-[var(--border)] bg-[var(--table-head)] font-semibold text-[var(--text-primary)]">
-                            <th className="px-3 py-2">ID</th>
-                            <th className="px-3 py-2">Marker / SNP</th>
-                            <th className="px-3 py-2">Trait</th>
-                            <th className="px-3 py-2">Category</th>
-                            <th className="px-3 py-2">Chr</th>
-                            <th className="px-3 py-2">Position (Wm82.a4)</th>
-                            <th className="px-3 py-2">-log₁₀(p)</th>
-                            <th className="px-3 py-2">Candidate Gene</th>
-                            <th className="px-3 py-2">Year</th>
-                            <th className="px-3 py-2">Source / DOI</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[var(--border)]">
-                          {filteredGwas.map((g) => (
-                            <tr key={g.gwas_id} className="hover:bg-[var(--table-hover)]">
-                              <td className="px-3 py-2 font-mono font-semibold text-[var(--forest)] whitespace-nowrap">{g.gwas_id}</td>
-                              <td className="px-3 py-2 font-mono max-w-[150px] truncate" title={g.snp_id}>{g.snp_id}</td>
-                              <td className="px-3 py-2">{g.trait}</td>
-                              <td className="px-3 py-2 whitespace-nowrap">{g.trait_category}</td>
-                              <td className="px-3 py-2 font-mono font-medium">{g.chromosome}</td>
-                              <td className="px-3 py-2 font-mono whitespace-nowrap">
-                                {g.position !== null ? g.position.toLocaleString() : 'Not reported'}
-                              </td>
-                              <td className="px-3 py-2 font-mono">{g.minus_log10_p ?? '—'}</td>
-                              <td className="px-3 py-2 font-mono text-[var(--botanical)]">{g.candidate_genes || 'Not reported'}</td>
-                              <td className="px-3 py-2">{g.year ?? '—'}</td>
-                              <td className="px-3 py-2 whitespace-nowrap">
-                                <a
-                                  href={`https://doi.org/${g.doi}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  title={g.reference || g.doi}
-                                  className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:underline"
-                                >
-                                  <Link2 className="h-3 w-3" /> Open DOI ↗
-                                </a>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    )}
-                  </div>
-                </div>
-              </section>
-
-              {/* REAL SOYBEAN GENOME EXPLORER (Wm82.a4) */}
-              <section className="panel-card botanical-bg rounded-2xl p-5 sm:p-6">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <h3 className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">
-                      Soybean Genome Explorer (Wm82.a4 Preview)
-                    </h3>
-                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                      Positions plotted directly from verified <em>SoybeanQTLdb v1.0</em> records across Gm01–Gm20.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3 text-[11px] font-medium text-[var(--text-secondary)]">
-                    <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2e7d4f]" /> QTL</span>
-                    <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2b6cb0]" /> GWAS</span>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid gap-4 md:grid-cols-12">
-                  <div className="grid grid-cols-10 gap-1.5 md:col-span-8">
-                    {ALL_CHROMOSOMES.map((chr) => {
-                      const cQtl = qtls.filter((q) => q.chromosome === chr);
-                      const cGwas = gwasList.filter((g) => g.chromosome === chr);
-                      const active = genomeChr === chr;
-                      return (
-                        <button
-                          key={chr}
-                          type="button"
-                          onClick={() => setGenomeChr(chr)}
-                          className="group flex flex-col items-center cursor-pointer"
-                          title={`${chr}: ${cQtl.length} QTL · ${cGwas.length} GWAS`}
-                        >
-                          <span className={`mb-1 text-[9px] font-semibold ${active ? 'text-[var(--forest)]' : 'text-[var(--text-muted)]'}`}>
-                            {chr}
-                          </span>
-                          <div
-                            className={`relative h-20 w-4 overflow-hidden rounded-full border transition-all ${
-                              active
-                                ? 'border-[var(--forest)] ring-2 ring-[var(--botanical)]/40 bg-[#d5e8d0]'
-                                : 'border-[#9db897] bg-[#e5efe1] group-hover:border-[var(--botanical)]'
-                            }`}
-                          >
-                            {cQtl.map((q) => {
-                              if (q.start_pos === null || q.end_pos === null) return null;
-                              const top = (q.start_pos / maxCoord) * 100;
-                              const height = Math.max(((q.end_pos - q.start_pos) / maxCoord) * 100, 8);
-                              return <div key={q.qtl_id} className="absolute inset-x-0 bg-[#2e7d4f]/80" style={{ top: `${Math.min(92, top)}%`, height: `${height}%` }} />;
-                            })}
-                            {cGwas.map((g) =>
-                              g.position !== null ? (
-                                <div key={g.gwas_id} className="absolute inset-x-0 h-1.5 bg-[#2b6cb0]" style={{ top: `${Math.min(94, (g.position / maxCoord) * 100)}%` }} />
-                              ) : null,
-                            )}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="md:col-span-4">
-                    <div
-                      className="flex h-full flex-col justify-between rounded-xl border border-[var(--border)] p-4 text-xs backdrop-blur-md"
-                      style={{ backgroundColor: 'var(--stat-glass)' }}
-                    >
-                      <div className="space-y-1.5">
-                        <h4 className="text-lg font-bold text-[var(--text-primary)]">{genomeChr}</h4>
-                        <p className="text-[var(--text-secondary)]">
-                          {genomeQtls.length} QTL · {genomeGwas.length} GWAS in preview
-                        </p>
-                        <p className="pt-1 text-[11px] text-[var(--text-muted)]">
-                          Example trait: <strong className="text-[var(--text-primary)]">{genomeQtls[0]?.trait ?? genomeGwas[0]?.trait ?? 'Not reported'}</strong>
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedChr(genomeChr);
-                          setCatTab(genomeQtls.length > 0 ? 'qtl' : 'gwas');
-                        }}
-                        className="mt-3 w-full rounded-lg bg-[var(--forest)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
-                      >
-                        Filter Table to {genomeChr} →
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
+            <QtlGwasSection qtls={qtls} gwasList={gwasList} onDownloadCsv={downloadCsv} />
           )}
 
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
@@ -1164,34 +1211,34 @@ export function App() {
                   Curation Methodology &amp; Verification Policy
                 </h2>
                 <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Every public entry in this database must be traceable to an authentic publication or authoritative scientific database. AI is never treated as a scientific source.
+                  Every public entry in this database is traceable to an authentic publication or authoritative scientific database. Validation incorporates data-hygiene checks adapted from Lohani Lab&apos;s <em>SoybeanQTLdb v1.0</em>.
                 </p>
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <MethodCard
                   title="1. Official Data Sources"
-                  body="Literature is retrieved strictly via documented APIs: NCBI PubMed E-utilities (esearch + efetch XML), Europe PMC REST API, and Crossref REST API for independent DOI metadata verification."
+                  body="Literature is retrieved via documented APIs: NCBI PubMed E-utilities (esearch + efetch XML), Europe PMC REST API, and Crossref REST API for independent DOI metadata verification."
                 />
                 <MethodCard
-                  title="2. Four-Tier Verification Status"
-                  body="Every record is labeled VERIFIED, PARTIALLY VERIFIED, REQUIRES REVIEW, or REJECTED. Only VERIFIED records appear in the public archive. Partially verified and review-flagged items remain in data/review_queue.json."
+                  title="2. Visible Four-Tier Verification Status"
+                  body="Every record is classified as VERIFIED, PARTIALLY VERIFIED, REQUIRES REVIEW, or REJECTED. Only VERIFIED records appear in the default archive; Pending Cross-Check and Rejected records live in separate transparent tabs."
                 />
                 <MethodCard
-                  title="3. Online vs. Issue Publication Dates"
-                  body="Online-ahead-of-print papers published in late 2026 may carry a 2027 print issue year. Both dates are preserved separately (date_published_online and date_issue) so recency is never distorted."
+                  title="3. Strict Null Rule & Placeholder Blacklist"
+                  body="Missing values are stored as null and shown as 'Not reported' — never inferred. Automated checks reject placeholder strings ('-', 'n/a', 'nil', 'none', 'nan', '–') and implausible values (LOD > 200, PVE > 100, coordinates outside Wm82.a4 chromosome bounds)."
                 />
                 <MethodCard
-                  title="4. Automated Discovery + Human Review Gate"
-                  body="A weekly GitHub Actions workflow runs pipeline/ingest_literature.py --mode discover using a dynamic year window. Newly discovered papers enter the human review queue and are never auto-published."
+                  title="4. Online vs. Issue Publication Dates"
+                  body="Online-ahead-of-print papers published in late 2026 may carry a 2027 print issue year. Both dates are preserved separately (date_published_online and date_issue) and labeled 'Ahead of Print'."
                 />
                 <MethodCard
-                  title="5. Duplicate & Relevance Filtering"
-                  body="Records are deduplicated by normalized DOI, PMID, and normalized title. Off-target categories (dietary studies, animal feed/broiler trials, insect pest papers, corrigenda, and editorials) are rejected or queued for review."
+                  title="5. Bidirectional soyQTLdb Cross-Matching"
+                  body="Every paper DOI is matched read-only against SoybeanQTLdb v1.0's 1,888 publications, flagging which 2026 studies are already indexed (with locus counts) vs. newly discovered candidates for future curation."
                 />
                 <MethodCard
-                  title="6. Audit Trail & Corrections"
-                  body="Every rejection, quarantine, and approval is logged in data/audit/audit_log.json with timestamps, reasons, and source evidence. Historical records are never silently deleted."
+                  title="6. Audit Trail & Human Review Gate"
+                  body="A weekly GitHub Actions workflow runs pipeline/ingest_literature.py --mode discover into data/review_queue.json. Nothing is auto-published. All approvals and rejections are logged in data/audit/audit_log.json."
                 />
               </div>
             </section>
@@ -1219,7 +1266,7 @@ export function App() {
                     About This Knowledge Base
                   </h2>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    The <strong>Open Soybean Genetics Knowledge Base</strong> currently hosts <strong>{papers.length} independently verified</strong> <em>Glycine max</em> research papers sourced from NCBI PubMed and cross-checked with Crossref.
+                    The <strong>Open Soybean Genetics Knowledge Base</strong> hosts <strong>{papers.length} independently verified</strong> <em>Glycine max</em> papers (plus <strong>{pendingPapers.length} pending cross-check</strong> in a dedicated review tab), alongside a <strong>2024–2026 Crossref-verified QTL &amp; GWAS preview ({qtls.length} QTL + {gwasList.length} GWAS across all 20 chromosomes)</strong> linked with Lohani Lab&apos;s SoybeanQTLdb v1.0.
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     Developed under the academic guidance of <strong>Dr. Neeta Lohani</strong>, Department of Biotechnology, Thapar Institute of Engineering &amp; Technology, Patiala, Punjab, India.
@@ -1248,6 +1295,9 @@ export function App() {
             onClick={() => setActivePaper(null)}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Paper abstract and provenance"
               className="panel-card relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6"
               onClick={(e) => e.stopPropagation()}
             >
@@ -1260,15 +1310,29 @@ export function App() {
                 <X className="h-4.5 w-4.5" />
               </button>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
-                  <CheckCircle2 className="h-3 w-3" />
-                  VERIFIED
-                </span>
+                {activePaper.verification_status === 'VERIFIED' ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
+                    <CheckCircle2 className="h-3 w-3" />
+                    VERIFIED
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#f8efd9] px-2.5 py-0.5 text-[10px] font-bold text-[#855a0a] dark:bg-[#3d3013] dark:text-[#f0cb78]">
+                    <Clock className="h-3 w-3" />
+                    {activePaper.verification_status || 'REQUIRES REVIEW'} (Not Yet Published)
+                  </span>
+                )}
                 <span className="italic text-[var(--text-secondary)]">{activePaper.journal}</span>
                 <span className="font-semibold text-[var(--text-muted)]">· {activePaper.year ?? 'n.d.'}</span>
               </div>
+
+              {activePaper.verification_status !== 'VERIFIED' && (
+                <div className="mt-3 rounded-lg border border-[#e3c882] bg-[#fcf6e3] p-2.5 text-[11px] text-[#7c5812] dark:border-[#6e5520] dark:bg-[#2b220f] dark:text-[#e3c98a]">
+                  <strong>Why held for review:</strong> {pendingReason(activePaper)}
+                </div>
+              )}
+
               <h3 className="font-serif-heading mt-2 text-xl font-bold text-[var(--text-primary)]">
-                {activePaper.title}
+                {stripHtml(activePaper.title)}
               </h3>
               <p className="mt-1.5 text-xs text-[var(--text-muted)]">{activePaper.authors.join(', ')}</p>
 
@@ -1283,7 +1347,7 @@ export function App() {
                 </div>
                 <div>
                   <span className="text-[var(--text-muted)]">Last Verified:</span>{' '}
-                  <strong>{activePaper.last_verified || 'Not reported'}</strong>
+                  <strong>{activePaper.last_verified || 'Pending'}</strong>
                 </div>
                 <div>
                   <span className="text-[var(--text-muted)]">Online Date:</span>{' '}
@@ -1297,7 +1361,7 @@ export function App() {
                   <span className="text-[var(--text-muted)]">Crossref Match:</span>{' '}
                   <strong>
                     {activePaper.evidence?.crossref_title_match != null
-                      ? `${activePaper.evidence.crossref_title_match}`
+                      ? `${Math.round(activePaper.evidence.crossref_title_match * 100)}%`
                       : 'Not reported'}
                   </strong>
                 </div>
@@ -1343,6 +1407,18 @@ export function App() {
                     View on {activePaper.source_database || 'Source'} ↗
                   </a>
                 )}
+                {activePaper.soyqtldb_match?.indexed && activePaper.soyqtldb_match.url && (
+                  <a
+                    href={activePaper.soyqtldb_match.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-lg border border-[var(--border)] bg-[#e3eef9] px-4 py-2 text-xs font-semibold text-[#1e4f8a]"
+                  >
+                    {activePaper.soyqtldb_match.records > 0
+                      ? `View in soyQTLdb (${activePaper.soyqtldb_match.records} loci) ↗`
+                      : 'Listed in soyQTLdb (screened) ↗'}
+                  </a>
+                )}
                 {activePaper.open_access_verified && activePaper.open_access_url && (
                   <a
                     href={activePaper.open_access_url}
@@ -1365,6 +1441,9 @@ export function App() {
             onClick={() => setShowSuggestModal(false)}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Suggest a publication"
               className="panel-card relative w-full max-w-lg rounded-2xl p-6"
               onClick={(e) => e.stopPropagation()}
             >
@@ -1414,6 +1493,7 @@ export function App() {
               setSearchQuery(q);
               setPage(1);
             }
+            setLitTab('verified');
             setActiveNav('literature');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
@@ -1460,10 +1540,10 @@ function NavButton({
 
 function StatCell({ icon, value, label }: { icon: React.ReactNode; value: number; label: string }) {
   return (
-    <div className="flex flex-col items-center justify-center px-3 py-3 text-center">
-      <div className="mb-1 text-[var(--forest)]">{icon}</div>
-      <div className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">{value}</div>
-      <div className="mt-0.5 text-[11px] leading-tight text-[var(--text-secondary)]">{label}</div>
+    <div className="flex flex-col items-center justify-center px-2 py-2.5 text-center">
+      <div className="mb-1">{icon}</div>
+      <div className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">{value}</div>
+      <div className="mt-0.5 text-[10px] leading-tight text-[var(--text-secondary)]">{label}</div>
     </div>
   );
 }
