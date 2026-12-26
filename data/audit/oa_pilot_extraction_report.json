@@ -1,0 +1,158 @@
+{
+  "ran_at": "2026-12-26T17:19:31Z",
+  "papers_scanned": 23,
+  "papers_yielding_loci": 2,
+  "total_extracted_rows": 10,
+  "by_type": {
+    "QTL": 10
+  },
+  "by_year": {
+    "2026": 10
+  },
+  "output_csv": "data\\audit\\extracted_qtl_gwas_for_review.csv",
+  "papers": [
+    {
+      "pmcid": "PMC13877726",
+      "doi": "10.1007/s11032-026-01750-w",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13874732",
+      "doi": "10.1002/tpg2.70343",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13879607",
+      "doi": "10.7717/peerj.22035",
+      "assembly": "not stated",
+      "status": "no_matching_locus_tables",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13842380",
+      "doi": "10.1111/pbi.70807",
+      "status": "no_xml_tables(http=500)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13859841",
+      "doi": "10.3390/ijms272311043",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13881794",
+      "doi": "10.3389/fpls.2026.1991372",
+      "status": "no_xml_tables(http=503)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13859691",
+      "doi": "10.3390/ijms272310982",
+      "status": "no_xml_tables(http=500)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13861519",
+      "doi": "10.3390/plants15233836",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13861308",
+      "doi": "10.3390/plants15233795",
+      "assembly": "not stated",
+      "status": "ok",
+      "extracted": 4
+    },
+    {
+      "pmcid": "PMC13851953",
+      "doi": "10.3389/fpls.2026.1973319",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13854248",
+      "doi": "10.3389/fpls.2026.1942708",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13771888",
+      "doi": "10.1111/pbi.70781",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13766170",
+      "doi": "10.3390/plants15213298",
+      "assembly": "multiple/ambiguous",
+      "status": "no_matching_locus_tables",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13742006",
+      "doi": "10.3389/fpls.2026.1987498",
+      "assembly": "not stated",
+      "status": "no_matching_locus_tables",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13732982",
+      "doi": "10.1186/s12870-026-10015-9",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13825696",
+      "doi": "10.1186/s12870-026-09865-0",
+      "assembly": "Wm82.a2",
+      "status": "ok",
+      "extracted": 6
+    },
+    {
+      "pmcid": "PMC13831913",
+      "doi": "10.1186/s12870-026-09944-2",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13821847",
+      "doi": "10.1186/s12870-026-09892-x",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC13650152",
+      "doi": "10.1038/s41467-026-77316-3",
+      "status": "no_xml_tables(http=500)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC12694145",
+      "doi": "10.3390/plants14233676",
+      "status": "no_xml_tables(http=500)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC12663474",
+      "doi": "10.1038/s41598-025-27132-4",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC12583051",
+      "doi": "10.3389/fpls.2025.1560845",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    },
+    {
+      "pmcid": "PMC11811538",
+      "doi": "10.3389/fpls.2024.1518829",
+      "status": "error:HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "extracted": 0
+    }
+  ]
+}

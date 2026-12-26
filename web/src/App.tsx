@@ -1046,11 +1046,15 @@ export function App() {
                               <td className="px-3 py-3 whitespace-nowrap">
                                 <div className="flex flex-col gap-1">
                                   <span
-                                    title={GENETICS_GLOSSARY.verified}
+                                    title={
+                                      crScore != null
+                                        ? `${GENETICS_GLOSSARY.verified} Crossref title match: ${Math.round(crScore * 100)}%.`
+                                        : GENETICS_GLOSSARY.verified
+                                    }
                                     className="inline-flex w-fit items-center gap-1 text-[10.5px] font-semibold text-[var(--forest)] dark:text-[#8fd9ac]"
                                   >
                                     <CheckCircle2 className="h-3 w-3" />
-                                    Verified{crScore != null ? ` · ${Math.round(crScore * 100)}%` : ''}
+                                    Verified
                                   </span>
                                   {paper.soyqtldb_match?.indexed ? (
                                     <a
