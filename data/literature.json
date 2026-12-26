@@ -87,25 +87,6 @@
     "open_access_url": null
   },
   {
-    "id": "pmid:42697802",
-    "title": "Corrigendum to \"Dietary soybean or seaweed (Kappaphycus sp.) modulates taste-related gene (tas1r1 and tas1r2.2) expression in nile tilapia (Oreochromis niloticus)\" [Comparative Biochemistry and Physiology Part D: Genomics and Proteomics, Volume 59 (2026), 101854].",
-    "authors": [
-      "Leonildo Dos Anjo Viagem",
-      "Jean Nepomuscene Hakizimana",
-      "Brunno da Silva Cerozi",
-      "Cyrus Rumisha",
-      "Gerald Misinzo"
-    ],
-    "year": 2027,
-    "journal": "Comparative biochemistry and physiology. Part D, Genomics & proteomics",
-    "doi": "10.1016/j.cbd.2026.102012",
-    "pmid": "https://pubmed.ncbi.nlm.nih.gov/42697802/",
-    "abstract": "",
-    "topics": [],
-    "genes": [],
-    "open_access_url": null
-  },
-  {
     "id": "pmid:43242033",
     "title": "QTL Mapping and Candidate Gene Mining for Vitamin E Content in Soybean Seeds.",
     "authors": [
@@ -1351,36 +1332,6 @@
     "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866150/"
   },
   {
-    "id": "pmid:43176335",
-    "title": "Genome-Wide Identification and Characterization of the C1-2i Subclass ZAT Gene Family Reveal the Potential Role of GmZAT8a in Regulating Salt Stress Response in Arabidopsis.",
-    "authors": [
-      "Tongfei Tan",
-      "Lifeng Zhang",
-      "Benshuai Yu",
-      "Xiaoyan Zhang",
-      "Xinru Zheng",
-      "Ran Xu",
-      "Wei Liu",
-      "Yubin Wang",
-      "Yanwei Zhang",
-      "Xiao Wang"
-    ],
-    "year": 2026,
-    "journal": "International journal of molecular sciences",
-    "doi": "10.3390/ijms272310897",
-    "pmid": "https://pubmed.ncbi.nlm.nih.gov/43176335/",
-    "abstract": "Soybean (Glycine max) is a major source of oil, grain, and feed; however, its production is increasingly challenged by soil salinization. The C1-2i subclass of the C2H2-type zinc finger ZAT family is recognized for its role in abiotic stress responses, yet this subclass has not been thoroughly investigated in soybean, and the specific functions of these genes under salt stress remain largely unknown. Here, a genome-wide analysis identified 37 C1-2i subclass ZAT genes in soybean, which were phylogenetically classified into five clades. Expression analyses under salt stress implicated GmZAT18s, GmZAT8s, GmZAT11s, and GmZAT12s in the salinity response, with their transcript levels significantly induced by 9- to 196- fold following salt treatment. This led to the selection of GmZAT8a, GmZAT11b, GmZAT12b, and GmZAT18c for further functional investigation. Overexpression of any of these four genes in Arabidopsis conferred greater salt sensitivity during germination than in wild type seeds. In mature plants, only 35S:GmZAT8a lines showed reduced salt tolerance. Transient assays revealed that GmZAT8a attenuated GmSOS2 and GmSOS3 promoter activity, and yeast two-hybrid assays identified GmCSN5a, GmCSN5b and GmSnRK1 as its interacting proteins. Taken together, this work provides a systematic characterization of the C1-2i subclass ZAT gene family in soybean and offers a useful molecular framework for future functional studies, although the roles of these genes in soybean salt tolerance remain to be established.",
-    "topics": [
-      "C1-2i subclass ZAT family",
-      "GmZAT8a",
-      "protein interaction",
-      "salt stress",
-      "soybean"
-    ],
-    "genes": [],
-    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859464/"
-  },
-  {
     "id": "pmid:43135169",
     "title": "Integrated approach of transcriptomics and haplotype analysis identified GmMAT3 as a candidate gene for breeding enhanced sulfur-containing amino acid content in soybean.",
     "authors": [
@@ -1971,34 +1922,6 @@
     ],
     "genes": [],
     "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13652058/"
-  },
-  {
-    "id": "pmid:42796907",
-    "title": "Integrated Phylogenomics and Expression Profiling of the MED Gene Family in Brassica napus Uncover Their Roles in Plant Development and Stress Tolerance.",
-    "authors": [
-      "Zhixing Jin",
-      "Yuning Wu",
-      "Ruisen Wang",
-      "Huiqi Zhang",
-      "Yang Zhu",
-      "Xiangtan Yao",
-      "Shengguan Cai",
-      "Imran Haider Shamsi",
-      "Cheng Qin"
-    ],
-    "year": 2026,
-    "journal": "Plants (Basel, Switzerland)",
-    "doi": "10.3390/plants15182877",
-    "pmid": "https://pubmed.ncbi.nlm.nih.gov/42796907/",
-    "abstract": "Rapeseed (Brassica napus L.) is a globally vital oilseed crop for edible oil, biofuel and animal feed production, yet its yield and quality are severely threatened by a narrow genetic foundation, scarce germplasm and recurrent abiotic stresses including drought and salinity. Mediator subunits have been proven to be critical for abiotic stress tolerance in model plants, but systematic research on the Brassica napus Mediator (BnaMED) gene family and its stress regulatory mechanism in Brassica napus remains largely lacking. In this study, we identified 189 BnaMED members phylogenetically clustered into five subfamilies, with extensive family expansion mainly driven by whole-genome duplications, accompanied by functional differentiation and redundancy to bolster polyploid adaptability. Chromosomal mapping revealed 176 BnaMED genes unevenly distributed across A/C subgenomes. Through gene collinearity analysis among Brassica napus, Arabidopsis thaliana, Glycine max, Oryza sativa, and Zea mays, we found that Brassica napus shares high collinearity with dicotyledonous species, such as Glycine max and Arabidopsis thaliana, indicating evolutionary conservation specific to dicots. Protein physicochemical properties and promoter cis-element analysis uncovered diverse structural features and extensive involvement in light, hormone and stress signaling pathways. Tissue expression profiling demonstrated distinct subfamily specificity and functional divergence. The quantitative real-time PCR (qRT-PCR) analysis revealed that under salt stress, endogenous transcript levels of BnaMED family members BnaA09g34000D, BnaA09g23620D, BnaC03g31860D and BnaA06g10800D were up-regulated, whereas BnaA08g23170D and BnaA08g22420D were transcriptionally repressed. Following drought-stress treatment, all six genes (BnaA09g34000D, BnaA09g23620D, BnaA09g50540D, BnaA06g10800D, BnaA08g23170D and BnaA08g22420D) displayed markedly reduced expression. These observations reflect stress-specific regulatory strategies underlying abiotic-stress adaptation. In addition, several BnaMED genes showed dynamic expression during floral transition in the semi-winter Zhong Shuang 11 (ZS11) cultivar. This study provides a foundational insight into functional roles of BnaMED genes in rapeseed abiotic stress responses.",
-    "topics": [
-      "Brassica napus",
-      "MED (Mediator) gene",
-      "abiotic stress",
-      "bioinformatics analysis"
-    ],
-    "genes": [],
-    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13610452/"
   },
   {
     "id": "pmid:42792889",

@@ -52,7 +52,8 @@ def efetch_details(pmids: list[str]) -> list[dict[str, Any]]:
         pmid = article.findtext(".//MedlineCitation/PMID") or ""
         title_el = article.find(".//Article/ArticleTitle")
         title = "".join(title_el.itertext()).strip() if title_el is not None else ""
-        if not title or not pmid:
+        title_lower = title.lower()
+        if "soybean" not in title_lower and "glycine max" not in title_lower:
             continue
 
         # Year
@@ -94,6 +95,9 @@ def efetch_details(pmids: list[str]) -> list[dict[str, Any]]:
                 doi = aid.text.strip()
             elif id_type == "pmc" and aid.text:
                 pmcid = aid.text.strip()
+
+        if not doi or not abstract:
+            continue
 
         # MeSH / Keywords as topics
         topics: list[str] = []
