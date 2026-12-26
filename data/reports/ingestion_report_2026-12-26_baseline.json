@@ -1,0 +1,15 @@
+{
+  "run_at": "2026-12-26T15:51:40Z",
+  "mode": "rebuild-baseline",
+  "sources_used": [
+    "NCBI PubMed E-utilities",
+    "Crossref REST API"
+  ],
+  "records_discovered": 76,
+  "verified_published": 68,
+  "requires_review_queued": 5,
+  "rejected": 3,
+  "duplicates_skipped": 0,
+  "legacy_qtl_gwas_quarantined": 44,
+  "errors": []
+}

@@ -1,0 +1,422 @@
+{
+  "audited_at": "2026-12-26T15:48:56Z",
+  "total_unique_dois": 30,
+  "found_in_crossref": 18,
+  "not_found_404": 12,
+  "found_but_not_soybean_title": 16,
+  "found_and_soybean_title": 2,
+  "records": [
+    {
+      "doi": "10.1002/csc2.20412",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Intensifying a semiarid wheat monocropping with forage rape as a replacement to fallow period in China",
+      "crossref_journal": "Crop Science",
+      "crossref_year": 2021,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qFe-05-1 (Iron deficiency chlorosis)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-016 (Iron deficiency chlorosis)"
+      ]
+    },
+    {
+      "doi": "10.1002/tpg2.20112",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "The application of pangenomics and machine learning in genomic selection in plants",
+      "crossref_journal": "The Plant Genome",
+      "crossref_year": 2021,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qPro-11-1 (Seed protein content)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1007/s00122-018-3120-8",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "When less can be better: How can we make genomic selection more cost-effective and accurate in barley?",
+      "crossref_journal": "Theoretical and Applied Genetics",
+      "crossref_year": 2018,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qPH-13-1 (Plant height)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-019 (Plant height)"
+      ]
+    },
+    {
+      "doi": "10.1007/s00122-019-03345-x",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qPro-20-1 (Seed protein content)",
+        "qOil-15-1 (Seed oil content)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1007/s00122-019-03389-z",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qSMV-12-1 (Soybean mosaic virus resistance)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1007/s00122-020-03561-w",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qOil-08-1 (Seed oil content)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1007/s00122-021-03812-3",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Tackling G × E × M interactions to close on-farm yield-gaps: creating novel pathways for crop improvement by predicting contributions of genetics and management to crop productivity",
+      "crossref_journal": "Theoretical and Applied Genetics",
+      "crossref_year": 2021,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-011 (Drought tolerance)"
+      ]
+    },
+    {
+      "doi": "10.1007/s11032-019-0987-1",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qPod-01-1 (Pods per plant)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1038/ng.3809",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Whole-genome sequencing identifies common-to-rare variants associated with human blood metabolites",
+      "crossref_journal": "Nature Genetics",
+      "crossref_year": 2017,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-003 (Flowering time (R1))",
+        "GWAS-005 (Maturity (R8))",
+        "GWAS-009 (Plant height)",
+        "GWAS-017 (Flowering time (R1))",
+        "GWAS-022 (Maturity (R8))"
+      ]
+    },
+    {
+      "doi": "10.1038/s41588-020-0641-2",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "DNMT3A and TET2 mutations reshape hematopoiesis in opposing ways",
+      "crossref_journal": "Nature Genetics",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-001 (Seed protein content)",
+        "GWAS-007 (Seed coat color)"
+      ]
+    },
+    {
+      "doi": "10.1093/jxb/eraa123",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Pre-akinete formation in Zygnema sp. from polar habitats is associated with metabolite re-arrangement",
+      "crossref_journal": "Journal of Experimental Botany",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qYld-19-2 (Seed yield)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1093/jxb/erz210",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Formal description of plant morphogenesis",
+      "crossref_journal": "Journal of Experimental Botany",
+      "crossref_year": 2019,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qNod-02-1 (Nodule number)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-021 (Nodule number)"
+      ]
+    },
+    {
+      "doi": "10.1093/nsr/nwaa110",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Simultaneous changes in seed size, oil content and protein content driven by selection of <i>SWEET</i> homologues during soybean domestication",
+      "crossref_journal": "National Science Review",
+      "crossref_year": 2020,
+      "title_mentions_soybean": true,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-002 (Seed oil content)"
+      ]
+    },
+    {
+      "doi": "10.1093/pcp/pcu101",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Transient Freezing Behavior in Photophobic Responses of Euglena gracilis Investigated in a Microfluidic Device",
+      "crossref_journal": "Plant and Cell Physiology",
+      "crossref_year": 2014,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-010 (Pod shattering)"
+      ]
+    },
+    {
+      "doi": "10.1094/phyto-05-18-0172-r",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qRpp-14-1 (Asian soybean rust resistance)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-020 (Asian soybean rust resistance)"
+      ]
+    },
+    {
+      "doi": "10.1094/phyto-08-18-0311-r",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Calcium Signaling Is Suppressed in<i>Magnaporthe oryzae</i>Conidia by<i>Bacillus cereus</i>HS24",
+      "crossref_journal": "Phytopathology®",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qPhy-03-2 (Phytophthora root rot resistance)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1111/pbi.13421",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "QTL‐seq identifies\n                    <i>BnaFT.A02</i>\n                    and\n                    <i>BnaFLC.A02</i>\n                    as candidates for variation in vernalization requirement and response in winter oilseed rape (\n                    <i>Brassica napus</i>\n                    )",
+      "crossref_journal": "Plant Biotechnology Journal",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-006 (100-seed weight)"
+      ]
+    },
+    {
+      "doi": "10.1111/tpj.12584",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "<i>Small kernel 1</i> encodes a pentatricopeptide repeat protein required for mitochondrial <i>nad7</i> transcript editing and seed development in maize <i>(Zea mays)</i> and rice <i>(Oryza sativa)</i>",
+      "crossref_journal": "The Plant Journal",
+      "crossref_year": 2014,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qSalt-03-1 (Salt tolerance)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-014 (Salt tolerance)"
+      ]
+    },
+    {
+      "doi": "10.1111/tpj.14567",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "The conserved 3′ Angio‐domain defines a superfamily of short interspersed nuclear elements (SINEs) in higher plants",
+      "crossref_journal": "The Plant Journal",
+      "crossref_year": 2019,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-004 (Soybean cyst nematode resistance)"
+      ]
+    },
+    {
+      "doi": "10.1126/science.1228746",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Copy Number Variation of Multiple Genes at\n                    <i>Rhg1</i>\n                    Mediates Nematode Resistance in Soybean",
+      "crossref_journal": "Science",
+      "crossref_year": 2012,
+      "title_mentions_soybean": true,
+      "referenced_by_qtls": [
+        "qSCN-18-1 (Soybean cyst nematode resistance)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1186/s12864-020-06911-5",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Wild mice with different social network sizes vary in brain gene expression",
+      "crossref_journal": "BMC Genomics",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-012 (Seed isoflavone content)"
+      ]
+    },
+    {
+      "doi": "10.1186/s12870-020-02451-2",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qSW-04-1 (100-seed weight)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-015 (100-seed weight)"
+      ]
+    },
+    {
+      "doi": "10.1186/s12870-020-02511-3",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Identification of small RNAs during cold acclimation in Arabidopsis thaliana",
+      "crossref_journal": "BMC Plant Biology",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qIso-17-1 (Seed isoflavone content)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1270/jsbbs.17045",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qShat-09-1 (Pod shattering resistance)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-018 (Pod shattering)"
+      ]
+    },
+    {
+      "doi": "10.1534/genetics.110.114561",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qFT-10-1 (Flowering time (R1))"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.1534/genetics.118.301122",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qMat-16-1 (Maturity (R8))"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.2135/cropsci2018.04.0211",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qLod-07-1 (Lodging score)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.3389/fpls.2020.00891",
+      "crossref_status": "ok",
+      "http_status": 200,
+      "crossref_title": "Shaping Durum Wheat for the Future: Gene Expression Analyses and Metabolites Profiling Support the Contribution of BCAT Genes to Drought Stress Response",
+      "crossref_journal": "Frontiers in Plant Science",
+      "crossref_year": 2020,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [],
+      "referenced_by_gwas": [
+        "GWAS-008 (Salt tolerance)"
+      ]
+    },
+    {
+      "doi": "10.3389/fpls.2021.654321",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qDT-06-1 (Drought tolerance index)"
+      ],
+      "referenced_by_gwas": []
+    },
+    {
+      "doi": "10.3389/fpls.2021.712345",
+      "crossref_status": "not_found",
+      "http_status": 404,
+      "crossref_title": "",
+      "crossref_journal": "",
+      "crossref_year": null,
+      "title_mentions_soybean": false,
+      "referenced_by_qtls": [
+        "qBnf-01-2 (Biological nitrogen fixation)"
+      ],
+      "referenced_by_gwas": [
+        "GWAS-013 (Biological nitrogen fixation)"
+      ]
+    }
+  ]
+}

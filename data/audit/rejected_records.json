@@ -1,0 +1,160 @@
+[
+  {
+    "id": "pmid:42697802",
+    "title": "Corrigendum to \"Dietary soybean or seaweed (Kappaphycus sp.) modulates taste-related gene (tas1r1 and tas1r2.2) expression in nile tilapia (Oreochromis niloticus)\" [Comparative Biochemistry and Physiology Part D: Genomics and Proteomics, Volume 59 (2026), 101854]",
+    "authors": [
+      "Leonildo Dos Anjo Viagem",
+      "Jean Nepomuscene Hakizimana",
+      "Brunno da Silva Cerozi",
+      "Cyrus Rumisha",
+      "Gerald Misinzo"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-04",
+    "date_issue": "2027-03",
+    "journal": "Comparative biochemistry and physiology. Part D, Genomics & proteomics",
+    "doi": "10.1016/j.cbd.2026.102012",
+    "pmid": "42697802",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Functional Genomics"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42697802",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42697802/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target/non-primary pattern in title: \\bdietary\\b",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Online publication date (2026-09-04) differs from issue date (2027-03); year set to online publication year 2026.",
+        "Abstract not provided by source",
+        "Off-target/non-primary pattern in title: \\bdietary\\b"
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42945839",
+    "title": "Evaluation of soybean meal bioactive peptides and Spirulina powder as antibiotic alternatives on growth performance, physiological responses, and intestinal gene expression in broilers",
+    "authors": [
+      "Ali Jafarzadeh",
+      "Kaveh Jafari-Khorshidi",
+      "Mohammad Ali Jafari",
+      "Shahabodin Gharahveysi",
+      "Sakineh Asadzadeh"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-21",
+    "date_issue": "2026-12",
+    "journal": "Poultry science",
+    "doi": "10.1016/j.psj.2026.108020",
+    "pmid": "42945839",
+    "pmcid": "PMC13734873",
+    "abstract": "This study aimed to evaluate the effects of dietary soybean-derived bioactive peptides (SBP) and Spirulina powder (SP) as antibiotic alternatives on performance, amino acid digestibility, antioxidant status, and intestinal health-related gene expression in broiler chickens. A total of 250 male and female Ross 308 one-day-old chicks were used in a completely randomized design with 5 treatments, 5 replicates, and 10 chicks per replicate. The experimental treatments included: (1) a control diet consisting of the standard basal diet without any additive (CON); (2) a basal diet supplemented with avilamycin at 100 g/ton of feed (ANT); (3) a basal diet supplemented with SBP at 2 g/kg of feed (SBP); (4) a basal diet supplemented with SP at 2 g/kg of feed (SP); and (5) a basal diet supplemented with a combination of 1 g/kg SBP and 1 g/kg SP (SBP-SP). Body weight gain and feed intake during the starter and grower phases, as well as over the entire experimental period (1-42 d), was significantly greater in birds fed the SBP-SP diet compared with the CON and SP groups (P < 0.05). Broilers fed the SBP-SP, ANT, and SBP diets exhibited higher apparent ileal digestibility of Methionine, Isoleucine, Threonine, Aspartic acid and Glutamic acid compared with those fed the CON and SP diets (P < 0.05). Dietary inclusion of SBP-SP and ANT led to a substantial increase in both villus height, villus surface area, and the villus height to crypt depth ratio when compared to the CON group. Dietary supplementation with SP and SBP-SP significantly boosted the IBV antibody titers at both 21 d (P = 0.006) and 42 d (P = 0.017) compared to the CON, ANT, and SBP groups. The relative weight of the Bursa of Fabricius and Thymus was markedly increased in birds supplemented with SBP-SP and SP compared to those in the CON and SBP groups (P = 0.015). Broilers receiving the SBP-SP and SP treatments exhibited significantly higher levels of TAC, SOD, GPx, and CAT compared with the CON and ANT groups. The mRNA levels of IL-1β and TNF-α were markedly downregulated in birds receiving the SBP-SP diet compared to all other experimental groups (P < 0.05). The expression of ZO-1, MUC2, SLC15A1, SLC6A19 and SLC7A1 was significantly upregulated in the SBP-SP group compared to the CON group (P < 0.05). Collectively, these findings indicate that the combined use of SBP and SP exerts synergistic effects on digestive efficiency, intestinal function, and physiological status, suggesting that this combination may serve as a promising natural alternative to antibiotic growth promoters in broiler nutrition.",
+    "topics": [
+      "Seed Composition",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Amino acid digestibility",
+      "Antioxidant status",
+      "Digestive enzyme",
+      "Immune",
+      "Morphology"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42945839",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42945839/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13734873/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target/non-primary pattern in title: \\bbroiler",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Off-target/non-primary pattern in title: \\bbroiler"
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42703793",
+    "title": "Adaptation to Plant Defence in an Agricultural Insect Pest: Integrating Genome Scans and Gene Expression in the Soybean Aphid Reveals Multi-Genic Pathways",
+    "authors": [
+      "Vitor A C Pavinato",
+      "Erin H Penton-Michel",
+      "Saima Shahid",
+      "Jacob A Wenger",
+      "R Keith Slotkin",
+      "Andy Michel"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-07",
+    "date_issue": "2026-09",
+    "journal": "Molecular ecology",
+    "doi": "10.1111/mec.70536",
+    "pmid": "42703793",
+    "pmcid": null,
+    "abstract": "In agroecosystems, intense selection pressures cause species to adapt and spread, often leading to the evolution and persistence of pests. Understanding how pests rapidly adapt can help develop sustainable strategies for their management and improve agroecosystem health. Pest adaptation involves stable variations in DNA sequence, as well as dynamic shifts in gene expression, often mediated by non-coding regulatory elements. We examined adaptation to plant defences in the soybean aphid, Aphis glycines, in which virulent aphids have overcome plant defences and avirulent aphids have not. Previous data with laboratory colonies suggested that virulent aphids have higher overall gene expression, including transposable elements, some of which influence gene regulation. However, we lack information on how genetic variation in natural populations impacts adaptation and potentially gene regulation. We integrated population genome scans of field-collected, soybean aphid populations with gene expression profiles of virulent and avirulent laboratory colonies to uncover connections between genetic differentiation and gene regulation for virulence. Genome scan methods found 2144 single nucleotide polymorphisms (SNPs) with significant genetic differentiation (i.e., outliers) in field-collected populations. These SNPs were near 1004 genes, representing 5.16% of the effective number of genes. Based on previous RNA-Seq data with laboratory colonies, we found 3160 genes and 147 long non-coding RNAs (lncRNAs) with differential expression among virulent and avirulent biotypes. By integrating both data sets, we identified 16 genes and 5 long non-coding RNAs with differential expression and that were associated with an outlier SNP (within 10 kbp). We validated SNPs with additional field collected aphids and found an aphid clone with stronger virulence than our laboratory virulent colony, surviving on 2 different aphid-resistant soybean varieties. This new virulent clone had fixed allele differences at 9 SNPs compared to our avirulent and other virulent colony. Field collected soybean aphids matching the phenotype of this new virulent clone had significant genetic differentiation with 3 outlier SNPs near genes related to zinc transport and lachesin compared to field collected avirulent aphids. Our entire data reinforced the importance of a potential multi-genetic response to overcome plant defence and generates new insights into complex genetic and regulatory mechanisms involved in insect-plant interactions.",
+    "topics": [
+      "Genetic Diversity",
+      "Functional Genomics",
+      "Disease Resistance",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "SNPs",
+      "genome scans",
+      "insect biotype",
+      "rapid adaptation",
+      "soybean aphid",
+      "virulence"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42703793",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42703793/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target/non-primary pattern in title: \\binsect pest\\b",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": [
+        "Off-target/non-primary pattern in title: \\binsect pest\\b"
+      ]
+    },
+    "genes": []
+  }
+]

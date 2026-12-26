@@ -1,4 +1,4 @@
-name: Update PubMed Literature Archive
+name: Discover Soybean Literature (Review Gate)
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-literature:
+  discover-candidates:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,16 +21,19 @@ jobs:
           python-version: '3.13'
 
       - name: Install pipeline dependencies
-        run: pip install -r pipeline/requirements.txt
+        run: pip install -r pipeline/requirements.txt pytest
 
-      - name: Fetch latest PubMed records
+      - name: Run multi-source discovery into review queue (no auto-publish)
+        run: python pipeline/ingest_literature.py --mode discover
+
+      - name: Validate public datasets and run automated tests
         run: |
-          python pipeline/fetch_literature.py
-          cp data/literature.json web/src/data/literature.json
+          python pipeline/validate_dataset.py
+          pytest tests/test_validation.py -v
 
-      - name: Commit and push if updated
+      - name: Commit review queue, audit log, and ingestion report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/literature.json web/src/data/literature.json
-          git diff --staged --quiet || (git commit -m "chore: auto-update PubMed soybean literature" && git push)
+          git add data/review_queue.json data/audit/rejected_records.json data/audit/audit_log.json data/reports/
+          git diff --staged --quiet || (git commit -m "chore(curation): queue newly discovered soybean literature for review" && git push)
