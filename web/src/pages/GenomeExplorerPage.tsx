@@ -127,6 +127,7 @@ export function GenomeExplorerPage() {
                       })}
                     {showGwas &&
                       cGwas.map((g) => {
+                        if (g.position === null) return null;
                         const left = (g.position / maxBpAll) * 100;
                         return (
                           <div
@@ -219,6 +220,7 @@ export function GenomeExplorerPage() {
                   <div className="absolute top-1/2 right-0 left-0 h-px bg-[var(--border-subtle)]" />
                   {showGwas &&
                     chrGwas.map((g) => {
+                      if (g.position === null) return null;
                       const left = (g.position / trackMax) * 100;
                       if (left > 100) return null;
                       return (
@@ -270,7 +272,7 @@ export function GenomeExplorerPage() {
                     {hovered.rec.trait} ({hovered.rec.snp_id})
                   </p>
                   <p className="font-mono text-[var(--text-secondary)]">
-                    Position: {hovered.rec.position.toLocaleString()} bp · -log₁₀(p) {hovered.rec.minus_log10_p} · MAF {hovered.rec.maf}
+                    Position: {hovered.rec.position !== null ? `${hovered.rec.position.toLocaleString()} bp` : 'Not reported'} · -log₁₀(p) {hovered.rec.minus_log10_p ?? 'Not reported'} · MAF {hovered.rec.maf ?? 'Not reported'}
                   </p>
                   <p className="font-mono text-[var(--accent-mint)]">
                     Candidate gene: {hovered.rec.candidate_genes || 'Not reported'}

@@ -59,6 +59,7 @@ export function QtlCataloguePage() {
           g.chromosome === activeQtl.chromosome &&
           activeQtl.start_pos !== null &&
           activeQtl.end_pos !== null &&
+          g.position !== null &&
           g.position >= activeQtl.start_pos &&
           g.position <= activeQtl.end_pos,
       ),

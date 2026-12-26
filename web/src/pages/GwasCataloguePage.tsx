@@ -34,7 +34,7 @@ export function GwasCataloguePage() {
     return gwasList.filter((item) => {
       if (selectedChr !== 'all' && item.chromosome !== selectedChr) return false;
       if (selectedCategory !== 'all' && item.trait_category !== selectedCategory) return false;
-      if (minP !== null && !Number.isNaN(minP) && item.minus_log10_p < minP) return false;
+      if (minP !== null && !Number.isNaN(minP) && (item.minus_log10_p ?? -1) < minP) return false;
       if (minM !== null && !Number.isNaN(minM) && (item.maf ?? 0) < minM) return false;
       if (!q) return true;
       return `${item.gwas_id} ${item.snp_id} ${item.trait} ${item.trait_category} ${item.chromosome} ${item.candidate_genes} ${item.doi}`
@@ -43,7 +43,7 @@ export function GwasCataloguePage() {
     });
   }, [query, selectedChr, selectedCategory, minLogP, minMaf]);
 
-  const maxLogP = useMemo(() => Math.max(...gwasList.map((g) => g.minus_log10_p), 18), []);
+  const maxLogP = useMemo(() => Math.max(...gwasList.map((g) => g.minus_log10_p ?? 0), 18), []);
 
   const selectGwas = (item: GWASRecord) => {
     setActiveGwas(item);
@@ -57,6 +57,7 @@ export function GwasCataloguePage() {
         q.chromosome === activeGwas.chromosome &&
         q.start_pos !== null &&
         q.end_pos !== null &&
+        activeGwas.position !== null &&
         activeGwas.position >= q.start_pos &&
         activeGwas.position <= q.end_pos,
     );
@@ -207,15 +208,15 @@ export function GwasCataloguePage() {
                     </td>
                     <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">{g.chromosome}</td>
                     <td className="px-4 py-3 font-mono text-xs text-[var(--text-secondary)] whitespace-nowrap">
-                      {g.position.toLocaleString()}
+                      {g.position !== null ? g.position.toLocaleString() : 'Not reported'}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex min-w-[84px] flex-col gap-1">
-                        <span className="font-mono text-xs font-semibold">{g.minus_log10_p.toFixed(2)}</span>
+                        <span className="font-mono text-xs font-semibold">{g.minus_log10_p !== null ? g.minus_log10_p.toFixed(2) : 'Not reported'}</span>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-[#20C878] to-[#4FD1C5]"
-                            style={{ width: `${Math.min(100, (g.minus_log10_p / maxLogP) * 100)}%` }}
+                            style={{ width: `${Math.min(100, ((g.minus_log10_p ?? 0) / maxLogP) * 100)}%` }}
                           />
                         </div>
                       </div>
@@ -307,7 +308,7 @@ export function GwasCataloguePage() {
                 <InfoBox label="Genome Build" value={activeGwas.genome_build} mono />
                 <InfoBox label="Physical Position" value={formatBp(activeGwas.position)} mono />
                 <InfoBox label="p-value" value={String(activeGwas.p_value)} mono />
-                <InfoBox label="-log₁₀(p)" value={activeGwas.minus_log10_p.toFixed(2)} mono />
+                <InfoBox label="-log₁₀(p)" value={activeGwas.minus_log10_p !== null ? activeGwas.minus_log10_p.toFixed(2) : 'Not reported'} mono />
                 <InfoBox label="MAF" value={String(activeGwas.maf ?? 'Not reported')} mono />
                 <InfoBox label="Effect Size" value={String(activeGwas.effect_size ?? 'Not reported')} mono />
                 <InfoBox label="Panel Size" value={activeGwas.panel_size !== null ? `${activeGwas.panel_size} lines` : 'Not reported'} mono />

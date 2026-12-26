@@ -45,6 +45,7 @@ export interface LiteraturePaper {
 
 export interface QTLRecord {
   qtl_id: string;
+  qtl_name?: string;
   trait: string;
   trait_category: string;
   chromosome: string;
@@ -57,7 +58,16 @@ export interface QTLRecord {
   parents: string;
   environment: string;
   genome_build: string;
+  published_position?: string;
+  candidate_gene?: string | null;
+  reference?: string;
+  year?: number | null;
   doi: string;
+  source_database?: string;
+  source_file?: string;
+  source_url?: string;
+  verification_status?: VerificationStatus;
+  last_verified?: string;
 }
 
 export interface GWASRecord {
@@ -66,13 +76,22 @@ export interface GWASRecord {
   trait: string;
   trait_category: string;
   chromosome: string;
-  position: number;
-  p_value: number;
-  minus_log10_p: number;
+  position: number | null;
+  end_pos?: number | null;
+  p_value: number | null;
+  minus_log10_p: number | null;
   maf: number | null;
   effect_size: number | null;
-  candidate_genes: string;
+  candidate_genes: string | null;
   panel_size: number | null;
   genome_build: string;
+  published_position?: string;
+  reference?: string;
+  year?: number | null;
   doi: string;
+  source_database?: string;
+  source_file?: string;
+  source_url?: string;
+  verification_status?: VerificationStatus;
+  last_verified?: string;
 }

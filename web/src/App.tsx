@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
-  AlertTriangle,
   Bookmark,
   BookOpen,
   Calendar,
@@ -29,16 +28,20 @@ import {
   X,
 } from 'lucide-react';
 import literatureData from './data/literature.json';
+import qtlData from './data/qtl.json';
+import gwasData from './data/gwas.json';
 import { HomeSection } from './components/HomeSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
-import type { LiteraturePaper } from './types';
+import type { GWASRecord, LiteraturePaper, QTLRecord } from './types';
 
 const papers = (literatureData as LiteraturePaper[]).filter(
   (p) => p.verification_status === 'VERIFIED',
 );
+const qtls = (qtlData as QTLRecord[]).filter((q) => q.verification_status === 'VERIFIED');
+const gwasList = (gwasData as GWASRecord[]).filter((g) => g.verification_status === 'VERIFIED');
+const ALL_CHROMOSOMES = Array.from({ length: 20 }, (_, i) => `Gm${String(i + 1).padStart(2, '0')}`);
 
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
-const SOYQTLDB_REPO = 'https://github.com/lohanilab/soyQTLdb';
 const LOHANILAB_URL = 'https://lohanilab.com';
 const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffectors/';
 
@@ -96,6 +99,31 @@ function toRis(paper: LiteraturePaper): string {
     .join('\n');
 }
 
+function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
+  if (rows.length === 0) return;
+  const headers = Object.keys(rows[0]);
+  const csv = [
+    headers.join(','),
+    ...rows.map((r) =>
+      headers
+        .map((h) => {
+          const val = String(r[h] ?? '');
+          return val.includes(',') || val.includes('"') || val.includes('\n')
+            ? `"${val.replace(/"/g, '""')}"`
+            : val;
+        })
+        .join(','),
+    ),
+  ].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function shortAuthors(authors: string[]): string {
   if (!authors || authors.length === 0) return 'Not reported';
   const last = authors[0].split(/\s+/).pop() || authors[0];
@@ -140,6 +168,13 @@ export function App() {
   const [showSuggestModal, setShowSuggestModal] = useState(false);
   const [suggestText, setSuggestText] = useState('');
   const [suggestCopied, setSuggestCopied] = useState(false);
+
+  // Verified QTL & GWAS preview state (from SoybeanQTLdb v1.0)
+  const [catTab, setCatTab] = useState<'qtl' | 'gwas'>('qtl');
+  const [selectedChr, setSelectedChr] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [minScore, setMinScore] = useState('');
+  const [genomeChr, setGenomeChr] = useState('Gm08');
 
   const searchRef = useRef<HTMLInputElement>(null);
   const importSavedRef = useRef<HTMLInputElement>(null);
@@ -216,6 +251,37 @@ export function App() {
   const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), []);
   const journals = useMemo(() => Array.from(new Set(papers.map((p) => p.journal).filter(Boolean))).sort(), []);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
+  const qtlGwasCategories = useMemo(
+    () =>
+      Array.from(
+        new Set([...qtls.map((q) => q.trait_category), ...gwasList.map((g) => g.trait_category)]),
+      ).sort(),
+    [],
+  );
+  const filteredQtls = useMemo(() => {
+    const min = minScore ? parseFloat(minScore) : null;
+    return qtls.filter((q) => {
+      if (selectedChr !== 'all' && q.chromosome !== selectedChr) return false;
+      if (selectedCategory !== 'all' && q.trait_category !== selectedCategory) return false;
+      if (min !== null && !Number.isNaN(min) && (q.lod_score ?? -1) < min) return false;
+      return true;
+    });
+  }, [selectedChr, selectedCategory, minScore]);
+  const filteredGwas = useMemo(() => {
+    const min = minScore ? parseFloat(minScore) : null;
+    return gwasList.filter((g) => {
+      if (selectedChr !== 'all' && g.chromosome !== selectedChr) return false;
+      if (selectedCategory !== 'all' && g.trait_category !== selectedCategory) return false;
+      if (min !== null && !Number.isNaN(min) && (g.minus_log10_p ?? -1) < min) return false;
+      return true;
+    });
+  }, [selectedChr, selectedCategory, minScore]);
+  const maxCoord = useMemo(
+    () => Math.max(...qtls.map((q) => q.end_pos ?? 0), ...gwasList.map((g) => g.position ?? 0), 55_000_000),
+    [],
+  );
+  const genomeQtls = useMemo(() => qtls.filter((q) => q.chromosome === genomeChr), [genomeChr]);
+  const genomeGwas = useMemo(() => gwasList.filter((g) => g.chromosome === genomeChr), [genomeChr]);
 
   const filteredPapers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -360,6 +426,8 @@ export function App() {
           {activeNav === 'home' && (
             <HomeSection
               papers={papers}
+              qtlCount={qtls.length}
+              gwasCount={gwasList.length}
               onOpenLiterature={openLiteratureWithTopic}
               onOpenSoyQtlDb={() => {
                 setActiveNav('soyqtldb');
@@ -754,77 +822,332 @@ export function App() {
             </section>
           )}
 
-          {/* PART 2: SOYQTLDB COORDINATION & INTEGRATION VIEW */}
+          {/* PART 2: VERIFIED QTL & GWAS PREVIEW + SOYQTLDB INTEGRATION */}
           {activeNav === 'soyqtldb' && (
             <div className="space-y-4">
-              <section className="panel-card botanical-bg rounded-2xl p-6 sm:p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
-                  Part 2 · Coordinated Lab Database
-                </p>
-                <h2 className="font-serif-heading mt-1 text-3xl font-bold text-[var(--text-primary)]">
-                  QTL &amp; GWAS Catalogue — Integrated with SoybeanQTLdb v1.0
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                  To respect ongoing work and avoid duplicating records, this platform coordinates directly with Lohani Lab&apos;s live, curated{' '}
-                  <strong>SoybeanQTLdb v1.0</strong> rather than maintaining a separate copy of QTL and GWAS tables.
-                </p>
+              <section className="panel-card overflow-hidden rounded-2xl">
+                <div className="botanical-bg px-5 pt-6 pb-4 sm:px-7">
+                  <div className="grid gap-4 lg:grid-cols-12">
+                    <div className="lg:col-span-8">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
+                        Part 2 · Verified Preview synced from Lohani Lab SoybeanQTLdb v1.0 (Wm82.a4)
+                      </p>
+                      <h2 className="font-serif-heading mt-1 text-3xl font-bold text-[var(--text-primary)]">
+                        QTL &amp; GWAS Catalogue
+                      </h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        Showing <strong>{qtls.length} verified QTL</strong> and <strong>{gwasList.length} verified GWAS</strong> loci across Gm01–Gm20 (every DOI cross-checked via Crossref). For all <strong>16,661 loci</strong>, meta-QTL, gene expression, and synteny, open{' '}
+                        <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="font-semibold text-[var(--botanical)] underline">
+                          SoybeanQTLdb v1.0 ↗
+                        </a>
+                        .
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedChr('all')}
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                            selectedChr === 'all'
+                              ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                          }`}
+                        >
+                          All
+                        </button>
+                        {ALL_CHROMOSOMES.map((chr) => (
+                          <button
+                            key={chr}
+                            type="button"
+                            onClick={() => {
+                              setSelectedChr(chr === selectedChr ? 'all' : chr);
+                              setGenomeChr(chr);
+                            }}
+                            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
+                              selectedChr === chr
+                                ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)]'
+                            }`}
+                          >
+                            {chr}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={SOYQTLDB_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--forest)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-hover)]"
-                  >
-                    Launch SoybeanQTLdb v1.0
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={SOYQTLDB_REPO}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)]"
-                  >
-                    Inspect soyQTLdb Repository
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+                    <div className="lg:col-span-4">
+                      <div
+                        className="space-y-2.5 rounded-xl border border-[var(--border)] p-3.5 backdrop-blur-md"
+                        style={{ backgroundColor: 'var(--stat-glass)' }}
+                      >
+                        <p className="text-xs font-bold text-[var(--text-primary)]">Quick Filters</p>
+                        <select
+                          value={selectedCategory}
+                          onChange={(e) => setSelectedCategory(e.target.value)}
+                          aria-label="Trait Category"
+                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none"
+                        >
+                          <option value="all">All Trait Categories</option>
+                          {qtlGwasCategories.map((c) => (
+                            <option key={c} value={c}>{c}</option>
+                          ))}
+                        </select>
+                        <input
+                          type="number"
+                          step="0.5"
+                          value={minScore}
+                          onChange={(e) => setMinScore(e.target.value)}
+                          placeholder={catTab === 'qtl' ? 'Min LOD' : 'Min -log10(p)'}
+                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                        />
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              catTab === 'qtl'
+                                ? downloadCsv('soyqtldb_verified_qtl_preview.csv', filteredQtls as unknown as Record<string, unknown>[])
+                                : downloadCsv('soyqtldb_verified_gwas_preview.csv', filteredGwas as unknown as Record<string, unknown>[])
+                            }
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--forest)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            Export CSV
+                          </button>
+                          <a
+                            href={SOYQTLDB_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)]"
+                          >
+                            Full DB <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
+                        {(selectedChr !== 'all' || selectedCategory !== 'all' || minScore !== '') && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedChr('all');
+                              setSelectedCategory('all');
+                              setMinScore('');
+                            }}
+                            className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] cursor-pointer"
+                          >
+                            Reset Filters
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setCatTab('qtl')}
+                      className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                        catTab === 'qtl'
+                          ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      QTL Preview ({filteredQtls.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCatTab('gwas')}
+                      className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                        catTab === 'gwas'
+                          ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      GWAS Preview ({filteredGwas.length})
+                    </button>
+                  </div>
                 </div>
-              </section>
 
-              {/* Honest Audit Quarantine Notice */}
-              <section className="rounded-2xl border border-amber-600/35 bg-amber-50/90 p-5 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" />
-                  <div>
-                    <h3 className="text-sm font-bold">Audit Disclosure: Legacy Prototype Rows Quarantined</h3>
-                    <p className="mt-1">
-                      During our Crossref DOI verification audit on <strong>2026-12-26</strong>, the 44 legacy prototype rows previously held in local <code>qtl.csv</code> (22 rows) and <code>gwas.csv</code> (22 rows) were found to contain <strong>12 HTTP 404 DOIs</strong> and <strong>16 DOIs resolving to unrelated non-soybean articles</strong> (only 2 DOIs matched soybean studies, with unverified numeric statistics). Under our zero-hallucination policy, all 44 rows were quarantined to <code>data/audit/rejected_legacy_qtl_gwas/</code> and removed from public display.
-                    </p>
+                <div className="px-5 pb-5 sm:px-7">
+                  <div className="overflow-x-auto rounded-b-xl rounded-tr-xl border border-[var(--border)] bg-[var(--surface)]">
+                    {catTab === 'qtl' ? (
+                      <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
+                        <thead>
+                          <tr className="border-b border-[var(--border)] bg-[var(--table-head)] font-semibold text-[var(--text-primary)]">
+                            <th className="px-3 py-2">ID</th>
+                            <th className="px-3 py-2">QTL Name</th>
+                            <th className="px-3 py-2">Trait</th>
+                            <th className="px-3 py-2">Category</th>
+                            <th className="px-3 py-2">Chr</th>
+                            <th className="px-3 py-2">Interval (Wm82.a4)</th>
+                            <th className="px-3 py-2">Markers</th>
+                            <th className="px-3 py-2">LOD</th>
+                            <th className="px-3 py-2">PVE (%)</th>
+                            <th className="px-3 py-2">Year</th>
+                            <th className="px-3 py-2">Source / DOI</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border)]">
+                          {filteredQtls.map((q) => (
+                            <tr key={q.qtl_id} className="hover:bg-[var(--table-hover)]">
+                              <td className="px-3 py-2 font-mono font-semibold text-[var(--forest)] whitespace-nowrap">{q.qtl_id}</td>
+                              <td className="px-3 py-2 font-medium">{q.qtl_name || q.qtl_id}</td>
+                              <td className="px-3 py-2">{q.trait}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">{q.trait_category}</td>
+                              <td className="px-3 py-2 font-mono font-medium">{q.chromosome}</td>
+                              <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                {q.start_pos !== null && q.end_pos !== null
+                                  ? `${q.start_pos.toLocaleString()}–${q.end_pos.toLocaleString()}`
+                                  : 'Not reported'}
+                              </td>
+                              <td className="px-3 py-2 max-w-[160px] truncate" title={q.flanking_markers}>{q.flanking_markers}</td>
+                              <td className="px-3 py-2 font-mono">{q.lod_score ?? '—'}</td>
+                              <td className="px-3 py-2 font-mono">{q.r2_percent ?? '—'}</td>
+                              <td className="px-3 py-2">{q.year ?? '—'}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">
+                                <a
+                                  href={`https://doi.org/${q.doi}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  title={q.reference || q.doi}
+                                  className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:underline"
+                                >
+                                  <Link2 className="h-3 w-3" /> Open DOI ↗
+                                </a>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
+                        <thead>
+                          <tr className="border-b border-[var(--border)] bg-[var(--table-head)] font-semibold text-[var(--text-primary)]">
+                            <th className="px-3 py-2">ID</th>
+                            <th className="px-3 py-2">Marker / SNP</th>
+                            <th className="px-3 py-2">Trait</th>
+                            <th className="px-3 py-2">Category</th>
+                            <th className="px-3 py-2">Chr</th>
+                            <th className="px-3 py-2">Position (Wm82.a4)</th>
+                            <th className="px-3 py-2">-log₁₀(p)</th>
+                            <th className="px-3 py-2">Candidate Gene</th>
+                            <th className="px-3 py-2">Year</th>
+                            <th className="px-3 py-2">Source / DOI</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border)]">
+                          {filteredGwas.map((g) => (
+                            <tr key={g.gwas_id} className="hover:bg-[var(--table-hover)]">
+                              <td className="px-3 py-2 font-mono font-semibold text-[var(--forest)] whitespace-nowrap">{g.gwas_id}</td>
+                              <td className="px-3 py-2 font-mono max-w-[150px] truncate" title={g.snp_id}>{g.snp_id}</td>
+                              <td className="px-3 py-2">{g.trait}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">{g.trait_category}</td>
+                              <td className="px-3 py-2 font-mono font-medium">{g.chromosome}</td>
+                              <td className="px-3 py-2 font-mono whitespace-nowrap">
+                                {g.position !== null ? g.position.toLocaleString() : 'Not reported'}
+                              </td>
+                              <td className="px-3 py-2 font-mono">{g.minus_log10_p ?? '—'}</td>
+                              <td className="px-3 py-2 font-mono text-[var(--botanical)]">{g.candidate_genes || 'Not reported'}</td>
+                              <td className="px-3 py-2">{g.year ?? '—'}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">
+                                <a
+                                  href={`https://doi.org/${g.doi}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  title={g.reference || g.doi}
+                                  className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:underline"
+                                >
+                                  <Link2 className="h-3 w-3" /> Open DOI ↗
+                                </a>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
                   </div>
                 </div>
               </section>
 
-              {/* Verified SoybeanQTLdb Coverage */}
-              <section className="panel-card rounded-2xl p-6">
-                <h3 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-                  Verified Coverage of SoybeanQTLdb v1.0 (from lohanilab/soyQTLdb README)
-                </h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {[
-                    ['7,674', 'Published QTL records'],
-                    ['8,987', 'GWAS associations'],
-                    ['1,888', 'Screened / linked publications'],
-                    ['457 / 49', 'Meta-QTL / QTL hotspots'],
-                    ['269', 'Cloned soybean genes'],
-                    ['26 / 8,685', 'Genetic maps / marker positions'],
-                    ['16', 'Trait categories (1990–2026)'],
-                    ['Wm82.a4', 'Unified reference assembly'],
-                  ].map(([val, lbl]) => (
-                    <div key={lbl} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                      <p className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{val}</p>
-                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{lbl}</p>
+              {/* REAL SOYBEAN GENOME EXPLORER (Wm82.a4) */}
+              <section className="panel-card botanical-bg rounded-2xl p-5 sm:p-6">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <h3 className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">
+                      Soybean Genome Explorer (Wm82.a4 Preview)
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                      Positions plotted directly from verified <em>SoybeanQTLdb v1.0</em> records across Gm01–Gm20.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 text-[11px] font-medium text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2e7d4f]" /> QTL</span>
+                    <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2b6cb0]" /> GWAS</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-4 md:grid-cols-12">
+                  <div className="grid grid-cols-10 gap-1.5 md:col-span-8">
+                    {ALL_CHROMOSOMES.map((chr) => {
+                      const cQtl = qtls.filter((q) => q.chromosome === chr);
+                      const cGwas = gwasList.filter((g) => g.chromosome === chr);
+                      const active = genomeChr === chr;
+                      return (
+                        <button
+                          key={chr}
+                          type="button"
+                          onClick={() => setGenomeChr(chr)}
+                          className="group flex flex-col items-center cursor-pointer"
+                          title={`${chr}: ${cQtl.length} QTL · ${cGwas.length} GWAS`}
+                        >
+                          <span className={`mb-1 text-[9px] font-semibold ${active ? 'text-[var(--forest)]' : 'text-[var(--text-muted)]'}`}>
+                            {chr}
+                          </span>
+                          <div
+                            className={`relative h-20 w-4 overflow-hidden rounded-full border transition-all ${
+                              active
+                                ? 'border-[var(--forest)] ring-2 ring-[var(--botanical)]/40 bg-[#d5e8d0]'
+                                : 'border-[#9db897] bg-[#e5efe1] group-hover:border-[var(--botanical)]'
+                            }`}
+                          >
+                            {cQtl.map((q) => {
+                              if (q.start_pos === null || q.end_pos === null) return null;
+                              const top = (q.start_pos / maxCoord) * 100;
+                              const height = Math.max(((q.end_pos - q.start_pos) / maxCoord) * 100, 8);
+                              return <div key={q.qtl_id} className="absolute inset-x-0 bg-[#2e7d4f]/80" style={{ top: `${Math.min(92, top)}%`, height: `${height}%` }} />;
+                            })}
+                            {cGwas.map((g) =>
+                              g.position !== null ? (
+                                <div key={g.gwas_id} className="absolute inset-x-0 h-1.5 bg-[#2b6cb0]" style={{ top: `${Math.min(94, (g.position / maxCoord) * 100)}%` }} />
+                              ) : null,
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="md:col-span-4">
+                    <div
+                      className="flex h-full flex-col justify-between rounded-xl border border-[var(--border)] p-4 text-xs backdrop-blur-md"
+                      style={{ backgroundColor: 'var(--stat-glass)' }}
+                    >
+                      <div className="space-y-1.5">
+                        <h4 className="text-lg font-bold text-[var(--text-primary)]">{genomeChr}</h4>
+                        <p className="text-[var(--text-secondary)]">
+                          {genomeQtls.length} QTL · {genomeGwas.length} GWAS in preview
+                        </p>
+                        <p className="pt-1 text-[11px] text-[var(--text-muted)]">
+                          Example trait: <strong className="text-[var(--text-primary)]">{genomeQtls[0]?.trait ?? genomeGwas[0]?.trait ?? 'Not reported'}</strong>
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedChr(genomeChr);
+                          setCatTab(genomeQtls.length > 0 ? 'qtl' : 'gwas');
+                        }}
+                        className="mt-3 w-full rounded-lg bg-[var(--forest)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
+                      >
+                        Filter Table to {genomeChr} →
+                      </button>
                     </div>
-                  ))}
+                  </div>
                 </div>
               </section>
             </div>

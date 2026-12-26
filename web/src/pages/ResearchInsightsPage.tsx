@@ -72,7 +72,7 @@ export function ResearchInsightsPage() {
   const gwasSigData = useMemo(
     () =>
       [...gwasList]
-        .sort((a, b) => b.minus_log10_p - a.minus_log10_p)
+        .sort((a, b) => (b.minus_log10_p ?? 0) - (a.minus_log10_p ?? 0))
         .map((g) => ({ id: g.gwas_id, score: g.minus_log10_p })),
     [],
   );

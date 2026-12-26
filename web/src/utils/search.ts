@@ -39,6 +39,7 @@ export function extractCandidateGenes(): ParsedGeneRecord[] {
           q.chromosome === g.chromosome &&
           q.start_pos !== null &&
           q.end_pos !== null &&
+          g.position !== null &&
           g.position >= q.start_pos &&
           g.position <= q.end_pos &&
           q.genome_build === g.genome_build,
@@ -61,7 +62,7 @@ export function extractCandidateGenes(): ParsedGeneRecord[] {
         symbol,
         displayName: symbol ? `${geneId} (${symbol})` : geneId,
         chromosome: g.chromosome,
-        position: g.position,
+        position: g.position ?? 0,
         genomeBuild: g.genome_build,
         traits: [g.trait],
         traitCategories: [g.trait_category],
@@ -135,7 +136,7 @@ export function getTraitSummaries(): TraitSummary[] {
     ).sort();
 
     const genes = Array.from(
-      new Set(gwasRecords.map((g) => g.candidate_genes).filter(Boolean)),
+      new Set(gwasRecords.map((g) => g.candidate_genes).filter((x): x is string => Boolean(x))),
     );
 
     return {
@@ -172,7 +173,7 @@ export function findRelatedPapersForTrait(traitText: string, limit = 4): Literat
 
 export function getOverlapStatus(q: QTLRecord, g: GWASRecord): 'exact' | 'regional' | 'build-mismatch' | 'none' {
   if (q.chromosome !== g.chromosome) return 'none';
-  if (q.start_pos === null || q.end_pos === null) return 'none';
+  if (q.start_pos === null || q.end_pos === null || g.position === null) return 'none';
   if (q.genome_build !== g.genome_build) {
     const inside = g.position >= q.start_pos && g.position <= q.end_pos;
     return inside ? 'build-mismatch' : 'none';
@@ -240,7 +241,7 @@ export function answerSoyGeneQuery(
   if (gwasMatch) {
     return {
       sourceType: 'database',
-      text: `${gwasMatch.gwas_id} (SNP ${gwasMatch.snp_id}) is linked to ${gwasMatch.trait} on ${gwasMatch.chromosome} at ${gwasMatch.position.toLocaleString()} bp (${gwasMatch.genome_build}). Its significance is -log₁₀(p) = ${gwasMatch.minus_log10_p} (p = ${gwasMatch.p_value}) with MAF = ${gwasMatch.maf} and reported candidate gene ${gwasMatch.candidate_genes || 'Not reported'}.`,
+      text: `${gwasMatch.gwas_id} (SNP ${gwasMatch.snp_id}) is linked to ${gwasMatch.trait} on ${gwasMatch.chromosome} at ${gwasMatch.position !== null ? `${gwasMatch.position.toLocaleString()} bp` : 'Not reported'} (${gwasMatch.genome_build}). Its significance is -log₁₀(p) = ${gwasMatch.minus_log10_p ?? 'Not reported'} (p = ${gwasMatch.p_value ?? 'Not reported'}) with MAF = ${gwasMatch.maf ?? 'Not reported'} and reported candidate gene ${gwasMatch.candidate_genes || 'Not reported'}.`,
       links: [
         { label: `View ${gwasMatch.gwas_id} in GWAS Catalogue`, to: '/gwas' },
         { label: 'Open Candidate Gene Explorer', to: '/genes' },

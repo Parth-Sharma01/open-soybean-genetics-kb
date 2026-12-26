@@ -19,6 +19,8 @@ const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 
 interface HomeSectionProps {
   papers: LiteraturePaper[];
+  qtlCount: number;
+  gwasCount: number;
   onOpenLiterature: (topic?: string) => void;
   onOpenSoyQtlDb: () => void;
   onOpenMethodology: () => void;
@@ -81,6 +83,8 @@ function formatPubYear(p: LiteraturePaper): string {
 
 export function HomeSection({
   papers,
+  qtlCount,
+  gwasCount,
   onOpenLiterature,
   onOpenSoyQtlDb,
   onOpenMethodology,
@@ -224,24 +228,24 @@ export function HomeSection({
                   <div className="text-[11px] text-[var(--text-secondary)]">Verified Papers</div>
                 </div>
                 <div className="px-2 py-2 text-center">
+                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{qtlCount}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">QTL Preview*</div>
+                </div>
+                <div className="px-2 py-2 text-center">
+                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{gwasCount}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">GWAS Preview*</div>
+                </div>
+                <div className="px-2 py-2 text-center">
                   <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{oaVerifiedCount}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">PMC Open Access</div>
                 </div>
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-xl font-bold text-[var(--forest)]">16,661</div>
-                  <div className="text-[10px] text-[var(--text-secondary)]">soyQTLdb Loci*</div>
-                </div>
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">20</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Chromosomes</div>
-                </div>
               </div>
               <p className="mt-2.5 text-[10px] text-[var(--text-muted)]">
-                *Externally maintained by Lohani Lab at{' '}
+                *Verified Wm82.a4 preview synced from{' '}
                 <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="underline">
-                  lohanilab.github.io/soyQTLdb
+                  SoybeanQTLdb v1.0
                 </a>{' '}
-                (not duplicated here).
+                (16,661 total loci).
               </p>
             </div>
           </div>

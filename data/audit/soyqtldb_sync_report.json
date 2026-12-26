@@ -1,0 +1,9 @@
+{
+  "synced_at": "2026-12-26T16:15:26Z",
+  "source_url": "https://raw.githubusercontent.com/lohanilab/soyQTLdb/main/public/data/qtl.csv",
+  "total_rows_in_soyqtldb": 16661,
+  "verified_qtls_synced": 36,
+  "verified_gwas_synced": 36,
+  "skipped_failed_crossref": [],
+  "unique_dois_checked": 18
+}
