@@ -68,8 +68,13 @@ function shortAuthors(authors: string[]): string {
 }
 
 function formatPubYear(p: LiteraturePaper): string {
-  if (p.date_published_online && p.date_issue && !p.date_issue.startsWith(p.date_published_online.slice(0, 4))) {
-    return `${p.date_published_online.slice(0, 4)} online (${p.date_issue.slice(0, 4)} issue)`;
+  const onlineYr = p.date_published_online?.slice(0, 4);
+  const issueYr = p.date_issue?.slice(0, 4);
+  if (onlineYr && issueYr && Number(issueYr) > Number(onlineYr)) {
+    return `${onlineYr} · Ahead of Print (${issueYr} issue)`;
+  }
+  if (onlineYr && issueYr && onlineYr !== issueYr) {
+    return `${onlineYr} online (${issueYr} issue)`;
   }
   return String(p.year ?? 'n.d.');
 }

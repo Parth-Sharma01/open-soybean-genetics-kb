@@ -105,6 +105,9 @@ function shortAuthors(authors: string[]): string {
 function formatDateBadge(paper: LiteraturePaper): { primary: string; note?: string } {
   const onlineYr = paper.date_published_online?.slice(0, 4);
   const issueYr = paper.date_issue?.slice(0, 4);
+  if (onlineYr && issueYr && Number(issueYr) > Number(onlineYr)) {
+    return { primary: onlineYr, note: `Ahead of Print (${issueYr} issue)` };
+  }
   if (onlineYr && issueYr && onlineYr !== issueYr) {
     return { primary: onlineYr, note: `${issueYr} issue` };
   }

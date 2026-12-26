@@ -383,7 +383,9 @@ def verify_candidate(cand: dict[str, Any], retrieved_at: str) -> tuple[Literatur
         m = re.match(r"(\d{4})", date_online)
         if m:
             online_yr = int(m.group(1))
-            if year and year != online_yr:
+            if year and year > online_yr:
+                notes.append(f"Ahead of Print: Online publication date ({date_online}) differs from issue date ({date_issue or year}); year set to online publication year {online_yr}.")
+            elif year and year != online_yr:
                 notes.append(f"Online publication date ({date_online}) differs from issue date ({date_issue or year}); year set to online publication year {online_yr}.")
             year = online_yr
     if not year:
