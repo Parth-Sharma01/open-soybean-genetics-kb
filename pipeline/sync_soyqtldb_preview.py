@@ -164,8 +164,8 @@ def select_recent_balanced(
     rows: list[dict[str, str]],
     record_type: str,
     chr_lengths: dict[str, int],
-    per_chr_target: int = 3,
-    max_per_doi_chr: int = 1,
+    per_chr_target: int = 10,
+    max_per_doi_chr: int = 2,
 ) -> list[dict[str, str]]:
     """Scan ALL 16,661 rows and pick verified-ready recent (up to 2026) records across ALL 20 chromosomes."""
     pools: dict[str, list[tuple[tuple[int, int, int], dict[str, str]]]] = {c: [] for c in ALL_CHROMOSOMES}
@@ -225,7 +225,7 @@ def select_recent_balanced(
             doi = clean_doi(row.get("doi")) or ""
             if doi_chr_counts[doi] >= max_per_doi_chr:
                 continue
-            if global_doi_counts[doi] >= 5:
+            if global_doi_counts[doi] >= 12:
                 continue
             selected.append(row)
             doi_chr_counts[doi] += 1
@@ -275,8 +275,8 @@ def main() -> None:
     rows = list(csv.DictReader(io.StringIO(resp.text)))
     print(f"Loaded {len(rows):,} total rows from SoybeanQTLdb v1.0")
 
-    qtl_candidates = select_recent_balanced(rows, "QTL", chr_lengths, per_chr_target=3, max_per_doi_chr=1)
-    gwas_candidates = select_recent_balanced(rows, "GWAS", chr_lengths, per_chr_target=3, max_per_doi_chr=1)
+    qtl_candidates = select_recent_balanced(rows, "QTL", chr_lengths, per_chr_target=10, max_per_doi_chr=2)
+    gwas_candidates = select_recent_balanced(rows, "GWAS", chr_lengths, per_chr_target=10, max_per_doi_chr=2)
     print(f"Candidates selected: {len(qtl_candidates)} QTL across {len({r['chromosome'] for r in qtl_candidates})} chrs, {len(gwas_candidates)} GWAS across {len({r['chromosome'] for r in gwas_candidates})} chrs")
 
     cr_cache: dict[str, dict[str, Any]] = {}

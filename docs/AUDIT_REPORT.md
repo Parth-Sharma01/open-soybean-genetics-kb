@@ -14,9 +14,9 @@
 | **Verified Literature (`data/literature.json`)** | **388** | `VERIFIED` (PubMed XML + Crossref title match ≥ 0.72; 2024–2026) | **2024:** 125 · **2025:** 116 · **2026:** 147 (Ahead of Print labeled) |
 | **Pending Cross-Check (`data/review_queue.json`)** | **38** | `REQUIRES REVIEW` / `PARTIALLY VERIFIED` (held off public archive) | Displayed transparently in dedicated Review tab |
 | **Rejected Audit Log (`data/audit/rejected_records.json`)** | **20** | `REJECTED` (off-target / non-soybean / insect pests / corrigenda) | Preserved for full auditability |
-| **QTL Preview (`data/qtl.json`, `data/qtl.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 37, 2026: 10), **Gm01–Gm20** (20/20) |
-| **GWAS Preview (`data/gwas.json`, `data/gwas.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 26, 2026: 21), **Gm01–Gm20** (20/20) |
-| **Unique QTL/GWAS DOIs Verified** | **31 / 31** | Crossref HTTP 200 + title/soybean overlap confirmed (`0` failures) | `data/audit/soyqtldb_sync_report.json` |
+| **QTL Preview (`data/qtl.json`, `data/qtl.csv`)** | **200** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2020–2026** (2024: 65, 2025: 79, 2026: 17), **Gm01–Gm20** (20/20) |
+| **GWAS Preview (`data/gwas.json`, `data/gwas.csv`)** | **200** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2021–2026** (2024: 41, 2025: 61, 2026: 84), **Gm01–Gm20** (20/20) |
+| **Unique QTL/GWAS DOIs Verified** | **57 / 57** | Crossref HTTP 200 + title/soybean overlap confirmed (`0` failures) | `data/audit/soyqtldb_sync_report.json` |
 
 ---
 
