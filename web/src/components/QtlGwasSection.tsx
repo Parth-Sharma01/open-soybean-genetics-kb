@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import type { GWASRecord, QTLRecord } from '../types';
+import type { ExtractedLocusReview, GWASRecord, QTLRecord } from '../types';
 import chrData from '../data/chromosomes.json';
 import {
   externalGeneUrl,
@@ -37,6 +37,7 @@ const ROWS_PER_PAGE = 15;
 interface QtlGwasSectionProps {
   qtls: QTLRecord[];
   gwasList: GWASRecord[];
+  pendingLoci: ExtractedLocusReview[];
   onDownloadCsv: (filename: string, rows: Record<string, unknown>[]) => void;
 }
 
@@ -77,7 +78,7 @@ function YearNote({ year }: { year?: number | null }) {
   return <span className="text-[10.5px] text-[var(--text-muted)]">{year}</span>;
 }
 
-function MetricCell({
+export function MetricCell({
   valueText,
   subText,
   visual,
@@ -85,7 +86,7 @@ function MetricCell({
 }: {
   valueText: string;
   subText?: string;
-  visual: { label: string; pct: number; tone: 'forest' | 'emerald' | 'blue' | 'amber' | 'muted' } | null;
+  visual: { label: string; pct: number; tone: 'forest' | 'emerald' | 'ochre' | 'amber' | 'muted' } | null;
   thresholdPct?: number;
 }) {
   if (!visual) {
@@ -120,7 +121,7 @@ function readInitialQtlParams() {
     const sp = new URLSearchParams(window.location.search);
     const t = sp.get('cat');
     return {
-      catTab: (t === 'gwas' ? 'gwas' : 'qtl') as 'qtl' | 'gwas',
+      catTab: (t === 'gwas' ? 'gwas' : t === 'spotcheck' ? 'spotcheck' : 'qtl') as 'qtl' | 'gwas' | 'spotcheck',
       chr: sp.get('chr') || 'all',
       year: sp.get('year') || 'all',
       q: sp.get('q') || '',
@@ -130,9 +131,9 @@ function readInitialQtlParams() {
   }
 }
 
-export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSectionProps) {
+export function QtlGwasSection({ qtls, gwasList, pendingLoci, onDownloadCsv }: QtlGwasSectionProps) {
   const init = useMemo(() => readInitialQtlParams(), []);
-  const [catTab, setCatTab] = useState<'qtl' | 'gwas'>(init.catTab);
+  const [catTab, setCatTab] = useState<'qtl' | 'gwas' | 'spotcheck'>(init.catTab);
   const [query, setQuery] = useState(init.q);
   const [selectedChr, setSelectedChr] = useState(init.chr);
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -480,6 +481,22 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               >
                 GWAS Associations ({filteredGwas.length})
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCatTab('spotcheck');
+                  setPage(1);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                  catTab === 'spotcheck'
+                    ? 'border-[#8a6a28] bg-[#8a6a28] text-white'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[#695620] dark:text-[#d6be78]'
+                }`}
+                title="Newly extracted 2025-2026 loci from our Open-Access papers awaiting Dr. Lohani's spot-check"
+              >
+                <span className={`h-2 w-2 rounded-full ${catTab === 'spotcheck' ? 'bg-white' : 'bg-[#b07a12]'}`} />
+                Pending Spot-Check ({pendingLoci.length})
+              </button>
             </div>
             <p
               className="mb-1.5 rounded-full border border-[var(--border)] px-3 py-1 text-[10.5px] font-medium text-[var(--text-secondary)] backdrop-blur-sm"
@@ -492,8 +509,105 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
 
         {/* CLEAN EDITORIAL TABLE (NATURAL BOTANICAL TONES) */}
         <div className="px-5 pb-4 sm:px-7">
+          {catTab === 'spotcheck' && (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-b-xl rounded-tr-xl border border-[#d6c7a0] bg-[#fbf7ec] p-4 text-xs dark:border-[#5c4e2a] dark:bg-[#241f12]">
+              <div className="max-w-3xl space-y-1">
+                <p className="font-bold text-[#5e4710] dark:text-[#e6cf8b]">
+                  Hybrid Curation Queue — New 2025–2026 Open-Access Loci (Not Yet in SoybeanQTLdb)
+                </p>
+                <p className="leading-relaxed text-[#6b5521] dark:text-[#d6c38d]">
+                  Extracted deterministically from NCBI PMC full-text XML tables. Download the clean CSV below (with blank <em>Maam_Decision</em> and <em>Maam_Corrections</em> columns) to review or edit in Excel, then return it to publish verified rows.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onDownloadCsv('new_2025_2026_loci_spot_check.csv', pendingLoci as unknown as Record<string, unknown>[])
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#8a6a28] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#6e531d] cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download Spot-Check CSV ({pendingLoci.length})
+              </button>
+            </div>
+          )}
           <div className="overflow-x-auto rounded-b-xl rounded-tr-xl border border-[var(--border)] bg-[var(--surface)]">
-            {catTab === 'qtl' ? (
+            {catTab === 'spotcheck' ? (
+              <table className="w-full min-w-[980px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
+                    <th className="px-3.5 py-2.5">Type &amp; Year</th>
+                    <th className="px-3.5 py-2.5">Trait &amp; Locus ID</th>
+                    <th className="px-3.5 py-2.5">Chr &amp; Interval (bp)</th>
+                    <th className="px-3.5 py-2.5">Published Position / Build</th>
+                    <th className="px-3.5 py-2.5">LOD / -log₁₀(p) / PVE</th>
+                    <th className="px-3.5 py-2.5">Source Table Location</th>
+                    <th className="px-3.5 py-2.5">Paper &amp; DOI</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)]">
+                  {pendingLoci.map((r, i) => (
+                    <tr key={`${r.Source_Table_Location}-${i}`} className="align-top hover:bg-[var(--table-hover)]">
+                      <td className="px-3.5 py-3 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--forest)] dark:text-[#8fd9ac]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#b07a12]" />
+                          {r.Type}
+                        </span>
+                        <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">{r.Year ?? '—'}</div>
+                      </td>
+                      <td className="px-3.5 py-3 max-w-[200px]">
+                        <div className="font-medium text-[var(--text-primary)]">{r.Trait}</div>
+                        <div className="mt-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">{r.QTL_or_SNP_ID}</div>
+                      </td>
+                      <td className="px-3.5 py-3 whitespace-nowrap font-mono text-[11px]">
+                        <div className="font-semibold text-[var(--text-primary)]">{r.Chromosome}</div>
+                        <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">
+                          {r.Start_bp !== '' && r.End_bp !== ''
+                            ? `${Number(r.Start_bp).toLocaleString()}–${Number(r.End_bp).toLocaleString()}`
+                            : 'See published'}
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-3 text-[11px]">
+                        <div className="font-mono text-[var(--text-primary)]">{r.Published_Position}</div>
+                        <div className="mt-0.5 text-[10px] text-[var(--text-muted)]">Build: {r.Genome_Build}</div>
+                      </td>
+                      <td className="px-3.5 py-3 font-mono text-[11px] whitespace-nowrap">
+                        {r.LOD !== '' && <div>LOD: <strong>{r.LOD}</strong></div>}
+                        {r.Minus_Log10_P !== '' && <div>-log₁₀p: <strong>{r.Minus_Log10_P}</strong> ({r.P_Value})</div>}
+                        {r.PVE_Percent !== '' && <div className="text-[var(--text-secondary)]">PVE: {r.PVE_Percent}%</div>}
+                        {r.LOD === '' && r.Minus_Log10_P === '' && r.PVE_Percent === '' && (
+                          <span className="text-[var(--text-muted)]">Not reported</span>
+                        )}
+                      </td>
+                      <td className="px-3.5 py-3 font-mono text-[10.5px] text-[var(--text-secondary)] whitespace-nowrap">
+                        {r.Source_Table_Location}
+                      </td>
+                      <td className="px-3.5 py-3 whitespace-nowrap">
+                        <div className="flex flex-col gap-1">
+                          <a
+                            href={r.Paper_Link}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={r.Paper_Title}
+                            className="inline-flex w-fit items-center gap-1 text-[10.5px] font-semibold text-[var(--forest)] hover:underline dark:text-[#8fd9ac]"
+                          >
+                            Open Table (PMC) ↗
+                          </a>
+                          <a
+                            href={`https://doi.org/${r.DOI}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[10px] text-[var(--text-muted)] hover:underline"
+                          >
+                            DOI: {r.DOI} ↗
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : catTab === 'qtl' ? (
               <table className="w-full min-w-[980px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
@@ -745,39 +859,45 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-            <p>
-              {activeRows.length === 0
-                ? 'Showing 0 records'
-                : `Showing ${(safePage - 1) * ROWS_PER_PAGE + 1}–${Math.min(
-                    safePage * ROWS_PER_PAGE,
-                    activeRows.length,
-                  )} of ${activeRows.length} verified ${catTab.toUpperCase()} loci`}
-            </p>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                disabled={safePage <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
-                aria-label="Previous page"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </button>
-              <span className="px-2 font-mono text-[11px]">
-                {safePage} / {totalPages}
-              </span>
-              <button
-                type="button"
-                disabled={safePage >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
-                aria-label="Next page"
-              >
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
+          {catTab === 'spotcheck' ? (
+            <div className="mt-3 text-xs text-[var(--text-secondary)]">
+              Showing all {pendingLoci.length} newly extracted loci awaiting spot-check
             </div>
-          </div>
+          ) : (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+              <p>
+                {activeRows.length === 0
+                  ? 'Showing 0 records'
+                  : `Showing ${(safePage - 1) * ROWS_PER_PAGE + 1}–${Math.min(
+                      safePage * ROWS_PER_PAGE,
+                      activeRows.length,
+                    )} of ${activeRows.length} verified ${catTab.toUpperCase()} loci`}
+              </p>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
+                  aria-label="Previous page"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span className="px-2 font-mono text-[11px]">
+                  {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 cursor-pointer"
+                  aria-label="Next page"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="mt-3 grid gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3 text-[10.5px] sm:grid-cols-3">
             <div>
@@ -815,7 +935,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               <span className="h-2.5 w-2.5 rounded-full bg-[#2e7d4f]" /> QTL (2024–26)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3e6b73]" /> GWAS (2024–26)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#8a6a28]" /> GWAS (2024–26)
             </span>
           </div>
         </div>
@@ -860,7 +980,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                       g.position !== null ? (
                         <div
                           key={g.gwas_id}
-                          className="absolute inset-x-0 h-[3px] bg-[#3e6b73]"
+                          className="absolute inset-x-0 h-[3px] bg-[#8a6a28]"
                           style={{ top: `${Math.min(95, (g.position / len) * 100)}%` }}
                         />
                       ) : null,

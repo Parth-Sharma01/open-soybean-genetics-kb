@@ -110,6 +110,30 @@ export interface QTLRecord {
   last_verified?: string;
 }
 
+export interface ExtractedLocusReview {
+  Type: 'QTL' | 'GWAS';
+  Year: number | null;
+  Trait: string;
+  Chromosome: string;
+  Start_bp: number | '';
+  End_bp: number | '';
+  Published_Position: string;
+  Genome_Build: string;
+  QTL_or_SNP_ID: string;
+  Markers: string;
+  LOD: number | '';
+  P_Value: string;
+  Minus_Log10_P: number | '';
+  PVE_Percent: number | '';
+  Candidate_Gene: string;
+  Source_Table_Location: string;
+  Paper_Title: string;
+  DOI: string;
+  Paper_Link: string;
+  Maam_Decision: string;
+  Maam_Corrections: string;
+}
+
 export interface GWASRecord {
   gwas_id: string;
   snp_id: string;
@@ -141,4 +165,28 @@ export interface GWASRecord {
   evidence?: string | null;
   verification_status?: VerificationStatus;
   last_verified?: string;
+}
+
+export interface ExtractedLocusReview {
+  Type: 'QTL' | 'GWAS';
+  Year: number | null;
+  Trait: string;
+  Chromosome: string;
+  Start_bp: number | '';
+  End_bp: number | '';
+  Published_Position: string;
+  Genome_Build: string;
+  QTL_or_SNP_ID: string;
+  Markers: string;
+  LOD: number | '';
+  P_Value: string;
+  Minus_Log10_P: number | '';
+  PVE_Percent: number | '';
+  Candidate_Gene: string;
+  Source_Table_Location: string;
+  Paper_Title: string;
+  DOI: string;
+  Paper_Link: string;
+  Maam_Decision: string;
+  Maam_Corrections: string;
 }

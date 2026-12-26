@@ -23,7 +23,7 @@
   --stat-glass: rgba(246, 249, 241, 0.88);
   --table-head: #f2f5ec;
   --table-hover: #f7faf3;
-  --link: #1f5f8b;
+  --link: #1b5e3a;
   --shadow-panel: 0 6px 22px -6px rgba(18, 55, 34, 0.12);
 }
 
@@ -49,7 +49,7 @@ html.dark {
   --stat-glass: rgba(18, 38, 27, 0.88);
   --table-head: #193426;
   --table-hover: #1d3b2b;
-  --link: #7ac0eb;
+  --link: #7ed4a0;
   --shadow-panel: 0 8px 26px -6px rgba(0, 0, 0, 0.45);
 }
 

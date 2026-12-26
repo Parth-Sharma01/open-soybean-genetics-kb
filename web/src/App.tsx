@@ -36,12 +36,14 @@ import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
 import qtlData from './data/qtl.json';
 import gwasData from './data/gwas.json';
+import extractedLociData from './data/extracted_qtl_gwas_review.json';
 import { HomeSection } from './components/HomeSection';
 import { QtlGwasSection } from './components/QtlGwasSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
   AuditSummary,
+  ExtractedLocusReview,
   GWASRecord,
   LiteraturePaper,
   QTLRecord,
@@ -56,6 +58,7 @@ const rejectedPapers = rejectedRecordsData as RejectedLiteraturePaper[];
 const auditSummary = auditSummaryData as AuditSummary;
 const qtls = (qtlData as QTLRecord[]).filter((q) => q.verification_status === 'VERIFIED');
 const gwasList = (gwasData as GWASRecord[]).filter((g) => g.verification_status === 'VERIFIED');
+const pendingLoci = extractedLociData as ExtractedLocusReview[];
 
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 const LOHANILAB_URL = 'https://lohanilab.com';
@@ -517,12 +520,24 @@ export function App() {
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   label={`Literature (${papers.length})`}
                 />
-                <NavButton
-                  active={activeNav === 'soyqtldb'}
+                <button
+                  type="button"
                   onClick={() => setActiveNav('soyqtldb')}
-                  icon={<GitBranch className="h-3.5 w-3.5" />}
-                  label="QTL & GWAS (2024–26)"
-                />
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    activeNav === 'soyqtldb'
+                      ? 'bg-[var(--forest)] text-white'
+                      : 'text-[var(--text-primary)] hover:bg-[var(--surface-soft)]'
+                  }`}
+                >
+                  <GitBranch className="h-3.5 w-3.5" />
+                  <span>QTL &amp; GWAS (2024–26)</span>
+                  {pendingLoci.length > 0 && (
+                    <span
+                      className="h-2 w-2 rounded-full bg-[#b07a12]"
+                      title={`${pendingLoci.length} newly extracted loci awaiting Dr. Lohani's spot-check`}
+                    />
+                  )}
+                </button>
                 <NavButton
                   active={activeNav === 'methodology'}
                   onClick={() => setActiveNav('methodology')}
@@ -1340,7 +1355,7 @@ export function App() {
 
           {/* PART 2: CLEAN, VISUAL 2024–2026 QTL & GWAS CATALOGUE */}
           {activeNav === 'soyqtldb' && (
-            <QtlGwasSection qtls={qtls} gwasList={gwasList} onDownloadCsv={downloadCsv} />
+            <QtlGwasSection qtls={qtls} gwasList={gwasList} pendingLoci={pendingLoci} onDownloadCsv={downloadCsv} />
           )}
 
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
@@ -1555,7 +1570,7 @@ export function App() {
                     href={activePaper.soyqtldb_match.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-lg border border-[var(--border)] bg-[#e3eef9] px-4 py-2 text-xs font-semibold text-[#1e4f8a]"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--badge-bg)] px-4 py-2 text-xs font-semibold text-[var(--forest)] dark:text-[#9de0b5]"
                   >
                     {activePaper.soyqtldb_match.records > 0
                       ? `View in soyQTLdb (${activePaper.soyqtldb_match.records} loci) ↗`

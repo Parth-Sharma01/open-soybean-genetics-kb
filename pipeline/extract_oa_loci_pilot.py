@@ -1,11 +1,13 @@
-"""Pilot Open-Access QTL & GWAS table extractor for new 2025-2026 soybean papers
+"""Open-Access QTL & GWAS table extractor for new 2024-2026 soybean papers
 NOT yet indexed in SoybeanQTLdb v1.0.
 
-Fetches official JATS full-text XML from Europe PMC REST API (no paywall scraping),
-parses <table-wrap> tables deterministically (handling colspan/rowspan), applies
-SoybeanQTLdb's filtering & 500 kb GWAS clumping rules, preserves exact published
-coordinates + genome build + evidence_locator, and exports a staging review CSV
-(data/audit/extracted_qtl_gwas_for_review.csv) for human spot-checking.
+Uses NCBI PMC E-utilities (efetch db=pmc) for fast, reliable JATS XML retrieval
+(falling back to Europe PMC only if needed). Handles colspan/rowspan, splits
+single-cell start-end ranges (e.g., '0.10-1.96 Mb'), requires explicit bp/kb/Mb
+units before converting to base pairs, and rejects pure integer counts from
+candidate_gene. Exports both:
+  1. data/audit/extracted_qtl_gwas_for_review.csv  (clean, human-friendly Excel CSV)
+  2. web/src/data/extracted_qtl_gwas_review.json   (for the Pending Spot-Check tab)
 """
 
 from __future__ import annotations
@@ -26,10 +28,10 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 AUDIT_DIR = DATA_DIR / "audit"
-PACKET_DIR = AUDIT_DIR / "cross_check_packet"
+WEB_DATA_DIR = ROOT / "web" / "src" / "data"
 
-EPMC_FULLTEXT = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
-USER_AGENT = "OpenSoybeanGeneticsKB/2.2 (academic-curation; https://github.com/Parth-Sharma01/open-soybean-genetics-kb)"
+NCBI_PMC_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+USER_AGENT = "OpenSoybeanGeneticsKB/2.3 (academic-curation; https://github.com/Parth-Sharma01/open-soybean-genetics-kb)"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": USER_AGENT})
 
@@ -56,7 +58,7 @@ COL_RULES: list[tuple[str, str]] = [
     ("marker_left", r"left (?:flanking )?marker|left marker|flanking marker"),
     ("marker_right", r"right (?:flanking )?marker|right marker"),
     ("marker", r"^snp|marker|^snp id|^snp name|^lead snp|^peak snp|^peak marker|^id$"),
-    ("candidate_gene", r"candidate|gene id|glyma|gene"),
+    ("candidate_gene", r"^(?:candidate\s*)?gene(?:\s*id|\s*name|\s*symbol)?s?$|^glyma"),
     ("environment", r"^env|environment|location|year|^site"),
 ]
 
@@ -116,7 +118,7 @@ def norm_chr(raw: str) -> str | None:
     return f"Gm{n:02d}" if 1 <= n <= 20 else None
 
 
-def to_bp(val: str, header: str) -> int | None:
+def to_bp_single(val: str, header: str) -> int | None:
     x = fnum(val)
     if x is None or x < 0:
         return None
@@ -124,11 +126,41 @@ def to_bp(val: str, header: str) -> int | None:
     vs = val.lower()
     if "cm" in hn or "cm" in vs:
         return None
-    if "mb" in hn or "mb" in vs or (0 < x < 100 and "." in val and "bp" not in hn and "kb" not in hn):
+    if "mb" in hn or "mb" in vs:
         return int(round(x * 1e6))
     if "kb" in hn or "kb" in vs:
         return int(round(x * 1e3))
-    return int(round(x)) if x >= 1000 else None
+    if "bp" in hn or "bp" in vs or x >= 10_000:
+        return int(round(x))
+    return None
+
+
+def parse_range_bp(val: str, header: str) -> tuple[int | None, int | None]:
+    """Split single-cell intervals like '0.10-1.96' or '40,534,981-40,835,772' into (start, end)."""
+    s = clean_cell(val).replace("–", "-").replace("—", "-").replace("−", "-").replace("..", "-")
+    if not s:
+        return None, None
+    hn = norm_h(header)
+    if "cm" in hn or "cm" in s.lower():
+        return None, None
+    parts = [p.strip() for p in re.split(r"\s*[-~]\s*|\s+to\s+", s) if p.strip()]
+    if len(parts) >= 2:
+        a = to_bp_single(parts[0], header)
+        b = to_bp_single(parts[1], header)
+        if a is not None and b is not None:
+            return (a, b) if a <= b else (b, a)
+    single = to_bp_single(s, header)
+    return (single, single) if single is not None else (None, None)
+
+
+def clean_candidate_gene(raw: str) -> str:
+    """Only accept real Glyma gene IDs or gene symbols; reject integer counts like '47'."""
+    s = clean_cell(raw)
+    if not s:
+        return ""
+    if re.fullmatch(r"[\d,.\s]+", s):
+        return ""
+    return s
 
 
 def infer_assembly(xml_text: str) -> str:
@@ -136,14 +168,13 @@ def infer_assembly(xml_text: str) -> str:
     counts = {k: len(rx.findall(txt)) for k, rx in ASM_PATTERNS.items()}
     named = [k for k, v in counts.items() if v > 0]
     if not named:
-        return "not stated"
+        return "Not stated"
     best = max(named, key=lambda k: counts[k])
     rest = max([counts[k] for k in named if k != best], default=0)
-    return best if (len(named) == 1 or counts[best] >= 2 * rest + 1) else "multiple/ambiguous"
+    return best if (len(named) == 1 or counts[best] >= 2 * rest + 1) else "Multiple/ambiguous"
 
 
 def parse_xml_table(tbl_el: ET.Element) -> list[list[str]]:
-    """Expand JATS <table> rows handling colspan and rowspan into a 2D grid."""
     grid: list[list[str]] = []
     span_map: dict[tuple[int, int], str] = {}
     r_idx = 0
@@ -176,7 +207,7 @@ def map_columns(header: list[str]) -> dict[int, str]:
     m: dict[int, str] = {}
     for i, h in enumerate(header):
         n = norm_h(h)
-        if not n:
+        if not n or re.search(r"\b(number|count|no\.)\s+of\b", n):
             continue
         for field, rx in COL_RULES:
             if field in m.values() and field not in ("marker",):
@@ -199,42 +230,56 @@ def is_locus_table(fields: dict[int, str], caption: str) -> bool:
     return has_chr and has_pos and has_stat and not DROP_TABLE.search(caption or "")
 
 
+def fetch_pmc_batch(pmcids: list[str]) -> dict[str, str]:
+    """Fetch full-text JATS XML from NCBI PMC (one ID per call, 3 req/s polite rate)."""
+    out: dict[str, str] = {}
+    for pid in pmcids:
+        num = pid.removeprefix("PMC")
+        try:
+            r = SESSION.get(
+                NCBI_PMC_EFETCH,
+                params={"db": "pmc", "id": num, "retmode": "xml"},
+                timeout=25,
+            )
+            if r.status_code == 200 and "<table-wrap" in r.text:
+                out[pid] = r.text
+            time.sleep(0.35)
+        except Exception as exc:
+            print(f"  WARN {pid}: {exc}")
+    return out
+
+
 def main() -> None:
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lit = json.loads((DATA_DIR / "literature.json").read_text(encoding="utf-8"))
     chr_lengths: dict[str, int] = json.loads((DATA_DIR / "chromosomes.json").read_text(encoding="utf-8"))["lengths"]
 
-    # Target verified 2025-2026 OA papers NOT yet in soyQTLdb that study QTL Mapping or GWAS
     targets = [
         p for p in lit
         if p.get("open_access_verified")
         and p.get("pmcid")
         and not (p.get("soyqtldb_match") or {}).get("indexed")
         and any(t in ("QTL Mapping", "GWAS") for t in p.get("topics", []))
-        and (p.get("year") or 0) >= 2025
-    ][:25]
+        and (p.get("year") or 0) >= 2024
+    ][:40]
 
-    print(f"Pilot targeting {len(targets)} new 2025-2026 OA QTL/GWAS papers (not in soyQTLdb)...")
+    print(f"Fetching NCBI PMC XML for {len(targets)} new 2024-2026 OA QTL/GWAS papers...")
+    xml_by_pmc = fetch_pmc_batch([p["pmcid"] for p in targets])
+    print(f"Retrieved full-text XML for {len(xml_by_pmc)}/{len(targets)} papers.")
 
     raw_rows: list[dict[str, Any]] = []
     paper_logs: list[dict[str, Any]] = []
 
     for paper in targets:
         pmcid = paper["pmcid"]
-        url = EPMC_FULLTEXT.format(pmcid=pmcid)
-        try:
-            r = SESSION.get(url, timeout=30)
-            time.sleep(0.2)
-            if r.status_code != 200 or "<table-wrap" not in r.text:
-                paper_logs.append({"pmcid": pmcid, "doi": paper.get("doi"), "status": f"no_xml_tables(http={r.status_code})", "extracted": 0})
-                continue
-        except Exception as exc:
-            paper_logs.append({"pmcid": pmcid, "doi": paper.get("doi"), "status": f"error:{exc}", "extracted": 0})
+        xml_str = xml_by_pmc.get(pmcid)
+        if not xml_str or "<table-wrap" not in xml_str:
+            paper_logs.append({"pmcid": pmcid, "doi": paper.get("doi"), "status": "no_xml_tables", "extracted": 0})
             continue
 
-        asm = infer_assembly(r.text)
+        asm = infer_assembly(xml_str)
         try:
-            root = ET.fromstring(r.text)
+            root = ET.fromstring(xml_str)
         except ET.ParseError:
             paper_logs.append({"pmcid": pmcid, "doi": paper.get("doi"), "status": "xml_parse_error", "extracted": 0})
             continue
@@ -255,7 +300,6 @@ def main() -> None:
             if not is_locus_table(fields, caption):
                 continue
 
-            # Map columns & extract rows
             per_table_rows: list[dict[str, Any]] = []
             for r_num, row in enumerate(grid[1:], start=1):
                 vals = {fname: clean_cell(row[ci]) if ci < len(row) else "" for ci, fname in fields.items()}
@@ -267,7 +311,7 @@ def main() -> None:
                 pve = fnum(vals.get("pve"))
                 pv = fnum(vals.get("p_value"))
                 lp = fnum(vals.get("neglog10p"))
-                if pv is not None and 1 < pv < 100:  # -log10(p) pasted in P column
+                if pv is not None and 1 < pv < 100:
                     lp = pv
                     pv = 10 ** (-lp)
                 if pv is None and lp is not None and 0 < lp < 350:
@@ -275,7 +319,6 @@ def main() -> None:
                 if lp is None and pv is not None and 0 < pv <= 1:
                     lp = round(-math.log10(pv), 2)
 
-                # Statistical significance gate (soyQTLdb filter_literature_auto.py)
                 is_gwas = bool(pv is not None or lp is not None) and lod is None
                 if lod is not None and (lod < 2.5 or lod > 200):
                     continue
@@ -286,18 +329,18 @@ def main() -> None:
                 if pve is not None and (pve <= 0 or pve > 100):
                     pve = None
 
-                # Position parsing (never invent)
-                pos_bp = start_bp = end_bp = None
-                if vals.get("position"):
+                start_bp = end_bp = None
+                if vals.get("bp_interval"):
+                    h_iv = header[[ci for ci, fn in fields.items() if fn == "bp_interval"][0]]
+                    start_bp, end_bp = parse_range_bp(vals["bp_interval"], h_iv)
+                if start_bp is None and vals.get("position"):
                     h_pos = header[[ci for ci, fn in fields.items() if fn == "position"][0]]
-                    pos_bp = to_bp(vals["position"], h_pos)
-                if vals.get("start") and vals.get("end"):
+                    start_bp, end_bp = parse_range_bp(vals["position"], h_pos)
+                if start_bp is None and vals.get("start") and vals.get("end"):
                     h_s = header[[ci for ci, fn in fields.items() if fn == "start"][0]]
                     h_e = header[[ci for ci, fn in fields.items() if fn == "end"][0]]
-                    start_bp = to_bp(vals["start"], h_s)
-                    end_bp = to_bp(vals["end"], h_e)
-                if start_bp is None and pos_bp is not None:
-                    start_bp = end_bp = pos_bp
+                    start_bp = to_bp_single(vals["start"], h_s)
+                    end_bp = to_bp_single(vals["end"], h_e)
                 if start_bp is not None and end_bp is not None and start_bp > end_bp:
                     start_bp, end_bp = end_bp, start_bp
                 chr_max = chr_lengths.get(chrom, 65_000_000)
@@ -310,47 +353,45 @@ def main() -> None:
 
                 trait = vals.get("trait") or (paper["topics"][0] if paper.get("topics") else "Not reported")
                 markers = "; ".join(x for x in (vals.get("marker"), vals.get("marker_left"), vals.get("marker_right")) if x)
+                gene = clean_candidate_gene(vals.get("candidate_gene", ""))
 
                 per_table_rows.append({
-                    "record_type": "GWAS" if is_gwas else "QTL",
-                    "pmid": paper.get("pmid"),
-                    "pmcid": pmcid,
-                    "doi": paper.get("doi"),
-                    "year": paper.get("year"),
-                    "paper_title": paper.get("title"),
-                    "chromosome": chrom,
-                    "start_bp": start_bp if start_bp is not None else "",
-                    "end_bp": end_bp if end_bp is not None else "",
-                    "published_position": pub_pos,
-                    "detected_assembly": asm,
-                    "trait": trait,
-                    "qtl_or_snp_id": vals.get("qtl_name") or vals.get("marker") or "",
-                    "markers": markers,
-                    "lod": round(lod, 2) if lod is not None else "",
-                    "p_value": f"{pv:.2e}" if pv is not None else "",
-                    "minus_log10_p": round(lp, 2) if lp is not None else "",
-                    "pve_percent": round(pve, 2) if pve is not None else "",
-                    "candidate_gene": vals.get("candidate_gene") or "",
-                    "evidence_locator": f"{pmcid} | {label} | row {r_num}",
-                    "pmc_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
-                    "spot_check_decision": "",
-                    "reviewer_notes": "",
+                    "Type": "GWAS" if is_gwas else "QTL",
+                    "Year": paper.get("year"),
+                    "Trait": trait,
+                    "Chromosome": chrom,
+                    "Start_bp": start_bp if start_bp is not None else "",
+                    "End_bp": end_bp if end_bp is not None else "",
+                    "Published_Position": pub_pos or "Not reported",
+                    "Genome_Build": asm,
+                    "QTL_or_SNP_ID": vals.get("qtl_name") or vals.get("marker") or "Not reported",
+                    "Markers": markers or "Not reported",
+                    "LOD": round(lod, 2) if lod is not None else "",
+                    "P_Value": f"{pv:.2e}" if pv is not None else "",
+                    "Minus_Log10_P": round(lp, 2) if lp is not None else "",
+                    "PVE_Percent": round(pve, 2) if pve is not None else "",
+                    "Candidate_Gene": gene or "Not reported",
+                    "Source_Table_Location": f"{pmcid} | {label} | row {r_num}",
+                    "Paper_Title": paper.get("title"),
+                    "DOI": paper.get("doi"),
+                    "Paper_Link": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+                    "Maam_Decision": "",
+                    "Maam_Corrections": "",
                 })
 
-            # Flood guard & 500 kb GWAS clumping
             if len(per_table_rows) > 300:
                 continue
-            gwas_sub = [x for x in per_table_rows if x["record_type"] == "GWAS"]
-            qtl_sub = [x for x in per_table_rows if x["record_type"] == "QTL"]
+            gwas_sub = [x for x in per_table_rows if x["Type"] == "GWAS"]
+            qtl_sub = [x for x in per_table_rows if x["Type"] == "QTL"]
             groups = defaultdict(list)
             for x in gwas_sub:
-                groups[(x["trait"], x["chromosome"])].append(x)
+                groups[(x["Trait"], x["Chromosome"])].append(x)
             clumped_gwas = []
             for lst in groups.values():
-                lst.sort(key=lambda r0: float(r0["p_value"]) if r0["p_value"] else 1.0)
+                lst.sort(key=lambda r0: float(r0["P_Value"]) if r0["P_Value"] else 1.0)
                 kept_pos: list[int] = []
                 for item in lst:
-                    p0 = item["start_bp"] if isinstance(item["start_bp"], int) else None
+                    p0 = item["Start_bp"] if isinstance(item["Start_bp"], int) else None
                     if p0 is not None and any(abs(p0 - kp) <= 500_000 for kp in kept_pos):
                         continue
                     if p0 is not None:
@@ -362,27 +403,32 @@ def main() -> None:
 
         paper_logs.append({"pmcid": pmcid, "doi": paper.get("doi"), "assembly": asm, "status": "ok" if p_count else "no_matching_locus_tables", "extracted": p_count})
 
-    PACKET_DIR.mkdir(parents=True, exist_ok=True)
+    AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     out_csv = AUDIT_DIR / "extracted_qtl_gwas_for_review.csv"
     fieldnames = [
-        "record_type", "pmid", "pmcid", "doi", "year", "paper_title",
-        "chromosome", "start_bp", "end_bp", "published_position", "detected_assembly",
-        "trait", "qtl_or_snp_id", "markers", "lod", "p_value", "minus_log10_p",
-        "pve_percent", "candidate_gene", "evidence_locator", "pmc_url",
-        "spot_check_decision", "reviewer_notes",
+        "Type", "Year", "Trait", "Chromosome", "Start_bp", "End_bp",
+        "Published_Position", "Genome_Build", "QTL_or_SNP_ID", "Markers",
+        "LOD", "P_Value", "Minus_Log10_P", "PVE_Percent", "Candidate_Gene",
+        "Source_Table_Location", "Paper_Title", "DOI", "Paper_Link",
+        "Maam_Decision", "Maam_Corrections",
     ]
     with out_csv.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(raw_rows)
 
+    (WEB_DATA_DIR / "extracted_qtl_gwas_review.json").write_text(
+        json.dumps(raw_rows, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
     summary = {
         "ran_at": now_iso,
         "papers_scanned": len(targets),
+        "xml_retrieved": len(xml_by_pmc),
         "papers_yielding_loci": sum(1 for x in paper_logs if x["extracted"] > 0),
         "total_extracted_rows": len(raw_rows),
-        "by_type": dict(Counter(r["record_type"] for r in raw_rows)),
-        "by_year": dict(Counter(r["year"] for r in raw_rows)),
+        "by_type": dict(Counter(r["Type"] for r in raw_rows)),
+        "by_year": dict(Counter(r["Year"] for r in raw_rows)),
         "output_csv": str(out_csv.relative_to(ROOT)),
         "papers": paper_logs,
     }

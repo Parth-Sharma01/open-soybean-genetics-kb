@@ -46,7 +46,7 @@ export function phytozomeJBrowseUrl(chr: string, start: number | null, end: numb
   )}&loc=${encodeURIComponent(`${chr}:${lo}..${hi}`)}`;
 }
 
-export type MetricTone = 'forest' | 'emerald' | 'blue' | 'amber' | 'muted';
+export type MetricTone = 'forest' | 'emerald' | 'ochre' | 'amber' | 'muted';
 
 export interface MetricVisual {
   label: string;
@@ -74,7 +74,7 @@ export function interpretPve(pve: number | null | undefined): MetricVisual | nul
 export function interpretNegLogP(lp: number | null): MetricVisual | null {
   if (lp === null || !Number.isFinite(lp)) return null;
   if (lp >= 7.3) return { label: 'Genome-wide', pct: Math.min(100, 68 + ((lp - 7.3) / 12) * 32), tone: 'forest' };
-  if (lp >= 5) return { label: 'Suggestive', pct: 44 + ((lp - 5) / 2.3) * 24, tone: 'blue' };
+  if (lp >= 5) return { label: 'Suggestive', pct: 44 + ((lp - 5) / 2.3) * 24, tone: 'ochre' };
   if (lp >= 4) return { label: 'Moderate', pct: 28 + ((lp - 4) / 1) * 16, tone: 'amber' };
   return { label: 'Nominal', pct: Math.max(10, (lp / 4) * 28), tone: 'muted' };
 }
@@ -87,7 +87,7 @@ export function interpretSpan(
   const hi = end ?? start;
   const span = Math.max(0, hi - start);
   if (span === 0) {
-    return { label: 'Point / SNP', sizeText: `${(start / 1e6).toFixed(2)} Mb`, tone: 'blue' };
+    return { label: 'Point / SNP', sizeText: `${(start / 1e6).toFixed(2)} Mb`, tone: 'ochre' };
   }
   if (span < 1_000_000) {
     return { label: 'Fine (<1 Mb)', sizeText: `${Math.round(span / 1000).toLocaleString()} kb`, tone: 'forest' };
@@ -101,15 +101,15 @@ export function interpretSpan(
   return { label: 'Broad (>15 Mb)', sizeText: `${(span / 1e6).toFixed(1)} Mb`, tone: 'muted' };
 }
 
-// Unified, calm botanical color ramp (forest -> botanical -> sage -> stone) so tables feel natural and editorial.
+// Unified, calm botanical color ramp (forest -> botanical -> warm olive/ochre -> sage) — zero blue.
 export function toneBarClass(tone: MetricTone): string {
   switch (tone) {
     case 'forest':
       return 'bg-[#17452B] dark:bg-[#5cc185]';
     case 'emerald':
       return 'bg-[#367550] dark:bg-[#49a36f]';
-    case 'blue':
-      return 'bg-[#3e6b73] dark:bg-[#6da0a9]';
+    case 'ochre':
+      return 'bg-[#7d682d] dark:bg-[#b89c4e]';
     case 'amber':
       return 'bg-[#73947a] dark:bg-[#6c9274]';
     default:
@@ -123,8 +123,8 @@ export function toneTextClass(tone: MetricTone): string {
       return 'text-[#17452B] dark:text-[#8fd9ac] font-semibold';
     case 'emerald':
       return 'text-[#2c6242] dark:text-[#7bc298] font-medium';
-    case 'blue':
-      return 'text-[#31585f] dark:text-[#89bcc5] font-medium';
+    case 'ochre':
+      return 'text-[#695620] dark:text-[#d6be78] font-medium';
     case 'amber':
       return 'text-[#526d59] dark:text-[#a2bda7]';
     default:
@@ -138,8 +138,8 @@ export function tonePillClass(tone: MetricTone): string {
       return 'bg-[#eaf2ea] text-[#17452B] border border-[#c3d6c4] dark:bg-[#1c3827] dark:text-[#9de0b5] dark:border-[#2e5940]';
     case 'emerald':
       return 'bg-[#f0f5ef] text-[#285a3b] border border-[#cfe0d0] dark:bg-[#193022] dark:text-[#86d2a3] dark:border-[#294d37]';
-    case 'blue':
-      return 'bg-[#edf3f4] text-[#2f545b] border border-[#c7d6d8] dark:bg-[#192f33] dark:text-[#96c4cc] dark:border-[#2c4e54]';
+    case 'ochre':
+      return 'bg-[#f5f1e4] text-[#695620] border border-[#ddd3b6] dark:bg-[#2d2717] dark:text-[#d6be78] dark:border-[#4c4228]';
     case 'amber':
       return 'bg-[#f5f4ec] text-[#5c5a3e] border border-[#dddcc8] dark:bg-[#2a2d21] dark:text-[#cfccaa] dark:border-[#424634]';
     default:

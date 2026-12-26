@@ -218,7 +218,7 @@ export function HomeSection({
                   <line x1="82" y1="18" x2="90" y2="18" stroke="#617767" strokeWidth="1" />
                   <rect x="93" y="4" width="6" height="28" rx="3" fill="#dceadd" stroke="#17452B" strokeWidth="1" />
                   <rect x="93" y="10" width="6" height="6" fill="#2E7D4F" />
-                  <rect x="93" y="21" width="6" height="2.5" fill="#2b6cb0" />
+                  <rect x="93" y="21" width="6" height="2.5" fill="#8a6a28" />
                   <rect x="103" y="6" width="6" height="24" rx="3" fill="#dceadd" stroke="#17452B" strokeWidth="1" />
                   <rect x="103" y="14" width="6" height="5" fill="#2E7D4F" />
                 </svg>
