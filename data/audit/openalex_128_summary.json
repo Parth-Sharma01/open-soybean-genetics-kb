@@ -1,0 +1,88 @@
+{
+  "commit": "6cdf169",
+  "total": 128,
+  "title_mentions_soybean": 26,
+  "title_missing_soybean": 102,
+  "year_min": 1968,
+  "year_max": 2024,
+  "papers_2025_or_newer": 0,
+  "has_pmid": 118,
+  "missing_doi": 0,
+  "sample_non_soybean_titles": [
+    {
+      "year": 2024,
+      "title": "Complex plant responses to drought and heat stress under climate change",
+      "doi": "10.1111/tpj.16612"
+    },
+    {
+      "year": 2024,
+      "title": "Database Resources of the National Genomics Data Center, China National Center for Bioinformation in 2025",
+      "doi": "10.1093/nar/gkae978"
+    },
+    {
+      "year": 2024,
+      "title": "Flowering time: From physiology, through genetics to mechanism",
+      "doi": "10.1093/plphys/kiae109"
+    },
+    {
+      "year": 2024,
+      "title": "The plant immune system: From discovery to deployment",
+      "doi": "10.1016/j.cell.2024.03.045"
+    },
+    {
+      "year": 2023,
+      "title": "Phosphorus Plays Key Roles in Regulating Plants’ Physiological Responses to Abiotic Stresses",
+      "doi": "10.3390/plants12152861"
+    },
+    {
+      "year": 2023,
+      "title": "Impacts of salinity stress on crop plants: improving salt tolerance through genetic and molecular dissection",
+      "doi": "10.3389/fpls.2023.1241736"
+    },
+    {
+      "year": 2023,
+      "title": "A Review of Classification, Biosynthesis, Biological Activities and Potential Applications of Flavonoids",
+      "doi": "10.3390/molecules28134982"
+    },
+    {
+      "year": 2023,
+      "title": "Multi-Omics Pipeline and Omics-Integration Approach to Decipher Plant’s Abiotic Stress Tolerance Responses",
+      "doi": "10.3390/genes14061281"
+    },
+    {
+      "year": 2023,
+      "title": "An Integrated Multi-Omics and Artificial Intelligence Framework for Advance Plant Phenotyping in Horticulture",
+      "doi": "10.3390/biology12101298"
+    },
+    {
+      "year": 2022,
+      "title": "Current status of pesticide effects on environment, human health and it’s eco-friendly management as bioremediation: A comprehensive review",
+      "doi": "10.3389/fmicb.2022.962619"
+    },
+    {
+      "year": 2022,
+      "title": "Physiological Responses to Drought, Salinity, and Heat Stress in Plants: A Review",
+      "doi": "10.3390/stresses2010009"
+    },
+    {
+      "year": 2022,
+      "title": "How do plants defend themselves against pathogens-Biochemical mechanisms and genetic interventions",
+      "doi": "10.1007/s12298-022-01146-y"
+    },
+    {
+      "year": 2022,
+      "title": "Breeding crops for drought-affected environments and improved climate resilience",
+      "doi": "10.1093/plcell/koac321"
+    },
+    {
+      "year": 2021,
+      "title": "Drought Stress Impacts on Plants and Different Approaches to Alleviate Its Adverse Effects",
+      "doi": "10.3390/plants10020259"
+    },
+    {
+      "year": 2021,
+      "title": "Overview of Bee Pollination and Its Economic Value for Crop Production",
+      "doi": "10.3390/insects12080688"
+    }
+  ]
+}

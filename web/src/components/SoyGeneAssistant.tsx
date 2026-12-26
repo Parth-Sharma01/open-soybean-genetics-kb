@@ -1,37 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, Send, Sparkles, X } from 'lucide-react';
-import type { GWASRecord, LiteraturePaper, QTLRecord } from '../types';
+import type { LiteraturePaper } from '../types';
+
+const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 
 interface SoyGeneAssistantProps {
   papers: LiteraturePaper[];
-  qtls: QTLRecord[];
-  gwasList: GWASRecord[];
   onNavigateLiterature: (query?: string) => void;
-  onNavigateCatalogue: (tab: 'qtl' | 'gwas', chr?: string) => void;
+  onNavigateSoyQtlDb: () => void;
+  onNavigateMethodology: () => void;
 }
 
 interface ChatMsg {
   id: string;
   role: 'assistant' | 'user';
   text: string;
-  links?: { label: string; onClick: () => void }[];
+  links?: { label: string; onClick?: () => void; href?: string }[];
 }
 
 const SUGGESTED = [
+  'Find drought papers',
   'What is a QTL?',
   'Explain GWAS simply',
-  'Show Gm20 records',
-  'Find drought papers',
-  'Explain qPro-20-1',
+  'How are papers verified?',
+  'Where are QTL & GWAS loci?',
 ];
 
 export function SoyGeneAssistant({
   papers,
-  qtls,
-  gwasList,
   onNavigateLiterature,
-  onNavigateCatalogue,
+  onNavigateSoyQtlDb,
+  onNavigateMethodology,
 }: SoyGeneAssistantProps) {
   const [open, setOpen] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
@@ -40,7 +40,7 @@ export function SoyGeneAssistant({
     {
       id: 'welcome',
       role: 'assistant',
-      text: `Hello! I'm SoyGene Assistant. Ask me about soybean genetics terms (QTL, GWAS, LOD, MAF), chromosomes (Gm01–Gm20), or search our ${papers.length} papers, ${qtls.length} QTLs, and ${gwasList.length} GWAS loci.`,
+      text: `Hello! I'm SoyGene Assistant (local rule-based search — not an external LLM). Ask me to search our ${papers.length} verified soybean papers, explain genetics terms, or point you to Lohani Lab's SoybeanQTLdb.`,
     },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
@@ -55,9 +55,7 @@ export function SoyGeneAssistant({
     } catch {
       return;
     }
-    const timer = setTimeout(() => {
-      setShowWelcome(true);
-    }, 1500);
+    const timer = setTimeout(() => setShowWelcome(true), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -70,69 +68,70 @@ export function SoyGeneAssistant({
     }
   };
 
-  const startExploring = () => {
-    dismissWelcome();
-    setOpen(true);
-  };
-
   const replyTo = (raw: string) => {
     const q = raw.trim();
     if (!q) return;
     const lower = q.toLowerCase();
     const userMsg: ChatMsg = { id: `u-${Date.now()}`, role: 'user', text: q };
-
     let botMsg: ChatMsg;
 
-    const chrMatch = lower.match(/\bgm(0[1-9]|1[0-9]|20)\b/i);
-    if (chrMatch) {
-      const chr = `Gm${chrMatch[1]}`;
-      const cQ = qtls.filter((x) => x.chromosome === chr);
-      const cG = gwasList.filter((x) => x.chromosome === chr);
+    if (lower.includes('verif') || lower.includes('hallucin') || lower.includes('curat')) {
       botMsg = {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: `On chromosome ${chr}, our database has ${cQ.length} QTL record(s) and ${cG.length} GWAS locus/loci.`,
-        links: [
-          ...(cQ.length > 0 ? [{ label: `View ${chr} in QTL Catalogue`, onClick: () => { onNavigateCatalogue('qtl', chr); setOpen(false); } }] : []),
-          ...(cG.length > 0 ? [{ label: `View ${chr} in GWAS Catalogue`, onClick: () => { onNavigateCatalogue('gwas', chr); setOpen(false); } }] : []),
-        ],
+        text: 'Every public paper is retrieved from NCBI PubMed XML, cross-checked against Crossref DOI metadata (title similarity >= 0.72), filtered for soybean genetics relevance, and kept in a human-review queue if newly discovered.',
+        links: [{ label: 'Read Verification Methodology', onClick: () => { onNavigateMethodology(); setOpen(false); } }],
       };
-    } else if (qtls.some((x) => lower.includes(x.qtl_id.toLowerCase()))) {
-      const found = qtls.find((x) => lower.includes(x.qtl_id.toLowerCase()))!;
+    } else if (lower.includes('where') && (lower.includes('qtl') || lower.includes('gwas'))) {
       botMsg = {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: `${found.qtl_id} is a ${found.trait} QTL on ${found.chromosome} (${found.start_pos?.toLocaleString()}–${found.end_pos?.toLocaleString()} bp, ${found.genome_build}) with LOD ${found.lod_score} and R² ${found.r2_percent}% in ${found.population}.`,
-        links: [{ label: `Open ${found.chromosome} in QTL Catalogue`, onClick: () => { onNavigateCatalogue('qtl', found.chromosome); setOpen(false); } }],
+        text: 'Curated QTL & GWAS loci (16,661 records unified on Wm82.a4) are maintained by Lohani Lab in SoybeanQTLdb v1.0. Legacy prototype rows in this repo were quarantined after Crossref DOI auditing.',
+        links: [
+          { label: 'View Integration Summary', onClick: () => { onNavigateSoyQtlDb(); setOpen(false); } },
+          { label: 'Open SoybeanQTLdb v1.0', href: SOYQTLDB_URL },
+        ],
       };
     } else if (lower.includes('qtl')) {
       botMsg = {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: 'A QTL (Quantitative Trait Locus) is a chromosome region linked to measurable variation in a trait like seed protein, oil, or yield, measured using LOD confidence and R² variance explained.',
-        links: [{ label: `Browse all ${qtls.length} QTLs`, onClick: () => { onNavigateCatalogue('qtl', 'all'); setOpen(false); } }],
+        text: 'A QTL (Quantitative Trait Locus) is a chromosome interval linked to measurable variation in a trait (such as seed protein, oil, or resistance) in a segregating mapping population, evaluated using LOD scores and R².',
+        links: [
+          { label: 'Search QTL Mapping papers here', onClick: () => { onNavigateLiterature('QTL'); setOpen(false); } },
+          { label: 'Browse 7,674 QTLs on SoybeanQTLdb', href: SOYQTLDB_URL },
+        ],
       };
     } else if (lower.includes('gwas')) {
       botMsg = {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: 'GWAS (Genome-Wide Association Study) scans diverse soybean lines for SNPs associated with traits, reported using -log₁₀(p) significance and Minor Allele Frequency (MAF).',
-        links: [{ label: `Browse all ${gwasList.length} GWAS loci`, onClick: () => { onNavigateCatalogue('gwas', 'all'); setOpen(false); } }],
+        text: 'GWAS (Genome-Wide Association Study) scans diverse soybean lines for SNPs associated with a trait, reported using -log₁₀(p) significance and Minor Allele Frequency (MAF).',
+        links: [
+          { label: 'Search GWAS papers here', onClick: () => { onNavigateLiterature('GWAS'); setOpen(false); } },
+          { label: 'Browse 8,987 GWAS loci on SoybeanQTLdb', href: SOYQTLDB_URL },
+        ],
       };
     } else {
-      const kw = lower.replace(/(find|papers|show|me|about|related|to|explain)/g, ' ').trim();
-      const hits = papers.filter((p) =>
-        `${p.title} ${p.abstract} ${p.topics.join(' ')}`.toLowerCase().includes(kw),
-      );
+      const kw = lower.replace(/\b(find|papers|show|me|about|related|to|explain|search|for)\b/g, ' ').replace(/\s+/g, ' ').trim();
+      const hits = kw
+        ? papers.filter((p) =>
+            `${p.title} ${p.abstract ?? ''} ${p.topics.join(' ')} ${(p.keywords ?? []).join(' ')}`
+              .toLowerCase()
+              .includes(kw),
+          )
+        : [];
       botMsg = {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: hits.length > 0
-          ? `Found ${hits.length} paper(s) matching "${kw}" in the Literature Archive.`
-          : `I searched our ${papers.length} papers, ${qtls.length} QTLs, and ${gwasList.length} GWAS loci. Try asking about "Gm20", "qPro-20-1", "drought", or "What is GWAS?".`,
-        links: hits.length > 0
-          ? [{ label: `Open "${kw}" in Literature Archive`, onClick: () => { onNavigateLiterature(kw); setOpen(false); } }]
-          : [],
+        text:
+          hits.length > 0
+            ? `Database lookup: found ${hits.length} verified paper(s) matching "${kw}".`
+            : `No direct match for "${q}" in the ${papers.length} verified papers. Try "drought", "protein", "nodulation", "flowering", "QTL", or "How are papers verified?".`,
+        links:
+          hits.length > 0
+            ? [{ label: `Filter Literature by "${kw}"`, onClick: () => { onNavigateLiterature(kw); setOpen(false); } }]
+            : [],
       };
     }
 
@@ -166,21 +165,19 @@ export function SoyGeneAssistant({
               Hello! Welcome to the Open Soybean Genetics Knowledge Base!
             </p>
             <p className="mt-1.5 leading-relaxed text-[var(--text-secondary)]">
-              I&apos;m SoyGene Assistant, and I&apos;m here to help you navigate the platform.
+              I&apos;m SoyGene Assistant, a local search helper for navigating verified soybean research.
             </p>
-            <p className="mt-2 font-medium text-[var(--text-primary)]">You can explore:</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] text-[var(--text-secondary)]">
-              <li>{papers.length} curated soybean research papers.</li>
-              <li>Published QTL records.</li>
-              <li>GWAS findings.</li>
-              <li>Soybean chromosomes and genetic information.</li>
+            <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-[var(--text-secondary)]">
+              <li>{papers.length} PubMed &amp; Crossref verified papers.</li>
+              <li>Provenance &amp; verification details per record.</li>
+              <li>Direct links to Lohani Lab&apos;s SoybeanQTLdb v1.0.</li>
             </ul>
-            <p className="mt-2 text-[11px] text-[var(--text-muted)]">
-              Need help finding something? Just ask me!
-            </p>
             <button
               type="button"
-              onClick={startExploring}
+              onClick={() => {
+                dismissWelcome();
+                setOpen(true);
+              }}
               className="mt-3 w-full rounded-lg bg-[var(--forest)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--forest-hover)] cursor-pointer"
             >
               Start Exploring
@@ -196,7 +193,7 @@ export function SoyGeneAssistant({
               <Bot className="h-4 w-4" />
               <div>
                 <p className="text-xs font-bold">SoyGene Assistant</p>
-                <p className="text-[10px] text-white/75">Local knowledge base search</p>
+                <p className="text-[10px] text-white/75">Local rule-based search (no external AI)</p>
               </div>
             </div>
             <button
@@ -222,16 +219,28 @@ export function SoyGeneAssistant({
                   <p>{m.text}</p>
                   {m.links && m.links.length > 0 && (
                     <div className="mt-2 space-y-1 border-t border-[var(--border)] pt-1.5">
-                      {m.links.map((lk) => (
-                        <button
-                          key={lk.label}
-                          type="button"
-                          onClick={lk.onClick}
-                          className="block w-full rounded bg-[var(--badge-bg)] px-2 py-1 text-left text-[11px] font-semibold text-[var(--badge-text)] hover:opacity-85 cursor-pointer"
-                        >
-                          {lk.label} →
-                        </button>
-                      ))}
+                      {m.links.map((lk) =>
+                        lk.href ? (
+                          <a
+                            key={lk.label}
+                            href={lk.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="block w-full rounded bg-[var(--badge-bg)] px-2 py-1 text-left text-[11px] font-semibold text-[var(--badge-text)] hover:opacity-85"
+                          >
+                            {lk.label} ↗
+                          </a>
+                        ) : (
+                          <button
+                            key={lk.label}
+                            type="button"
+                            onClick={lk.onClick}
+                            className="block w-full rounded bg-[var(--badge-bg)] px-2 py-1 text-left text-[11px] font-semibold text-[var(--badge-text)] hover:opacity-85 cursor-pointer"
+                          >
+                            {lk.label} →
+                          </button>
+                        ),
+                      )}
                     </div>
                   )}
                 </div>
@@ -264,7 +273,7 @@ export function SoyGeneAssistant({
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about QTL, GWAS, Gm20..."
+              placeholder="Search verified papers or terms..."
               className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none"
             />
             <button

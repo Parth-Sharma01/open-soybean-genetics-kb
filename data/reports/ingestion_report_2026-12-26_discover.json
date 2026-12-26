@@ -1,0 +1,19 @@
+{
+  "run_at": "2026-12-26T15:52:31Z",
+  "mode": "discover",
+  "date_window": "2025..2027",
+  "sources_used": [
+    "NCBI PubMed E-utilities",
+    "Europe PMC REST API",
+    "Crossref REST API"
+  ],
+  "records_discovered": 121,
+  "newly_queued_for_review": 75,
+  "newly_rejected": 0,
+  "duplicates_skipped": 46,
+  "total_verified_published": 68,
+  "total_review_queue": 80,
+  "newly_approved": 0,
+  "updated_records": 0,
+  "errors": []
+}

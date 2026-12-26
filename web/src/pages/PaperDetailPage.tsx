@@ -34,11 +34,11 @@ export function PaperDetailPage() {
   }, [paper]);
 
   const linkedQtls = useMemo(
-    () => (paper?.doi ? qtls.filter((q) => q.doi.toLowerCase() === paper.doi.toLowerCase()) : []),
+    () => (paper?.doi ? qtls.filter((q) => q.doi.toLowerCase() === (paper.doi ?? '').toLowerCase()) : []),
     [paper],
   );
   const linkedGwas = useMemo(
-    () => (paper?.doi ? gwasList.filter((g) => g.doi.toLowerCase() === paper.doi.toLowerCase()) : []),
+    () => (paper?.doi ? gwasList.filter((g) => g.doi.toLowerCase() === (paper.doi ?? '').toLowerCase()) : []),
     [paper],
   );
 

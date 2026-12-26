@@ -39,10 +39,10 @@ export function LiteraturePage() {
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
-        p.abstract.toLowerCase().includes(q) ||
+        (p.abstract ?? '').toLowerCase().includes(q) ||
         p.authors.some((a) => a.toLowerCase().includes(q)) ||
         p.journal.toLowerCase().includes(q) ||
-        p.doi.toLowerCase().includes(q) ||
+        (p.doi ?? '').toLowerCase().includes(q) ||
         p.topics.some((t) => t.toLowerCase().includes(q))
       );
     });

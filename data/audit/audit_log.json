@@ -1,0 +1,1218 @@
+[
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "legacy:qtl.csv+gwas.csv",
+    "action": "QUARANTINED",
+    "actor": "automated-audit",
+    "reason": "12/30 unique DOIs returned HTTP 404 and 16/30 resolved to unrelated non-soybean papers in Crossref. Quarantined to data/audit/rejected_legacy_qtl_gwas/. Use https://lohanilab.github.io/soyQTLdb/ as the authoritative QTL/GWAS resource.",
+    "source": "data/audit/qtl_gwas_doi_audit.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43207880",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42933500",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42966084",
+    "action": "REQUIRES_REVIEW",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Online publication date (2026-10-28) differs from issue date (2027-02); year set to online publication year 2026.; Editorial or tangential topic pattern in title: \\brhizosphere engineering\\b",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42697802",
+    "action": "REJECTED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Online publication date (2026-09-04) differs from issue date (2027-03); year set to online publication year 2026.; Abstract not provided by source; Off-target/non-primary pattern in title: \\bdietary\\b",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43242033",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43213914",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43208623",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43194602",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43176479",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43174167",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43174125",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43169902",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43168953",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43145906",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43127332",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43120377",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43108404",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43036943",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43028909",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43010681",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43006482",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42979772",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42968751",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42958485",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42956005",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42945731",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42943195",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42915795",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42884900",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42884801",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42878336",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42857980",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42850239",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42836858",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42801016",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42799890",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42796832",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42796801",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42792890",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42782536",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42756224",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42747128",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43225660",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43219264",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43181682",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43176335",
+    "action": "REQUIRES_REVIEW",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Soybean not in title (possible multi-crop or tangential mention)",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43135169",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43129298",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43119298",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43115526",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43092293",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43091952",
+    "action": "REQUIRES_REVIEW",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Editorial or tangential topic pattern in title: ^special issue:",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43091782",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43089390",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43073743",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43043472",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43032077",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43018681",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43013171",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:43012680",
+    "action": "REQUIRES_REVIEW",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Editorial or tangential topic pattern in title: \\bnanoparticle",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42980387",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42952635",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42945839",
+    "action": "REJECTED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Off-target/non-primary pattern in title: \\bbroiler",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42902146",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42884805",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42883083",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42864607",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42850589",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42796907",
+    "action": "REQUIRES_REVIEW",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Soybean not in title (possible multi-crop or tangential mention)",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42792889",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42787204",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42749114",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42739467",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42737814",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42711483",
+    "action": "VERIFIED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Confirmed in NCBI PubMed XML + Crossref DOI title match + soybean genetics relevance check",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:51:40Z",
+    "record_id": "pmid:42703793",
+    "action": "REJECTED",
+    "actor": "pubmed+crossref-audit",
+    "reason": "Off-target/non-primary pattern in title: \\binsect pest\\b",
+    "source": "541256d:data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43201209",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43086586",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43028907",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43205867",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43202631",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43134575",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43109547",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43108104",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43031332",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42984256",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42899188",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42830570",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42814348",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42793274",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42733238",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42717489",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42706246",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42663742",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42657626",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42622883",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42588780",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42550823",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42539848",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42531468",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42474102",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42452216",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42447224",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43213311",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43207969",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43206687",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43176323",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43174115",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43168338",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43160698",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43149910",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43110414",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43091990",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43088727",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43084621",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43082117",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43056060",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43031370",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43029704",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43029023",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43016642",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42988153",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42987462",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43197420",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43197065",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43176423",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43160004",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43158541",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43158208",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43133438",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43129305",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43127916",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43127286",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43124512",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43114149",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43032694",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43029029",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42813405",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43174113",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43146609",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43119921",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42397950",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42083739",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43092223",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42714171",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:43169336",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42761369",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42410688",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:41936134",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=REQUIRES REVIEW; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42641813",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T15:52:31Z",
+    "record_id": "pmid:42298819",
+    "action": "REQUIRES_REVIEW",
+    "actor": "discovery-pipeline",
+    "reason": "Auto-verification status=PARTIALLY VERIFIED; held in human review queue before publishing.",
+    "source": "PubMed"
+  }
+]
