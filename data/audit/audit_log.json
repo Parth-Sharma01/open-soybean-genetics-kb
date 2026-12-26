@@ -1808,5 +1808,2563 @@
     },
     "reason": "Confirmed PubMed + Crossref DOI match (Jaccard >= 0.85) and direct Glycine max/soja genetics relevance during batch review.",
     "source": "data/review_queue.json"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42517969",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"hyperspectral\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41567400",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"nutrition\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39718652",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"sp\\. nov\\.\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39460509",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"pod borer\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39692991",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"biodiesel\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39591814",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"broiler\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39481721",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"meal\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39254853",
+    "action": "REJECTED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"meal\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:43242435",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42964299",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42997401",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42873386",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42863601",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42853349",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42830497",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42811180",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42801351",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42983297",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42824655",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42732830",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42739458",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42729204",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42688104",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42651713",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42654881",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42653086",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42650117",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42544161",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42947013",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42549087",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42461273",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42514474",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41685124",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41635685",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41631036",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41613753",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41584671",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41560908",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42704727",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42617181",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42610190",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:42949329",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41515055",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41457863",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41455932",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41452982",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41441909",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41516042",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41447522",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41423691",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41477268",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41477267",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41395753",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41381957",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41465345",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41360092",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41351701",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41345126",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41375386",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41415662",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41375377",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41465098",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41393896",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41315536",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41373681",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41393893",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41375332",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41314912",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41383927",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41298463",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41299277",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41291345",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41291417",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41292285",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41375296",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41276135",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41274351",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41264007",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41304676",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41254880",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41304656",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41246863",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41238827",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41236133",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40982379",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41222750",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41238015",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41212321",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41195568",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41193681",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41188724",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41184629",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41178244",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41171403",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41166422",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41160124",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41169047",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41144129",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41137496",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41225797",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41225786",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41200489",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41195149",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41120837",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41157779",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41110016",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41223706",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41164250",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41087755",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41085579",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41077281",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41071763",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41063452",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41051208",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41042399",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41096851",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41038165",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41095157",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41096800",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40995854",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41096575",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40970987",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41012014",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41416200",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40906041",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40905410",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40905214",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40901854",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40898063",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40888908",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40877292",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40859024",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40855500",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40848895",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40794739",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40808855",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40768674",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40810017",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40782587",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40786942",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40679091",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40733444",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40733408",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40724939",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40724590",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40733354",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40725437",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41000283",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40026842",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39935688",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39886690",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41014127",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40790875",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41158023",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40773485",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41174869",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41367232",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:41319246",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39731010",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39795964",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39716953",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39714591",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39710632",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39717350",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39769326",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39691551",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39771199",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39727975",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39771183",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39740401",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39769075",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39645665",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39621159",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39639668",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39622386",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39670270",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39601237",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39604834",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:40046326",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39619174",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39582139",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39684293",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39624243",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39610886",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39535932",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39531426",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39528960",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39525982",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39516394",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39511005",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39510980",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39598234",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39590333",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39520022",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39485802",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39483062",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39519991",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39463010",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39455920",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39596572",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39596823",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39512800",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39443649",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39441215",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39428669",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39420293",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39464279",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39383405",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39399436",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39409683",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39377979",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39435023",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39370759",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39571454",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39367325",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.846) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39421145",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39353738",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39350068",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39342026",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39409584",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39399540",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39323749",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39307530",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39295536",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39398076",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39276372",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39264978",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39337306",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39253773",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39273969",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39237583",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39273973",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39255613",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39223394",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39217192",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39214924",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39210238",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39198482",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39201766",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39204719",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39138389",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39134894",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39127987",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39115239",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39118867",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39105709",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39229612",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39095733",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39124179",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39125702",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39114471",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39124138",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39062864",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39065421",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38977969",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38976061",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38954397",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39555013",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38988633",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38918950",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39062612",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38906939",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38861663",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38892178",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38891251",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38781098",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38758218",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38794422",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38710505",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38695656",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38974860",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38684899",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38786658",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38654195",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39279855",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38674535",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38672481",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39355623",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.824) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39570732",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39280846",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38864488",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:38833595",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:39:14Z",
+    "record_id": "pmid:39307540",
+    "action": "VERIFIED",
+    "actor": "expand_2024_2026",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) and passed strict soybean genetics screen.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-26T16:43:01Z",
+    "record_id": "pmid:42980387",
+    "action": "REJECTED",
+    "actor": "spot-check-audit",
+    "previous_value": {
+      "verification_status": "VERIFIED"
+    },
+    "reason": "Insect pest study (soybean aphid Aphis glycines detoxification gene AgBe10), not soybean genetics.",
+    "source": "data/literature.json"
   }
 ]

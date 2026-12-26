@@ -101,33 +101,49 @@ export function interpretSpan(
   return { label: 'Broad (>15 Mb)', sizeText: `${(span / 1e6).toFixed(1)} Mb`, tone: 'muted' };
 }
 
+// Unified, calm botanical color ramp (forest -> botanical -> sage -> stone) so tables feel natural and editorial.
 export function toneBarClass(tone: MetricTone): string {
   switch (tone) {
     case 'forest':
-      return 'bg-[#17452B]';
+      return 'bg-[#17452B] dark:bg-[#5cc185]';
     case 'emerald':
-      return 'bg-[#2E7D4F]';
+      return 'bg-[#367550] dark:bg-[#49a36f]';
     case 'blue':
-      return 'bg-[#2563A8]';
+      return 'bg-[#3e6b73] dark:bg-[#6da0a9]';
     case 'amber':
-      return 'bg-[#B07A12]';
+      return 'bg-[#73947a] dark:bg-[#6c9274]';
     default:
-      return 'bg-[#8A9A8E]';
+      return 'bg-[#b3c2b5] dark:bg-[#4a6352]';
+  }
+}
+
+export function toneTextClass(tone: MetricTone): string {
+  switch (tone) {
+    case 'forest':
+      return 'text-[#17452B] dark:text-[#8fd9ac] font-semibold';
+    case 'emerald':
+      return 'text-[#2c6242] dark:text-[#7bc298] font-medium';
+    case 'blue':
+      return 'text-[#31585f] dark:text-[#89bcc5] font-medium';
+    case 'amber':
+      return 'text-[#526d59] dark:text-[#a2bda7]';
+    default:
+      return 'text-[var(--text-muted)]';
   }
 }
 
 export function tonePillClass(tone: MetricTone): string {
   switch (tone) {
     case 'forest':
-      return 'bg-[#dceadd] text-[#17452B] dark:bg-[#1e3d2b] dark:text-[#9de0b5]';
+      return 'bg-[#eaf2ea] text-[#17452B] border border-[#c3d6c4] dark:bg-[#1c3827] dark:text-[#9de0b5] dark:border-[#2e5940]';
     case 'emerald':
-      return 'bg-[#e6f3ea] text-[#24663f] dark:bg-[#1b3626] dark:text-[#86d2a3]';
+      return 'bg-[#f0f5ef] text-[#285a3b] border border-[#cfe0d0] dark:bg-[#193022] dark:text-[#86d2a3] dark:border-[#294d37]';
     case 'blue':
-      return 'bg-[#e3eef9] text-[#1e4f8a] dark:bg-[#172f4d] dark:text-[#95c4f4]';
+      return 'bg-[#edf3f4] text-[#2f545b] border border-[#c7d6d8] dark:bg-[#192f33] dark:text-[#96c4cc] dark:border-[#2c4e54]';
     case 'amber':
-      return 'bg-[#f8efd9] text-[#855a0a] dark:bg-[#3d3013] dark:text-[#f0cb78]';
+      return 'bg-[#f5f4ec] text-[#5c5a3e] border border-[#dddcc8] dark:bg-[#2a2d21] dark:text-[#cfccaa] dark:border-[#424634]';
     default:
-      return 'bg-[var(--surface-soft)] text-[var(--text-muted)]';
+      return 'bg-[var(--surface-soft)] text-[var(--text-muted)] border border-[var(--border)]';
   }
 }
 

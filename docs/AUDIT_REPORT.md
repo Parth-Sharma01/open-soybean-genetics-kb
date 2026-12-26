@@ -11,9 +11,9 @@
 
 | Dataset | Count | Verification Status | Coverage |
 | :--- | ---: | :--- | :--- |
-| **Verified Literature (`data/literature.json`)** | **114** | `VERIFIED` (PubMed XML + Crossref title match ≥ 0.72) | 2026 online (incl. Ahead of Print 2027 issues labeled) |
-| **Pending Cross-Check (`data/review_queue.json`)** | **26** | `REQUIRES REVIEW` / `PARTIALLY VERIFIED` (held off public archive) | Displayed transparently in dedicated Review tab |
-| **Rejected Audit Log (`data/audit/rejected_records.json`)** | **11** | `REJECTED` (off-target / non-soybean / corrigenda) | Preserved for full auditability |
+| **Verified Literature (`data/literature.json`)** | **388** | `VERIFIED` (PubMed XML + Crossref title match ≥ 0.72; 2024–2026) | **2024:** 125 · **2025:** 116 · **2026:** 147 (Ahead of Print labeled) |
+| **Pending Cross-Check (`data/review_queue.json`)** | **38** | `REQUIRES REVIEW` / `PARTIALLY VERIFIED` (held off public archive) | Displayed transparently in dedicated Review tab |
+| **Rejected Audit Log (`data/audit/rejected_records.json`)** | **20** | `REJECTED` (off-target / non-soybean / insect pests / corrigenda) | Preserved for full auditability |
 | **QTL Preview (`data/qtl.json`, `data/qtl.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 37, 2026: 10), **Gm01–Gm20** (20/20) |
 | **GWAS Preview (`data/gwas.json`, `data/gwas.csv`)** | **60** | `VERIFIED` (synced read-only from `SoybeanQTLdb v1.0` + Crossref checked) | **2024–2026** (2024: 13, 2025: 26, 2026: 21), **Gm01–Gm20** (20/20) |
 | **Unique QTL/GWAS DOIs Verified** | **31 / 31** | Crossref HTTP 200 + title/soybean overlap confirmed (`0` failures) | `data/audit/soyqtldb_sync_report.json` |
@@ -24,9 +24,9 @@
 
 Read-only comparison against `https://raw.githubusercontent.com/lohanilab/soyQTLdb/main/public/data/publications.csv` (**1,888 publications**):
 
-- **22** of our 114 verified 2026 papers are **already indexed** in `SoybeanQTLdb v1.0` (deep-linked with exact locus counts).
-- **92** of our 114 verified 2026 papers are **newly discovered** and **not yet indexed** in `SoybeanQTLdb v1.0` (candidates for Dr. Lohani & the JRF).
-- **3** of the 26 pending-review papers already appear in `SoybeanQTLdb v1.0`.
+- **153** of our 388 verified papers (2024–2026) are **already indexed** in `SoybeanQTLdb v1.0` (deep-linked with exact locus counts or screened status).
+- **235** of our 388 verified papers are **newly discovered** and **not yet indexed** in `SoybeanQTLdb v1.0` (candidates for Dr. Lohani & the JRF).
+- **3** of the 38 pending-review papers already appear in `SoybeanQTLdb v1.0`.
 
 Excel-ready cross-check CSV files for supervisor sign-off are generated in `data/audit/cross_check_packet/`:
 - `verified_literature_for_review.csv`

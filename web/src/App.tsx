@@ -20,6 +20,7 @@ import {
   Lock,
   Moon,
   Search,
+  Share2,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
@@ -200,7 +201,7 @@ function pendingReason(paper: LiteraturePaper): string {
   return parts.length > 0 ? parts.join(' · ') : 'Flagged for supervisor relevance & metadata cross-check';
 }
 
-function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string; query: string } {
+function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string; year: string; query: string } {
   try {
     const sp = new URLSearchParams(window.location.search);
     const v = sp.get('view');
@@ -214,10 +215,11 @@ function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string;
       view,
       litTab,
       topic: sp.get('topic') || 'all',
+      year: sp.get('year') || 'all',
       query: sp.get('q') || '',
     };
   } catch {
-    return { view: 'home', litTab: 'verified', topic: 'all', query: '' };
+    return { view: 'home', litTab: 'verified', topic: 'all', year: 'all', query: '' };
   }
 }
 
@@ -230,7 +232,7 @@ export function App() {
   const [litTab, setLitTab] = useState<LitTab>(init.litTab);
   const [searchInput, setSearchInput] = useState(init.query);
   const [searchQuery, setSearchQuery] = useState(init.query);
-  const [selectedYear, setSelectedYear] = useState('all');
+  const [selectedYear, setSelectedYear] = useState(init.year);
   const [selectedTopic, setSelectedTopic] = useState(init.topic);
   const [selectedJournal, setSelectedJournal] = useState('all');
   const [soyMatchFilter, setSoyMatchFilter] = useState<'all' | 'indexed' | 'new'>('all');
@@ -247,6 +249,7 @@ export function App() {
   });
   const [activePaper, setActivePaper] = useState<LiteraturePaper | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
   const [showSuggestModal, setShowSuggestModal] = useState(false);
   const [suggestText, setSuggestText] = useState('');
   const [suggestCopied, setSuggestCopied] = useState(false);
@@ -265,6 +268,7 @@ export function App() {
       if (activeNav !== 'home') sp.set('view', activeNav);
       if (activeNav === 'literature') {
         if (litTab !== 'verified') sp.set('tab', litTab);
+        if (selectedYear !== 'all') sp.set('year', selectedYear);
         if (selectedTopic !== 'all') sp.set('topic', selectedTopic);
         if (searchQuery.trim()) sp.set('q', searchQuery.trim());
       }
@@ -273,7 +277,7 @@ export function App() {
     } catch {
       // ignore history errors
     }
-  }, [activeNav, litTab, selectedTopic, searchQuery]);
+  }, [activeNav, litTab, selectedYear, selectedTopic, searchQuery]);
 
   useEffect(() => {
     try {
@@ -291,6 +295,12 @@ export function App() {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1800);
+  };
+
+  const copyShareLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiedShare(true);
+    setTimeout(() => setCopiedShare(false), 1800);
   };
 
   const exportSavedList = () => {
@@ -389,6 +399,22 @@ export function App() {
       ),
     [],
   );
+  const yearCounts = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const p of papers) {
+      if (p.year !== null) m.set(p.year, (m.get(p.year) ?? 0) + 1);
+    }
+    return Array.from(m.entries()).sort((a, b) => b[0] - a[0]);
+  }, []);
+  const topTopics = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of papers) {
+      for (const t of p.topics) m.set(t, (m.get(t) ?? 0) + 1);
+    }
+    return Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  }, []);
+  const maxYearCount = useMemo(() => Math.max(...yearCounts.map(([, c]) => c), 1), [yearCounts]);
+  const maxTopicCount = useMemo(() => Math.max(...topTopics.map(([, c]) => c), 1), [topTopics]);
   const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), []);
   const journals = useMemo(() => Array.from(new Set(papers.map((p) => p.journal).filter(Boolean))).sort(), []);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
@@ -579,7 +605,7 @@ export function App() {
                       className="grid grid-cols-2 divide-x divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] backdrop-blur-md sm:grid-cols-4 sm:divide-y-0"
                       style={{ backgroundColor: 'var(--stat-glass)' }}
                     >
-                      <StatCell icon={<CheckCircle2 className="h-4 w-4 text-[var(--forest)]" />} value={papers.length} label="Verified" />
+                      <StatCell icon={<CheckCircle2 className="h-4 w-4 text-[var(--forest)]" />} value={papers.length} label="Verified Papers" />
                       <StatCell icon={<Clock className="h-4 w-4 text-[#9a6700] dark:text-[#f0cb78]" />} value={pendingPapers.length} label="Pending Review" />
                       <StatCell icon={<XCircle className="h-4 w-4 text-[#9b3d3d] dark:text-[#e99696]" />} value={rejectedPapers.length} label="Rejected Log" />
                       <StatCell icon={<GitBranch className="h-4 w-4 text-[var(--botanical)]" />} value={auditSummary.verified_indexed_in_soyqtldb} label="In soyQTLdb" />
@@ -631,6 +657,110 @@ export function App() {
               {/* TAB 1: VERIFIED ARCHIVE */}
               {litTab === 'verified' && (
                 <div className="px-5 pt-5 pb-5 sm:px-7">
+                  {/* COMPACT ARCHIVE OVERVIEW STRIP (inspired by SoybeanQTLdb Statistics) */}
+                  <div className="mb-4 grid gap-3 md:grid-cols-3">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
+                      <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Verified Papers by Year
+                      </p>
+                      <div className="space-y-1.5">
+                        {yearCounts.map(([yr, cnt]) => {
+                          const active = selectedYear === String(yr);
+                          return (
+                            <button
+                              key={yr}
+                              type="button"
+                              onClick={() => {
+                                setSelectedYear(active ? 'all' : String(yr));
+                                setPage(1);
+                              }}
+                              className={`flex w-full items-center gap-2 text-left text-[11px] cursor-pointer rounded px-1 py-0.5 hover:bg-[var(--surface-soft)] ${active ? 'bg-[var(--surface-soft)] font-semibold' : ''}`}
+                            >
+                              <span className="w-10 font-mono text-[var(--text-primary)]">{yr}</span>
+                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--border)]/60">
+                                <div className="h-full rounded-full bg-[#2E7D4F]" style={{ width: `${(cnt / maxYearCount) * 100}%` }} />
+                              </div>
+                              <span className="w-8 text-right font-mono text-[var(--text-secondary)]">{cnt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
+                      <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Top Research Topics
+                      </p>
+                      <div className="space-y-1.5">
+                        {topTopics.map(([topic, cnt]) => {
+                          const active = selectedTopic === topic;
+                          return (
+                            <button
+                              key={topic}
+                              type="button"
+                              onClick={() => {
+                                setSelectedTopic(active ? 'all' : topic);
+                                setPage(1);
+                              }}
+                              className={`flex w-full items-center gap-2 text-left text-[11px] cursor-pointer rounded px-1 py-0.5 hover:bg-[var(--surface-soft)] ${active ? 'bg-[var(--surface-soft)] font-semibold' : ''}`}
+                            >
+                              <span className="w-40 truncate text-[var(--text-primary)]">{topic}</span>
+                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--border)]/60">
+                                <div className="h-full rounded-full bg-[#5b8668]" style={{ width: `${(cnt / maxTopicCount) * 100}%` }} />
+                              </div>
+                              <span className="w-7 text-right font-mono text-[var(--text-secondary)]">{cnt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 flex flex-col justify-between">
+                      <div>
+                        <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          soyQTLdb Cross-Match Coverage
+                        </p>
+                        <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--border)]/60">
+                          <div
+                            className="h-full bg-[#17452B]"
+                            style={{ width: `${(auditSummary.verified_indexed_in_soyqtldb / Math.max(1, papers.length)) * 100}%` }}
+                          />
+                          <div
+                            className="h-full bg-[#8aa892]"
+                            style={{ width: `${(auditSummary.verified_new_not_in_soyqtldb / Math.max(1, papers.length)) * 100}%` }}
+                          />
+                        </div>
+                        <div className="mt-2.5 flex items-center justify-between text-[11px]">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSoyMatchFilter(soyMatchFilter === 'indexed' ? 'all' : 'indexed');
+                              setPage(1);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:underline cursor-pointer"
+                          >
+                            <span className="h-2 w-2 rounded-full bg-[#17452B]" />
+                            In soyQTLdb ({auditSummary.verified_indexed_in_soyqtldb})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSoyMatchFilter(soyMatchFilter === 'new' ? 'all' : 'new');
+                              setPage(1);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:underline cursor-pointer"
+                          >
+                            <span className="h-2 w-2 rounded-full bg-[#8aa892]" />
+                            New ({auditSummary.verified_new_not_in_soyqtldb})
+                          </button>
+                        </div>
+                      </div>
+                      <p className="mt-2 text-[10px] text-[var(--text-muted)]">
+                        Click any bar above to filter the table instantly.
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="mb-4 space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3.5">
                     <form
                       onSubmit={(e) => {
@@ -706,7 +836,7 @@ export function App() {
                         options={[
                           { value: 'all', label: 'soyQTLdb: All' },
                           { value: 'indexed', label: `In soyQTLdb (${auditSummary.verified_indexed_in_soyqtldb})` },
-                          { value: 'new', label: `New 2026 (${auditSummary.verified_new_not_in_soyqtldb})` },
+                          { value: 'new', label: `New (${auditSummary.verified_new_not_in_soyqtldb})` },
                         ]}
                       />
                       <FilterSelect
@@ -750,6 +880,15 @@ export function App() {
                       >
                         <Bookmark className="h-3.5 w-3.5" fill={savedOnly ? 'currentColor' : 'none'} />
                         Saved ({bookmarks.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={copyShareLink}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                        title="Copy shareable link to current filter"
+                      >
+                        {copiedShare ? <Check className="h-3.5 w-3.5 text-[var(--botanical)]" /> : <Share2 className="h-3.5 w-3.5" />}
+                        {copiedShare ? 'Copied' : 'Share'}
                       </button>
                       <button
                         type="button"
@@ -829,7 +968,7 @@ export function App() {
                               <td className="px-3 py-3 whitespace-nowrap">
                                 <span className="font-semibold text-[var(--text-primary)]">{dateInfo.primary}</span>
                                 {dateInfo.note && (
-                                  <span className="mt-0.5 block rounded bg-[#f8efd9] px-1.5 py-0.5 text-[9.5px] font-medium text-[#855a0a] dark:bg-[#3d3013] dark:text-[#f0cb78]">
+                                  <span className="mt-0.5 block text-[9.5px] font-medium text-[var(--text-muted)]">
                                     {dateInfo.note}
                                   </span>
                                 )}
@@ -908,10 +1047,10 @@ export function App() {
                                 <div className="flex flex-col gap-1">
                                   <span
                                     title={GENETICS_GLOSSARY.verified}
-                                    className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]"
+                                    className="inline-flex w-fit items-center gap-1 text-[10.5px] font-semibold text-[var(--forest)] dark:text-[#8fd9ac]"
                                   >
-                                    <CheckCircle2 className="h-2.5 w-2.5" />
-                                    VERIFIED{crScore != null ? ` (${Math.round(crScore * 100)}%)` : ''}
+                                    <CheckCircle2 className="h-3 w-3" />
+                                    Verified{crScore != null ? ` · ${Math.round(crScore * 100)}%` : ''}
                                   </span>
                                   {paper.soyqtldb_match?.indexed ? (
                                     <a
@@ -919,17 +1058,17 @@ export function App() {
                                       target="_blank"
                                       rel="noreferrer"
                                       title={GENETICS_GLOSSARY.soyqtldb_match}
-                                      className="inline-flex w-fit items-center gap-1 rounded-full bg-[#e3eef9] px-2 py-0.5 text-[9.5px] font-semibold text-[#1e4f8a] hover:underline dark:bg-[#172f4d] dark:text-[#95c4f4]"
+                                      className="inline-flex w-fit items-center gap-1 text-[10px] font-medium text-[var(--botanical)] hover:underline"
                                     >
                                       <GitBranch className="h-2.5 w-2.5" />
                                       {paper.soyqtldb_match.records > 0
                                         ? `In soyQTLdb (${paper.soyqtldb_match.records} loci) ↗`
-                                        : 'Listed in soyQTLdb (screened) ↗'}
+                                        : 'Listed in soyQTLdb ↗'}
                                     </a>
                                   ) : (
                                     <span
-                                      title="Verified 2026 paper not yet indexed in SoybeanQTLdb v1.0 publications.csv"
-                                      className="inline-flex w-fit items-center rounded-full bg-[var(--surface-soft)] px-2 py-0.5 text-[9.5px] font-medium text-[var(--text-secondary)]"
+                                      title="Verified paper not yet indexed in SoybeanQTLdb v1.0 publications.csv"
+                                      className="text-[10px] text-[var(--text-muted)]"
                                     >
                                       New · Not in soyQTLdb yet
                                     </span>

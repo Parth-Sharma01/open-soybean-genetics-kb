@@ -610,5 +610,483 @@
       "notes": []
     },
     "genes": []
+  },
+  {
+    "id": "pmid:42517969",
+    "title": "Hyperspectral phenotyping and GWAS identify novel QTLs for soybean photosynthetic rate",
+    "authors": [
+      "Li Wang",
+      "Ning Fu",
+      "Jinyu Zhang",
+      "Ao Shen",
+      "Yuanmeng Yu",
+      "Yanhong Wang",
+      "Xiaoli Guan",
+      "Dan Zhang",
+      "Fang Huang",
+      "Xiaoyong Yang",
+      "Deyue Yu",
+      "Zhongwen Huang",
+      "Yuming Yang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-07-28",
+    "date_issue": "2026-07",
+    "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+    "doi": "10.1007/s00122-026-05325-3",
+    "pmid": "42517969",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "QTL Mapping",
+      "GWAS"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "42517969",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42517969/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"hyperspectral\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"hyperspectral\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:41567400",
+    "title": "Seed yield and nutrition in slow-wilting soybean breeding lines as influenced by irrigated and non-irrigated conditions in the Midsouth USA",
+    "authors": [
+      "Nacer Bellaloui",
+      "James R Smith",
+      "Alemu Mengistu",
+      "Hamed K Abbas"
+    ],
+    "year": 2025,
+    "date_published_online": "2026-01-06",
+    "date_issue": "2025",
+    "journal": "Frontiers in plant science",
+    "doi": "10.3389/fpls.2025.1662965",
+    "pmid": "41567400",
+    "pmcid": "PMC12816249",
+    "abstract": null,
+    "topics": [
+      "Molecular Breeding",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "drought tolerance",
+      "seed composition",
+      "seed nutrition",
+      "seed oil",
+      "seed protein",
+      "slow-wilting",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41567400",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41567400/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12816249/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"nutrition\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"nutrition\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39718652",
+    "title": "Description of Cohnella rhizoplanae sp. nov., isolated from the root surface of soybean (Glycine max)",
+    "authors": [
+      "Peter Kämpfer",
+      "Stefanie P Glaeser",
+      "John A McInroy",
+      "Hans-Jürgen Busse",
+      "Dominique Clermont",
+      "Alexis Criscuolo"
+    ],
+    "year": 2024,
+    "date_published_online": "2024-12-24",
+    "date_issue": "2024-12",
+    "journal": "Antonie van Leeuwenhoek",
+    "doi": "10.1007/s10482-024-02051-y",
+    "pmid": "39718652",
+    "pmcid": "PMC11668882",
+    "abstract": null,
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Cohnella",
+      "Genomics",
+      "Phylogenetics",
+      "Taxonomy"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39718652",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39718652/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11668882/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"sp\\. nov\\.\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"sp\\. nov\\.\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39460509",
+    "title": "Sympatric diversity pattern driven by the secondary contact of two deeply divergent lineages of the soybean pod borer Leguminivora glycinivorella",
+    "authors": [
+      "Mingsheng Yang",
+      "Ying Wang",
+      "Peng Dai",
+      "Dandan Feng",
+      "Alice C Hughes",
+      "Houhun Li",
+      "Aibing Zhang"
+    ],
+    "year": 2025,
+    "date_published_online": "2024-10-26",
+    "date_issue": "2025-11",
+    "journal": "Integrative zoology",
+    "doi": "10.1111/1749-4877.12917",
+    "pmid": "39460509",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Genetic Diversity",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "DNA barcode",
+      "Tortricidae",
+      "genetic diversity",
+      "genotyping‐by‐sequencing",
+      "mitogenome"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39460509",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39460509/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"pod borer\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"pod borer\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39692991",
+    "title": "Biodiesel Production from Soybean Oil Using a Free-Enzyme and Whole-Cell Dual Lipase System as a Biocatalyst",
+    "authors": [
+      "Dunchi Xiao",
+      "Xun Li",
+      "Yu Zhang",
+      "Fei Wang"
+    ],
+    "year": 2025,
+    "date_published_online": "2024-12-18",
+    "date_issue": "2025-04",
+    "journal": "Applied biochemistry and biotechnology",
+    "doi": "10.1007/s12010-024-05115-x",
+    "pmid": "39692991",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Thermomyces lanuginosus lipase",
+      "Yarrowia lipolytica lipase",
+      "Biodiesel",
+      "Synergistic catalysis",
+      "Whole-cell biocatalyst"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39692991",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39692991/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"biodiesel\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"biodiesel\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39591814",
+    "title": "Early addition of enzyme-treated soybean in the diet improves amino acid absorption and protein digestibility by promoting digestive enzyme activity in broilers",
+    "authors": [
+      "C L Ma",
+      "Z C Yin",
+      "X Y Zhang",
+      "C X Zhang",
+      "W Y Zhang",
+      "Y X Li",
+      "X J Yang"
+    ],
+    "year": 2024,
+    "date_published_online": "2024-10-24",
+    "date_issue": "2024-12",
+    "journal": "Animal : an international journal of animal bioscience",
+    "doi": "10.1016/j.animal.2024.101364",
+    "pmid": "39591814",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Growth performance",
+      "Intestinal development",
+      "Nutrient digestibility",
+      "Poultry",
+      "Protein utilisation"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39591814",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39591814/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"broiler\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"broiler\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39481721",
+    "title": "High-level secretory expression and characterization of an acid protease in Komagataella phaffii and its application in soybean meal protein degradation",
+    "authors": [
+      "Yibin Xue",
+      "Qiaojuan Yan",
+      "Xueting Tian",
+      "Dong Han",
+      "Zhengqiang Jiang"
+    ],
+    "year": 2024,
+    "date_published_online": "2024-10-29",
+    "date_issue": "2024-12",
+    "journal": "International journal of biological macromolecules",
+    "doi": "10.1016/j.ijbiomac.2024.137011",
+    "pmid": "39481721",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Genetic modification",
+      "High protein expression",
+      "Soybean meal protein degradation"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39481721",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39481721/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"meal\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"meal\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39254853",
+    "title": "Redesigning soybean with improved oil and meal traits",
+    "authors": [
+      "Jeonghwa Kim",
+      "Andrew Scaboo",
+      "Katy Martin Rainey",
+      "Felix B Fritschi",
+      "Kristin Bilyeu"
+    ],
+    "year": 2024,
+    "date_published_online": "2024-09-10",
+    "date_issue": "2024-09",
+    "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+    "doi": "10.1007/s00122-024-04732-8",
+    "pmid": "39254853",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "39254853",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39254853/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"meal\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Off-target topic in title: \"meal\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42980387",
+    "title": "Genome-Wide Analysis of the Carboxyl/Choline Esterase (CCE) Gene Family and Functional Validation of AgBe10 in Abamectin Detoxification in the Soybean Aphid, Aphis glycines",
+    "authors": [
+      "Naichen Guan",
+      "Fujie Dang",
+      "Shaolong Qiu",
+      "Jixing Xia"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-09-04",
+    "date_issue": "2026-11",
+    "journal": "Journal of agricultural and food chemistry",
+    "doi": "10.1021/acs.jafc.6c06526",
+    "pmid": "42980387",
+    "pmcid": null,
+    "abstract": "The carboxyl/choline esterase (CCE) superfamily plays critical roles in insect xenobiotic detoxification, yet its involvement in Aphis glycines tolerance to abamectin remains poorly understood. In this study, 26 AgCCE genes were identified genome-wide and classified into six phylogenetic clades. Transcriptomic and RT-qPCR profiling showed that AgBe10 was most strongly induced under sublethal abamectin exposure. Functional validation using RNA interference revealed that silencing AgBe10, but not AgAce1, AgBe8, AgNeu3, or AgUn1, significantly increased aphid mortality under sublethal abamectin treatments. Molecular docking simulations based on the predicted amino acid sequence of AgBe10 indicated stable binding to abamectin, while high-performance liquid chromatography assays confirmed that recombinant AgBe10 mediates the in vitro metabolic depletion of abamectin. These findings elucidate the molecular and biochemical roles of AgBe10 in abamectin detoxification, providing insights into the molecular and biochemical mechanisms of early metabolic adaptation, thereby supporting sustainable pest management strategies.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "AgBe10",
+      "Aphis glycines",
+      "RNA interference",
+      "abamectin",
+      "carboxyl/choline esterase (CCE)",
+      "detoxification"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42980387",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42980387/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": "2026-12-26",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.957,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed soybean genetics/genomics relevance",
+      "retrieved_at": "2026-12-26T15:51:40Z",
+      "notes": []
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   }
 ]

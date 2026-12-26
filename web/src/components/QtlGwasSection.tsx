@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -7,6 +8,7 @@ import {
   HelpCircle,
   Link2,
   Search,
+  Share2,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -23,7 +25,7 @@ import {
   interpretSpan,
   phytozomeJBrowseUrl,
   toneBarClass,
-  tonePillClass,
+  toneTextClass,
 } from '../utils/genetics';
 
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
@@ -49,7 +51,7 @@ const TOOL_LINKS = [
 
 function HeaderTooltip({ label, tip }: { label: string; tip: string }) {
   return (
-    <span className="inline-flex items-center gap-1 group relative">
+    <span className="inline-flex items-center gap-1">
       <span>{label}</span>
       <span
         title={tip}
@@ -62,20 +64,17 @@ function HeaderTooltip({ label, tip }: { label: string; tip: string }) {
   );
 }
 
-function YearPill({ year }: { year?: number | null }) {
-  if (!year) return <span className="text-[10px] text-[var(--text-muted)]">Year n.r.</span>;
+function YearNote({ year }: { year?: number | null }) {
+  if (!year) return <span className="text-[10.5px] text-[var(--text-muted)]">Year n.r.</span>;
   if (year >= 2026) {
     return (
-      <span className="inline-flex w-fit items-center rounded-full bg-[#dceadd] px-1.5 py-0.5 text-[9.5px] font-bold text-[#17452B] dark:bg-[#1e3d2b] dark:text-[#9de0b5]">
+      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[var(--forest)] dark:text-[#8fd9ac]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--botanical)]" />
         {year} · Latest
       </span>
     );
   }
-  return (
-    <span className="inline-flex w-fit items-center rounded-full bg-[var(--surface-soft)] px-1.5 py-0.5 text-[9.5px] font-semibold text-[var(--text-secondary)]">
-      {year}
-    </span>
-  );
+  return <span className="text-[10.5px] text-[var(--text-muted)]">{year}</span>;
 }
 
 function MetricCell({
@@ -90,53 +89,81 @@ function MetricCell({
   thresholdPct?: number;
 }) {
   if (!visual) {
-    return (
-      <div className="space-y-0.5">
-        <span className="font-mono text-[11px] text-[var(--text-muted)]">Not reported</span>
-      </div>
-    );
+    return <span className="font-mono text-[11px] text-[var(--text-muted)]">Not reported</span>;
   }
   return (
-    <div className="min-w-[106px] space-y-1">
+    <div className="min-w-[108px] space-y-1">
       <div className="flex items-baseline justify-between gap-1.5">
-        <span className="font-mono text-xs font-bold text-[var(--text-primary)]">{valueText}</span>
+        <span className="font-mono text-[12px] font-semibold text-[var(--text-primary)]">{valueText}</span>
         {subText && <span className="font-mono text-[9.5px] text-[var(--text-muted)]">{subText}</span>}
       </div>
-      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-soft)] border border-[var(--border)]/60">
+      <div className="relative h-1 w-full overflow-hidden rounded-full bg-[var(--border)]/70">
         <div
           className={`h-full rounded-full transition-all ${toneBarClass(visual.tone)}`}
-          style={{ width: `${Math.max(6, Math.min(100, visual.pct))}%` }}
+          style={{ width: `${Math.max(8, Math.min(100, visual.pct))}%` }}
         />
         {thresholdPct !== undefined && (
           <div
-            className="absolute inset-y-0 w-[1.5px] bg-[var(--text-primary)]/45"
+            className="absolute inset-y-0 w-[1.5px] bg-[var(--panel-bg)]"
             style={{ left: `${thresholdPct}%` }}
             title="Typical significance threshold"
           />
         )}
       </div>
-      <span
-        className={`inline-flex w-fit items-center rounded-full px-1.5 py-[1px] text-[9.5px] font-semibold ${tonePillClass(
-          visual.tone,
-        )}`}
-      >
-        {visual.label}
-      </span>
+      <div className={`text-[10px] leading-tight ${toneTextClass(visual.tone)}`}>{visual.label}</div>
     </div>
   );
 }
 
+function readInitialQtlParams() {
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const t = sp.get('cat');
+    return {
+      catTab: (t === 'gwas' ? 'gwas' : 'qtl') as 'qtl' | 'gwas',
+      chr: sp.get('chr') || 'all',
+      year: sp.get('year') || 'all',
+      q: sp.get('q') || '',
+    };
+  } catch {
+    return { catTab: 'qtl' as const, chr: 'all', year: 'all', q: '' };
+  }
+}
+
 export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSectionProps) {
-  const [catTab, setCatTab] = useState<'qtl' | 'gwas'>('qtl');
-  const [query, setQuery] = useState('');
-  const [selectedChr, setSelectedChr] = useState('all');
+  const init = useMemo(() => readInitialQtlParams(), []);
+  const [catTab, setCatTab] = useState<'qtl' | 'gwas'>(init.catTab);
+  const [query, setQuery] = useState(init.q);
+  const [selectedChr, setSelectedChr] = useState(init.chr);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedYear, setSelectedYear] = useState('all');
+  const [selectedYear, setSelectedYear] = useState(init.year);
   const [minScore, setMinScore] = useState('');
   const [page, setPage] = useState(1);
-  const [genomeChr, setGenomeChr] = useState('Gm19');
+  const [genomeChr, setGenomeChr] = useState(init.chr !== 'all' ? init.chr : 'Gm19');
   const [activeQtl, setActiveQtl] = useState<QTLRecord | null>(null);
   const [activeGwas, setActiveGwas] = useState<GWASRecord | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  // Sync filter state to URL for shareable links (inspired by SoybeanQTLdb)
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams();
+      sp.set('view', 'soyqtldb');
+      if (catTab !== 'qtl') sp.set('cat', catTab);
+      if (selectedChr !== 'all') sp.set('chr', selectedChr);
+      if (selectedYear !== 'all') sp.set('year', selectedYear);
+      if (query.trim()) sp.set('q', query.trim());
+      window.history.replaceState({}, '', `${window.location.pathname}?${sp.toString()}`);
+    } catch {
+      // ignore history errors
+    }
+  }, [catTab, selectedChr, selectedYear, query]);
+
+  const copyShareLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiedShare(true);
+    setTimeout(() => setCopiedShare(false), 1800);
+  };
 
   const years = useMemo(
     () =>
@@ -222,7 +249,6 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
 
   return (
     <div className="space-y-4">
-      {/* HEADER + CLEAN SUMMARY STRIP */}
       <section className="panel-card overflow-hidden rounded-2xl">
         <div className="botanical-bg px-5 pt-6 pb-5 sm:px-7">
           <div className="grid items-center gap-5 lg:grid-cols-12">
@@ -235,7 +261,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                 QTL &amp; GWAS Catalogue
               </h2>
               <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)]">
-                A clean, Crossref-verified <strong>2024–2026</strong> preview synced read-only from Lohani Lab&apos;s{' '}
+                A Crossref-verified <strong>2024–2026</strong> preview synced read-only from Lohani Lab&apos;s{' '}
                 <a
                   href={SOYQTLDB_URL}
                   target="_blank"
@@ -244,7 +270,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                 >
                   SoybeanQTLdb v1.0 ↗
                 </a>{' '}
-                covering all 20 chromosomes. Click any row for full coordinates, parents, placement method, and original source evidence.
+                across all 20 chromosomes. Click any row for full coordinates, parents, placement method, and source evidence.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -274,7 +300,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
 
           {/* CLEAN FILTER BAR */}
           <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 p-3">
-            <div className="flex min-w-[210px] flex-1 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5">
+            <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5">
               <Search className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
               <input
                 type="text"
@@ -312,7 +338,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                 setPage(1);
               }}
               aria-label="Trait Category"
-              className="max-w-[210px] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:outline-none cursor-pointer"
+              className="max-w-[200px] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:outline-none cursor-pointer"
             >
               <option value="all">All Trait Categories</option>
               {categories.map((c) => (
@@ -333,6 +359,16 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               placeholder={catTab === 'qtl' ? 'Min LOD' : 'Min -log₁₀(p)'}
               className="w-28 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
+
+            <button
+              type="button"
+              onClick={copyShareLink}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+              title="Copy shareable link to current filter"
+            >
+              {copiedShare ? <Check className="h-3.5 w-3.5 text-[var(--botanical)]" /> : <Share2 className="h-3.5 w-3.5" />}
+              {copiedShare ? 'Copied' : 'Share'}
+            </button>
 
             <button
               type="button"
@@ -365,7 +401,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             )}
           </div>
 
-          {/* COMPACT CHROMOSOME PILLS */}
+          {/* CHROMOSOME PILLS */}
           <div className="mt-3 flex flex-wrap gap-1">
             <button
               type="button"
@@ -445,35 +481,38 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                 GWAS Associations ({filteredGwas.length})
               </button>
             </div>
-            <p className="mb-1.5 rounded-full border border-[var(--border)] px-3 py-1 text-[10.5px] font-medium text-[var(--text-primary)] backdrop-blur-sm" style={{ backgroundColor: 'var(--stat-glass)' }}>
-              Bars below values are conventional reading guides — missing stats show <em>Not reported</em>.
+            <p
+              className="mb-1.5 rounded-full border border-[var(--border)] px-3 py-1 text-[10.5px] font-medium text-[var(--text-secondary)] backdrop-blur-sm"
+              style={{ backgroundColor: 'var(--stat-glass)' }}
+            >
+              Shaded bars are conventional reading guides — missing values show <em>Not reported</em>.
             </p>
           </div>
         </div>
 
-        {/* CLEAN DATA TABLE */}
+        {/* CLEAN EDITORIAL TABLE (NATURAL BOTANICAL TONES) */}
         <div className="px-5 pb-4 sm:px-7">
           <div className="overflow-x-auto rounded-b-xl rounded-tr-xl border border-[var(--border)] bg-[var(--surface)]">
             {catTab === 'qtl' ? (
               <table className="w-full min-w-[980px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
-                    <th className="px-3 py-2.5">ID &amp; Year</th>
-                    <th className="px-3 py-2.5">Trait &amp; Category</th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">ID &amp; Year</th>
+                    <th className="px-3.5 py-2.5">Trait &amp; Category</th>
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="Chr & Interval" tip={GENETICS_GLOSSARY.interval} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="Markers" tip={GENETICS_GLOSSARY.marker} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="LOD Score" tip={GENETICS_GLOSSARY.lod} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="PVE / R² (%)" tip={GENETICS_GLOSSARY.pve} />
                     </th>
-                    <th className="px-3 py-2.5">Source</th>
-                    <th className="px-3 py-2.5 text-right">Action</th>
+                    <th className="px-3.5 py-2.5">Source</th>
+                    <th className="px-3.5 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
@@ -487,86 +526,76 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                         onClick={() => setActiveQtl(q)}
                         className="cursor-pointer align-top transition-colors hover:bg-[var(--table-hover)]"
                       >
-                        <td className="px-3 py-3 whitespace-nowrap">
-                          <div className="font-mono text-xs font-bold text-[var(--forest)]">{q.qtl_id}</div>
-                          <div className="mt-1">
-                            <YearPill year={q.year} />
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <div className="font-mono text-[12px] font-semibold text-[var(--text-primary)]">{q.qtl_id}</div>
+                          <div className="mt-0.5">
+                            <YearNote year={q.year} />
                           </div>
                         </td>
-                        <td className="px-3 py-3 max-w-[230px]">
-                          <div className="font-semibold leading-snug text-[var(--text-primary)]">{q.trait}</div>
-                          <div className="mt-1 flex flex-wrap items-center gap-1">
-                            <span className="inline-flex rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[9.5px] font-medium text-[var(--badge-text)]">
-                              {q.trait_category}
-                            </span>
+                        <td className="px-3.5 py-3 max-w-[240px]">
+                          <div className="font-medium leading-snug text-[var(--text-primary)]">{q.trait}</div>
+                          <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">
+                            {q.trait_category}
                             {q.qtl_name && q.qtl_name !== q.qtl_id && (
-                              <span className="font-mono text-[9.5px] text-[var(--text-muted)]">{q.qtl_name}</span>
+                              <span className="font-mono"> · {q.qtl_name}</span>
                             )}
                           </div>
                         </td>
-                        <td className="px-3 py-3 whitespace-nowrap">
-                          <div className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <div className="font-mono text-[11.5px] font-medium text-[var(--text-primary)]">
                             {q.chromosome} ·{' '}
                             {q.start_pos !== null && q.end_pos !== null
                               ? `${formatMb(q.start_pos)}–${formatMb(q.end_pos)} Mb`
                               : 'Not reported'}
                           </div>
                           {spanInfo && (
-                            <div className="mt-1 flex items-center gap-1">
-                              <span
-                                className={`inline-flex rounded-full px-1.5 py-[1px] text-[9.5px] font-semibold ${tonePillClass(
-                                  spanInfo.tone,
-                                )}`}
-                              >
-                                {spanInfo.sizeText} · {spanInfo.label}
-                              </span>
+                            <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">
+                              {spanInfo.sizeText} · {spanInfo.label}
                             </div>
                           )}
                         </td>
-                        <td className="px-3 py-3 max-w-[170px]">
+                        <td className="px-3.5 py-3 max-w-[170px]">
                           <div className="truncate font-mono text-[11px] text-[var(--text-primary)]" title={q.flanking_markers}>
                             {q.flanking_markers}
                           </div>
-                          <div className="mt-1 text-[9.5px] text-[var(--text-muted)]" title={GENETICS_GLOSSARY.placement}>
+                          <div className="mt-0.5 text-[10px] text-[var(--text-muted)]" title={GENETICS_GLOSSARY.placement}>
                             {q.placement || 'Wm82.a4'}
                           </div>
                         </td>
-                        <td className="px-3 py-3">
+                        <td className="px-3.5 py-3">
                           <MetricCell
                             valueText={q.lod_score !== null ? q.lod_score.toFixed(2) : '—'}
                             visual={lodVis}
                             thresholdPct={38}
                           />
                         </td>
-                        <td className="px-3 py-3">
+                        <td className="px-3.5 py-3">
                           <MetricCell
                             valueText={q.r2_percent !== null ? `${q.r2_percent.toFixed(1)}%` : '—'}
                             visual={pveVis}
                             thresholdPct={46}
                           />
                         </td>
-                        <td className="px-3 py-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <td className="px-3.5 py-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                           <a
                             href={`https://doi.org/${q.doi}`}
                             target="_blank"
                             rel="noreferrer"
                             title={q.crossref_title || q.reference || q.doi}
-                            className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:border-[var(--botanical)] hover:underline"
+                            className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--forest)] hover:border-[var(--botanical)] hover:underline dark:text-[#8fd9ac]"
                           >
                             <Link2 className="h-3 w-3" /> DOI ↗
                           </a>
-                          <div className="mt-1 flex items-center gap-1 text-[9.5px] font-medium text-[var(--oa-text)]">
-                            <ShieldCheck className="h-2.5 w-2.5" /> Crossref ✓
-                          </div>
+                          <div className="mt-0.5 text-[9.5px] text-[var(--text-muted)]">Crossref verified</div>
                         </td>
-                        <td className="px-3 py-3 text-right whitespace-nowrap">
+                        <td className="px-3.5 py-3 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               setActiveQtl(q);
                             }}
-                            className="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--text-primary)] hover:border-[var(--forest)] cursor-pointer"
+                            className="rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[10.5px] font-medium text-[var(--text-primary)] hover:border-[var(--forest)] cursor-pointer"
                           >
                             Details
                           </button>
@@ -587,22 +616,22 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               <table className="w-full min-w-[980px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--table-head)] text-[11px] font-semibold text-[var(--text-primary)]">
-                    <th className="px-3 py-2.5">ID &amp; Year</th>
-                    <th className="px-3 py-2.5">Trait &amp; Category</th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">ID &amp; Year</th>
+                    <th className="px-3.5 py-2.5">Trait &amp; Category</th>
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="Chr & Position" tip={GENETICS_GLOSSARY.interval} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="Lead SNP / Gene" tip={GENETICS_GLOSSARY.candidate_gene} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="-log₁₀(p)" tip={GENETICS_GLOSSARY.neglog10p} />
                     </th>
-                    <th className="px-3 py-2.5">
+                    <th className="px-3.5 py-2.5">
                       <HeaderTooltip label="PVE / R² (%)" tip={GENETICS_GLOSSARY.pve} />
                     </th>
-                    <th className="px-3 py-2.5">Source</th>
-                    <th className="px-3 py-2.5 text-right">Action</th>
+                    <th className="px-3.5 py-2.5">Source</th>
+                    <th className="px-3.5 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
@@ -617,49 +646,38 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                         onClick={() => setActiveGwas(g)}
                         className="cursor-pointer align-top transition-colors hover:bg-[var(--table-hover)]"
                       >
-                        <td className="px-3 py-3 whitespace-nowrap">
-                          <div className="font-mono text-xs font-bold text-[var(--forest)]">{g.gwas_id}</div>
-                          <div className="mt-1">
-                            <YearPill year={g.year} />
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <div className="font-mono text-[12px] font-semibold text-[var(--text-primary)]">{g.gwas_id}</div>
+                          <div className="mt-0.5">
+                            <YearNote year={g.year} />
                           </div>
                         </td>
-                        <td className="px-3 py-3 max-w-[230px]">
-                          <div className="font-semibold leading-snug text-[var(--text-primary)]">{g.trait}</div>
-                          <div className="mt-1">
-                            <span className="inline-flex rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[9.5px] font-medium text-[var(--badge-text)]">
-                              {g.trait_category}
-                            </span>
-                          </div>
+                        <td className="px-3.5 py-3 max-w-[240px]">
+                          <div className="font-medium leading-snug text-[var(--text-primary)]">{g.trait}</div>
+                          <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">{g.trait_category}</div>
                         </td>
-                        <td className="px-3 py-3 whitespace-nowrap">
-                          <div className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-                            {g.chromosome} ·{' '}
-                            {g.position !== null ? `${formatMb(g.position)} Mb` : 'Not reported'}
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <div className="font-mono text-[11.5px] font-medium text-[var(--text-primary)]">
+                            {g.chromosome} · {g.position !== null ? `${formatMb(g.position)} Mb` : 'Not reported'}
                           </div>
                           {spanInfo && (
-                            <div className="mt-1">
-                              <span
-                                className={`inline-flex rounded-full px-1.5 py-[1px] text-[9.5px] font-semibold ${tonePillClass(
-                                  spanInfo.tone,
-                                )}`}
-                              >
-                                {spanInfo.label} · Wm82.a4
-                              </span>
+                            <div className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">
+                              {spanInfo.label} · Wm82.a4
                             </div>
                           )}
                         </td>
-                        <td className="px-3 py-3 max-w-[180px]" onClick={(e) => e.stopPropagation()}>
+                        <td className="px-3.5 py-3 max-w-[180px]" onClick={(e) => e.stopPropagation()}>
                           <div className="truncate font-mono text-[11px] text-[var(--text-primary)]" title={g.snp_id}>
                             {g.snp_id}
                           </div>
-                          <div className="mt-1 text-[9.5px]">
+                          <div className="mt-0.5 text-[10px]">
                             {g.candidate_genes ? (
                               geneHref ? (
                                 <a
                                   href={geneHref}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-mono font-semibold text-[var(--botanical)] hover:underline"
+                                  className="font-mono font-medium text-[var(--botanical)] hover:underline"
                                 >
                                   {g.candidate_genes} ↗
                                 </a>
@@ -671,7 +689,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                             )}
                           </div>
                         </td>
-                        <td className="px-3 py-3">
+                        <td className="px-3.5 py-3">
                           <MetricCell
                             valueText={g.minus_log10_p !== null ? g.minus_log10_p.toFixed(2) : '—'}
                             subText={g.p_value !== null ? `p=${formatPValue(g.p_value)}` : undefined}
@@ -679,35 +697,35 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                             thresholdPct={68}
                           />
                         </td>
-                        <td className="px-3 py-3">
+                        <td className="px-3.5 py-3">
                           <MetricCell
-                            valueText={g.r2_percent !== null && g.r2_percent !== undefined ? `${g.r2_percent.toFixed(1)}%` : '—'}
+                            valueText={
+                              g.r2_percent !== null && g.r2_percent !== undefined ? `${g.r2_percent.toFixed(1)}%` : '—'
+                            }
                             visual={pveVis}
                             thresholdPct={46}
                           />
                         </td>
-                        <td className="px-3 py-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <td className="px-3.5 py-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                           <a
                             href={`https://doi.org/${g.doi}`}
                             target="_blank"
                             rel="noreferrer"
                             title={g.crossref_title || g.reference || g.doi}
-                            className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--link)] hover:border-[var(--botanical)] hover:underline"
+                            className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--forest)] hover:border-[var(--botanical)] hover:underline dark:text-[#8fd9ac]"
                           >
                             <Link2 className="h-3 w-3" /> DOI ↗
                           </a>
-                          <div className="mt-1 flex items-center gap-1 text-[9.5px] font-medium text-[var(--oa-text)]">
-                            <ShieldCheck className="h-2.5 w-2.5" /> Crossref ✓
-                          </div>
+                          <div className="mt-0.5 text-[9.5px] text-[var(--text-muted)]">Crossref verified</div>
                         </td>
-                        <td className="px-3 py-3 text-right whitespace-nowrap">
+                        <td className="px-3.5 py-3 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               setActiveGwas(g);
                             }}
-                            className="rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--text-primary)] hover:border-[var(--forest)] cursor-pointer"
+                            className="rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[10.5px] font-medium text-[var(--text-primary)] hover:border-[var(--forest)] cursor-pointer"
                           >
                             Details
                           </button>
@@ -727,7 +745,6 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             )}
           </div>
 
-          {/* PAGINATION + VISUAL READING GUIDE */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <p>
               {activeRows.length === 0
@@ -762,19 +779,18 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             </div>
           </div>
 
-          {/* QUICK VISUAL LEGEND */}
           <div className="mt-3 grid gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3 text-[10.5px] sm:grid-cols-3">
             <div>
               <strong className="text-[var(--text-primary)]">LOD Strength (QTL):</strong>{' '}
-              <span className="text-[var(--text-secondary)]">tick marks LOD 3.0 · ≥5.0 Strong · ≥10 Very strong</span>
+              <span className="text-[var(--text-secondary)]">notch at LOD 3.0 · ≥5.0 Strong · ≥10 Very strong</span>
             </div>
             <div>
               <strong className="text-[var(--text-primary)]">PVE / R² Effect Size:</strong>{' '}
-              <span className="text-[var(--text-secondary)]">tick marks 10% · ≥20% Major · 5–9.9% Moderate</span>
+              <span className="text-[var(--text-secondary)]">notch at 10% · ≥20% Major · 5–9.9% Moderate</span>
             </div>
             <div>
               <strong className="text-[var(--text-primary)]">-log₁₀(p) (GWAS):</strong>{' '}
-              <span className="text-[var(--text-secondary)]">tick marks 7.3 (p≤5×10⁻⁸ genome-wide) · ≥5 Suggestive</span>
+              <span className="text-[var(--text-secondary)]">notch at 7.3 (p≤5×10⁻⁸ genome-wide) · ≥5 Suggestive</span>
             </div>
           </div>
         </div>
@@ -791,12 +807,15 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               Bar heights reflect true <em>Glycine max</em> Wm82.a4 chromosome lengths (Mb) from <em>SoybeanQTLdb v1.0</em>.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-full border border-[var(--border)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)] backdrop-blur-sm" style={{ backgroundColor: 'var(--stat-glass)' }}>
+          <div
+            className="flex items-center gap-3 rounded-full border border-[var(--border)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] backdrop-blur-sm"
+            style={{ backgroundColor: 'var(--stat-glass)' }}
+          >
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#2e7d4f]" /> QTL (2024–26)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2563a8]" /> GWAS (2024–26)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#3e6b73]" /> GWAS (2024–26)
             </span>
           </div>
         </div>
@@ -841,7 +860,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
                       g.position !== null ? (
                         <div
                           key={g.gwas_id}
-                          className="absolute inset-x-0 h-[3px] bg-[#2563a8]"
+                          className="absolute inset-x-0 h-[3px] bg-[#3e6b73]"
                           style={{ top: `${Math.min(95, (g.position / len) * 100)}%` }}
                         />
                       ) : null,
@@ -907,7 +926,7 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
         </div>
       </section>
 
-      {/* SPECIALIZED TOOLS HUB (LINKS TO SOYQTLDB — NO DUPLICATION) */}
+      {/* SPECIALIZED TOOLS HUB */}
       <section className="panel-card rounded-2xl p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -969,10 +988,8 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             </button>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-mono font-bold text-[var(--forest)]">{activeQtl.qtl_id}</span>
-              <YearPill year={activeQtl.year} />
-              <span className="rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--badge-text)]">
-                {activeQtl.trait_category}
-              </span>
+              <YearNote year={activeQtl.year} />
+              <span className="text-[11px] text-[var(--text-muted)]">· {activeQtl.trait_category}</span>
             </div>
             <h3 className="font-serif-heading mt-2 text-xl font-bold text-[var(--text-primary)]">
               {activeQtl.trait}
@@ -1010,8 +1027,8 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             </div>
 
             {activeQtl.crossref_title && (
-              <p className="mt-3 rounded-lg bg-[var(--oa-bg)] px-3 py-2 text-[11px] text-[var(--oa-text)]">
-                <strong>Crossref Verified ✓</strong> — Matched title: <em>{activeQtl.crossref_title}</em>
+              <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
+                <strong className="text-[var(--forest)]">Crossref Verified</strong> — Matched title: <em>{activeQtl.crossref_title}</em>
               </p>
             )}
 
@@ -1070,10 +1087,8 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             </button>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-mono font-bold text-[var(--forest)]">{activeGwas.gwas_id}</span>
-              <YearPill year={activeGwas.year} />
-              <span className="rounded-full bg-[var(--badge-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--badge-text)]">
-                {activeGwas.trait_category}
-              </span>
+              <YearNote year={activeGwas.year} />
+              <span className="text-[11px] text-[var(--text-muted)]">· {activeGwas.trait_category}</span>
             </div>
             <h3 className="font-serif-heading mt-2 text-xl font-bold text-[var(--text-primary)]">
               {activeGwas.trait}
@@ -1093,7 +1108,11 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
               <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3">
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">PVE / R² (%)</p>
                 <MetricCell
-                  valueText={activeGwas.r2_percent !== null && activeGwas.r2_percent !== undefined ? `${activeGwas.r2_percent.toFixed(1)}%` : '—'}
+                  valueText={
+                    activeGwas.r2_percent !== null && activeGwas.r2_percent !== undefined
+                      ? `${activeGwas.r2_percent.toFixed(1)}%`
+                      : '—'
+                  }
                   visual={interpretPve(activeGwas.r2_percent)}
                   thresholdPct={46}
                 />
@@ -1112,8 +1131,8 @@ export function QtlGwasSection({ qtls, gwasList, onDownloadCsv }: QtlGwasSection
             </div>
 
             {activeGwas.crossref_title && (
-              <p className="mt-3 rounded-lg bg-[var(--oa-bg)] px-3 py-2 text-[11px] text-[var(--oa-text)]">
-                <strong>Crossref Verified ✓</strong> — Matched title: <em>{activeGwas.crossref_title}</em>
+              <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
+                <strong className="text-[var(--forest)]">Crossref Verified</strong> — Matched title: <em>{activeGwas.crossref_title}</em>
               </p>
             )}
 

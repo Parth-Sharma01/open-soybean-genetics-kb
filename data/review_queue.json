@@ -1587,5 +1587,785 @@
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
       "checked_at": "2026-12-26"
     }
+  },
+  {
+    "id": "pmid:42902149",
+    "title": "Effects of short-term salt stress on photosynthetic characteristics, physiological metabolism, and ion homeostasis in soybean seedlings",
+    "authors": [
+      "Xinyu Zhou",
+      "Jiaqi Zhen",
+      "Xiyue Wang",
+      "Zhipeng Qu",
+      "Yuanqi Ma",
+      "Wei Zhao",
+      "Xinhe Wei",
+      "Shoukun Dong",
+      "Xiaomei Li"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-07-25",
+    "date_issue": "2026-07",
+    "journal": "BMC plant biology",
+    "doi": "10.1186/s12870-026-09567-7",
+    "pmid": "42902149",
+    "pmcid": "PMC13685182",
+    "abstract": "Salt stress is a major abiotic stress limiting soybean production, with the seedling stage being the most salt-sensitive period. Elucidating the growth, photosynthetic, and physiological response mechanisms of soybean seedlings to salt stress holds significant theoretical value for breeding salt-tolerant cultivars. In this study, we systematically investigated the effects of varying NaCl stress intensities (0-160 mmol⋅kg⁻¹) on plant growth, photosynthetic gas exchange, chlorophyll fluorescence, antioxidant physiology, and ion homeostasis using a salt-tolerant cultivar (Zhonglongdou 136, ZLD136) and a salt-sensitive cultivar (Henong 85, HN85). The results demonstrated that increasing salt concentrations significantly inhibited plant growth and photosynthetic carbon assimilation. However, ZLD136 exhibited superior phenotypic stability and photoprotective mechanisms, evidenced by a significant increase in non-photochemical quenching (NPQt). Salt stress triggered a substantial rise in malondialdehyde (MDA) content and relative electrical conductivity (REC); notably, ZLD136 effectively mitigated membrane lipid peroxidation by maintaining higher antioxidant enzyme (superoxide dismutase SOD, peroxidase POD, and catalase CAT) activities and accumulating more osmolytes, including proline (Pro) and soluble sugars (SS). Furthermore, the salt-tolerant cultivar more efficiently coordinated the mitochondrial respiratory electron transport chain (cytochrome c oxidase COX and alternative oxidase AOX pathways) to dissipate excess reducing power and maintain cellular energy homeostasis. ZLD136 also possessed a stronger capacity for ion regulation, significantly outperforming HN85 in maintaining higher leaf K⁺/Na⁺ and Ca²⁺/Na⁺ ratios. Salt tolerance in soybean seedlings involves a comprehensive synergistic network, and the salt tolerance advantage of ZLD136 primarily stems from its superior ability to maintain ion balance, highly efficient photoprotective mechanisms, and a robust antioxidant defense system. Comprehensive analysis revealed that with intensifying salt stress, the physiological responses of soybean gradually transitioned from relying on the antioxidant enzyme system to the synthesis of osmolytes. Moreover, maintaining ion homeostasis (particularly a high leaf K⁺/Na⁺ ratio) is the core prerequisite for alleviating physiological and metabolic disorders, safeguarding photosynthetic functions, and ensuring short-term plant growth.",
+    "topics": [
+      "Molecular Breeding",
+      "Disease Resistance",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Ion homeostasis",
+      "Photosynthetic characteristics",
+      "Physiological responses",
+      "Salt stress",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42902149",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42902149/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13685182/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42896371",
+    "title": "Foliar carbon dots improve drought tolerance in soybean through genotype-dependent hydraulic and metabolic pathways",
+    "authors": [
+      "Xinru Su",
+      "Hao Li",
+      "Yanqun Zhang",
+      "Yan Mo",
+      "Zilin Gao",
+      "Gaoshuai Cheng",
+      "Hengyuan Zhang",
+      "Xiaojuan Wang",
+      "Baozhong Zhang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-16",
+    "date_issue": "2026-10",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111868",
+    "pmid": "42896371",
+    "pmcid": null,
+    "abstract": "Although foliar application of carbon dots (CDs) has emerged as a promising strategy to alleviate drought, whether CDs act through hydraulic or biochemical pathways, and whether their effects are genotype-dependent, remains unclear. Here, we investigated the effects of foliar CDs application (50 mg L-1 CDs) at the podding and seed-filling stages on photosynthetic performance, hydraulic property, abscisic acid (ABA) and indole-3-acetic acid contents, oxidative stress, antioxidant defense, and osmotic adjustment substances in wild (Y15) and cultivated (Zhonghuang 13) soybeans under full (75%-95% field capacity, FC) and deficit (55%-65% FC) irrigation. The results showed that leaf net photosynthetic rate (An) and stomatal conductance (gs) were reduced by 10.6%-54.1% and 34.5%-75.9%, while intrinsic water use efficiency was increased by 31.5%-124.7% during the podding and seed-filling stages under deficit irrigation. Leaf hydraulic conductance (Kleaf) was decreased by 21.8% at the podding stage, and bulk modulus of elasticity (ε) was increased by 31.0% at the seed-filling stage under deficit irrigation. Wild soybean exhibited greater Kleaf and catalase activity, whereas cultivated soybean showed superior photosynthetic capacity and growth potential. Foliar CDs application primarily enhanced predawn leaf water potential by 27.9%, and ɛ by 49.6% at the seed-filling stage, and Kleaf by 35.4% at the podding stage, while concurrently down-regulating the stress-induced over-accumulation of CAT, proline, and soluble sugars (SS). Crucially, in wild soybean, CDs improved An by increasing Kleaf, which promoted stomatal opening and carbon assimilation. ABA played only a secondary role by negatively regulating Kleaf. In cultivated soybean, CDs promoted SS accumulation and then osmotic adjustment substances thereby enhancing gs and An, while ABA and hydraulic pathways were not significant. Collectively, these findings demonstrate that foliar CDs alleviate drought in soybean through genotype dependent mechanisms of hydraulic facilitation in wild soybean versus metabolic reprogramming in cultivated soybean. This study provides a physiological basis for the genotype-sensitive application of CDs as a drought-resilience strategy in soybean production.",
+    "topics": [
+      "Disease Resistance",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Antioxidant system",
+      "Carbon dots",
+      "Deficit irrigation",
+      "Leaf hydraulic conductance",
+      "Photosynthetic",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42896371",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42896371/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42947494",
+    "title": "Integrating environmental adaptation, breeding, and rhizobia bioinoculants for soybean expansion in Europe",
+    "authors": [
+      "Catherine N Jacott",
+      "Helen Wilkinson",
+      "María López-Beltrán",
+      "José L Rotundo",
+      "Jean-Malo Couzigou",
+      "Sofie Goormachtig",
+      "Pablo Del Cerro",
+      "Mariangela Hungria",
+      "Hamid Khazaei"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-28",
+    "date_issue": "2026-10",
+    "journal": "Journal of experimental botany",
+    "doi": "10.1093/jxb/erag539",
+    "pmid": "42947494",
+    "pmcid": null,
+    "abstract": "Europe's heavy dependence on imported protein is environmentally and strategically costly. Soybean (Glycine max) offers a great opportunity to close this gap. Soybean cultivation can reduce reliance on synthetic nitrogen (N) fertiliser through its symbiosis with N-fixing bacteria (rhizobia). Nevertheless, it remains a relatively new crop across much of Europe and establishing it in the continent's diverse environments raises challenges of climate adaptation, symbiotic N fixation, and crop management. We argue that these challenges must be addressed together rather than separately, because yield stability, N fixation, and environmental stress resilience emerge from the interactions between plant genotype, rhizobial strain, environment, and soil and crop management practices. Drawing on lessons from major soybean-producing regions, we review environmental adaptation through maturity-group selection and stress-resilience breeding, rhizobia inoculant design, and the management practices that shape symbiotic and crop performance. We further examine genetic, genomic, and computational resources that make these interactions predictable and optimisable and identify priorities for future research and practice.",
+    "topics": [
+      "Molecular Breeding",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Glycine max",
+      "Environmental adaptation",
+      "grain legumes",
+      "plant-microbe interactions",
+      "protein security",
+      "symbiotic nitrogen fixation",
+      "yield stability"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42947494",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42947494/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:42884898",
+    "title": "Long-Term Fertilisation Regimes, Crop Yield and Rhizosphere Microecology in a Wheat-Soybean Rotation System",
+    "authors": [
+      "Jingyang Li",
+      "Qiuju Wang",
+      "Xinyu Li",
+      "Zhuo Zhang",
+      "Yanxia Liu",
+      "Qingying Meng",
+      "Jiahe Zou",
+      "Xin Liu",
+      "Yifei Luo",
+      "Zhenhua Guo"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-10-04",
+    "date_issue": "2026-10",
+    "journal": "Plants (Basel, Switzerland)",
+    "doi": "10.3390/plants15193034",
+    "pmid": "42884898",
+    "pmcid": "PMC13667143",
+    "abstract": "Long-term fertilisation must sustain crop yield and rhizosphere microbial functions in wheat-soybean rotations, but interannual responses remain unclear. We examined 12 treatments in a long-term field experiment established in 1979 and continuing through 2025 in Heilongjiang, China; three within-plot soil composites per treatment represented the 2025 microbiome snapshot. Long-term wheat and soybean grain and straw yield, rhizosphere and non-rhizosphere metagenomes, bacterial diversity, functional gene profiles, taxonomic composition, yield-microbe correlations, and structural equation modelling were assessed. The displayed wheat grain yields differed among treatments, with the median approaching 2500 kg ha-1 under manure plus medium-rate mineral fertiliser. Soybean grain yield exceeded 2000 kg ha-1 under manure plus low- or medium-rate mineral fertiliser and was higher than under high-rate mineral fertiliser alone. Separate exploratory treatment-only PERMANOVAs returned R2 values of 0.7578 and 0.8227 for rhizosphere and non-rhizosphere functional profiles, respectively; the profiles were within-plot subsamples. Mesorhizobium, Lysobacter, Gemmatirosa, and Pseudolabrys were positively correlated with crop yield. Structural equation modelling linked available phosphorus to wheat yield and rhizosphere diversity and linked available potassium to soybean yield. These descriptive findings suggest crop-specific fertilisation patterns and possible associations of yield with soil nutrients and rhizosphere microbiota, indicating that productivity and microbial responses should inform long-term nutrient management.",
+    "topics": [
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "ground vegetation",
+      "long-term",
+      "molecular docking",
+      "root",
+      "scanning electron microscopy"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42884898",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42884898/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13667143/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41470739",
+    "title": "Genetic Diversity and Nodulation Potential of Bradyrhizobium Strains in Cowpea and Soybean",
+    "authors": [
+      "Camila Pereira de Moraes Carvalho",
+      "Alberto Fernandes Oliveira",
+      "Luc Felicianus Marie Rouws",
+      "Fernanda Dos Santos Dourado",
+      "Marcia Reed Rodrigues Coelho",
+      "Bruno José Rodrigues Alves",
+      "Jerri Édson Zilli"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-12-18",
+    "date_issue": "2025-12",
+    "journal": "Plants (Basel, Switzerland)",
+    "doi": "10.3390/plants14243857",
+    "pmid": "41470739",
+    "pmcid": "PMC12737117",
+    "abstract": "Bradyrhizobium is a genetically diverse genus that forms symbioses with numerous legumes, including major crops such as cowpea (Vigna unguiculata) and soybean (Glycine max). Understanding the genetic and symbiotic diversity of native strains is essential for improving inoculant technologies and enhancing biological nitrogen fixation in tropical agricultural systems. This study investigated Bradyrhizobium strains associated with these two legumes grown in adjacent tropical soils in Brazil to elucidate their genetic relationships, taxonomic placement, and host compatibility. A total of 34 Bradyrhizobium strains isolated from cowpea and soybean nodules were characterized using multilocus phylogenetic analyses (16S rRNA, gyrB, recA, and nodC). Selected strains underwent whole-genome sequencing for comparative analyses based on average nucleotide identity (ANI) and digital DNA-DNA hybridization (dDDH). Cross-inoculation assays were performed to evaluate nodulation capacity and symbiotic efficiency on both hosts. The strains displayed high genetic diversity, forming multiple phylogenetic clusters. Most grouped within the B. elkanii superclade, whereas several occupied divergent lineages, some potentially representing new taxa. Genome-based analyses supported these findings, showing intracluster ANI values above 95-96% and intercluster values below 94%. A distinct group of cowpea-derived strains exhibited high symbiotic efficiency but low genomic similarity to known type strains, suggesting the presence of a novel species with potential use in inoculants. In contrast, some soybean-derived strains were genetically identical to commercial inoculants, indicating persistence or re-isolation from previously inoculated soils. Notably, strain BR 13971, isolated from soybean, nodulated both hosts efficiently, demonstrating a broad host range and suggesting a unique symbiovar. Cross-inoculation assays showed that soybean-derived strains effectively nodulated cowpea, whereas cowpea-derived strains did not nodulate soybean, indicating asymmetrical host compatibility. Particularly for cowpea, strains BR 10926 and BR 10750 demonstrated higher symbiotic efficiency than the strains currently recommended for this crop. Overall, these findings enhance the understanding of Bradyrhizobium diversity in tropical soils and highlight promising native strains for future inoculant development.",
+    "topics": [
+      "Genetic Diversity",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Genomics and Bioinformatics"
+    ],
+    "keywords": [
+      "Glycine max",
+      "Vigna unguiculata",
+      "biological nitrogen fixation",
+      "rhizobium",
+      "tropical soil"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41470739",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41470739/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12737117/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Tangential or symbiont/pathogen focus in title: \"bradyrhizobium\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Tangential or symbiont/pathogen focus in title: \"bradyrhizobium\""
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41305496",
+    "title": "Comparative Analysis Reveals Host Species-Dependent Diversity Among 16 Virulent Bacteriophages Isolated Against Soybean Bradyrhizobium spp",
+    "authors": [
+      "Emily A Morgese",
+      "Barbra D Ferrell",
+      "Spencer C Toth",
+      "Shawn W Polson",
+      "K Eric Wommack",
+      "Jeffry J Fuhrmann"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-11-04",
+    "date_issue": "2025-11",
+    "journal": "Viruses",
+    "doi": "10.3390/v17111474",
+    "pmid": "41305496",
+    "pmcid": "PMC12656738",
+    "abstract": "Phages play a role in shaping ecosystems by controlling host abundance via cell lysis, driving host evolution via horizontal gene transfer, and promoting nutrient cycling. The genus Bradyrhizobium includes bacteria able to symbiotically nodulate the roots of soybean (Glycine max), providing the plant with a direct source of biologically fixed nitrogen. Optimizing this symbiosis can minimize the use of nitrogen fertilizers and make soybean production more sustainable. Phages targeting Bradyrhizobium may modify their hosts' genotype, alter phenotypic traits such as symbiotic effectiveness, and mediate competition among strains for nodulation sites. Sixteen phages were isolated against B. diazoefficiens strain USDA110 and B. elkanii strains USDA94 and USDA31. Comparative analyses revealed host species-dependent diversity in morphology, host range, and genome composition, leading to the identification of three previously undescribed phage species. Remarkably, all B. elkanii phages shared a siphophage morphology and formed a single species with >97% nucleotide identity, even when isolated from farms separated by up to ~70 km, suggesting genomic stability across geographic scales. In contrast, phages isolated against B. diazoefficiens had a podophage-like morphology, exhibited greater genetic diversity, and divided into two distinct species. Although no phages were recovered against the B. japonicum strains or native Delaware Bradyrhizobium isolates tested, some Delaware Bradyrhizobium isolates showed susceptibility in a host range assay. The phage genomes demonstrated features predicting phenotypes. The phage terminase genes predicted headful packaging which promotes generalized transduction. The B. elkanii phages all carried tmRNA genes capable of rescuing stalled ribosomes, and all but one of the phages isolated against the two host species carried DNA polymerase A indicating greater phage control of genome replication. State-of-the-art structural annotation of a hypothetical gene shared by the B. diazoefficiens phages, having a mean amino acid identity of ~25% and similarity of ~35%, predicted a putative tail fiber function. Together this work expands the limited knowledge available on soybean Bradyrhizobium phage ecology and genomics.",
+    "topics": [
+      "Genetic Diversity",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Bradyrhizobium",
+      "bacteriophages",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41305496",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41305496/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12656738/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Tangential or symbiont/pathogen focus in title: \"bradyrhizobium\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Tangential or symbiont/pathogen focus in title: \"bradyrhizobium\""
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41235927",
+    "title": "The application of Rhizobium subbaraonis TY15 increased soybean growth and disease resistance by modifying rhizosphere microbial communities",
+    "authors": [
+      "Minqing Huang",
+      "Muhammad Afzal",
+      "Qihua Liang",
+      "Yihang Chen",
+      "Junling Tian",
+      "Xiyu Tan",
+      "Zhiyuan Tan"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-11-14",
+    "date_issue": "2026-01",
+    "journal": "Microbiology spectrum",
+    "doi": "10.1128/spectrum.01155-25",
+    "pmid": "41235927",
+    "pmcid": "PMC12772353",
+    "abstract": "Microbial biofertilizers present a sustainable approach to enhancing agricultural productivity by reducing reliance on chemical inputs. A total of 193 bacterial strains were isolated from the soybean rhizosphere using culture-dependent methods and high-throughput sequencing. Genetic diversity analysis via IS-PCR fingerprinting identified 19 representative strains, followed by 16S rRNA sequencing that delineated Bacillus, Rhizobium, and Paenibacillus as dominant genera. We chose Rhizobium subbaraonis TY15 on the basis of its dominant position and plant growth-promoting rhizobacteria characteristics. Functional screening highlighted strains exhibiting phosphate and potassium solubilization, plant growth-promoting traits (e.g., auxin production and enzyme synthesis), and antagonistic activity against phytopathogens such as Fusarium oxysporum, Rhizoctonia solani, and Pseudomonas solanacearum. Notably, Rhizobium subbaraonis TY15 demonstrated dual benefits in promoting soybean growth and modulating rhizosphere microbial communities, significantly increasing the abundance of beneficial genera like Bacillus and Rhizobium. These findings underscore the potential of targeted microbial inoculants to improve crop resilience and nutrient efficiency, offering insights for developing sustainable biofertilizers through plant-microbe interaction optimization.IMPORTANCEPersistent challenges in soybean production demand sustainable solutions leveraging plant growth-promoting rhizobacteria. While biofertilizers enhance crop resilience, understanding how elite strains reconfigure rhizosphere microbiomes remains limited. Our study demonstrates that Rhizobium subbaraonis TY15 uniquely enriches beneficial genera (e.g., Bacillus and Rhizobium) while suppressing oligotrophic taxa, synergistically boosting nutrient mobilization and pathogen resistance-effects overlooked by conventional screening methods. By integrating culture-dependent isolation with high-throughput sequencing, we expose limitations of standard protocols in capturing strain-specific microbiome modulation. These insights establish a framework for precision microbial consortia design, advancing biofertilizer development to sustainably address global food security challenges.",
+    "topics": [
+      "Genetic Diversity",
+      "Disease Resistance"
+    ],
+    "keywords": [
+      "PGPRs",
+      "biocontrol",
+      "microbiome",
+      "rhizosphere",
+      "sustainable agriculture"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41235927",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41235927/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12772353/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Tangential or symbiont/pathogen focus in title: \"rhizobium\"",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Tangential or symbiont/pathogen focus in title: \"rhizobium\""
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41623451",
+    "title": "GmPLC8 enhances drought resistance in soybean by regulating stomatal closure",
+    "authors": [
+      "Di Wang",
+      "Mingyu Yang",
+      "Yuhan Liu",
+      "Xu Hu",
+      "Feiyu Hao",
+      "Daqian Sun",
+      "Nan Wang",
+      "Yuanyuan Dong",
+      "Weican Liu",
+      "Xiaowei Li",
+      "Fawei Wang"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-12-26",
+    "date_issue": "2026-02",
+    "journal": "iScience",
+    "doi": "10.1016/j.isci.2025.114546",
+    "pmid": "41623451",
+    "pmcid": "PMC12856282",
+    "abstract": "Soybean (Glycine max (L.) Merr.) is an economically important crop. Drought adversely affects nutrient acquisition and early vegetative development, thereby constraining the growth potential of soybean seedlings. Phospholipase C (PLC) participates in diverse biological processes, yet its function in soybeans has not been fully explored. In this study, we generated GmPLC8-overexpressing (OE) and GmPLC8-silenced soybean seedlings to investigate the function of GmPLC8. The results showed that GmPLC8-OE lines exhibited higher tolerance than wild-type seedlings, whereas GmPLC8-silenced seedlings were more sensitive. This was associated with reduced malondialdehyde (MDA) and hydrogen peroxide (H2O2) levels in GmPLC8-OE lines, and increased levels in GmPLC8-silenced seedlings. Further analysis revealed that drought caused smaller stomatal apertures and higher abscisic acid (ABA) content in GmPLC8-OE lines. Moreover, the transcription levels of ABA-related genes were upregulated in GmPLC8-OE lines. Taken together, these findings suggest that GmPLC8 enhances drought tolerance in soybean by regulating stomatal aperture.",
+    "topics": [
+      "Disease Resistance",
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Natural sciences",
+      "Plant biochemistry",
+      "Plant biology",
+      "Plant physiology"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41623451",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41623451/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12856282/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41573225",
+    "title": "Growth promotion and stress tolerance of soybean plants driven by seed treatment with synthetic bacterial community of soybean-associated beneficial bacteria",
+    "authors": [
+      "Rosalie B Calderon",
+      "Sandeep Gouli",
+      "Inderjit Barphagha",
+      "Jong Hyun Ham"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-01-07",
+    "date_issue": "2025",
+    "journal": "Frontiers in plant science",
+    "doi": "10.3389/fpls.2025.1729743",
+    "pmid": "41573225",
+    "pmcid": "PMC12819778",
+    "abstract": "Beneficial microbes provide a sustainable approach to improving crop production and reducing risks from intensive farming. Microbial consortia, complementary traits, often outperform single strains in promoting plant health. This study aimed to develop an effective biological strategy to enhance soybean growth and health using beneficial bacterial consortia. Bacteria were isolated from the root endosphere and rhizosphere of field-grown soybean plants and screened for traits such as nutrient solubilization, hormone production, and pathogen suppression. Seven synthetic bacterial communities (SBCs), each comprising 5 to 20 SABB strains, were constructed to evaluate their potential in promoting soybean growth and health. Impact of SBC seed treatments on the structure of soybean microbiota was also investigated. Two SBC sets, Set2 and Setm4, demonstrated superior performances in enhancing plant growth and resistance to the fungal pathogen Rhizoctonia solani when applied via seed treatment. Notably, seed treatment with Set2 or Setm4 also improved soybean resilience to abiotic stresses, including drought and waterlogging. Profiling of the root endosphere and rhizosphere microbiota revealed that SBC application through seed treatment significantly altered the composition of soybean-associated microbial community, including the enrichment of key symbiotic taxa, such as Bradyrhizobium elkanii, and increased microbial network complexity. The beneficial effects of SBC through seed treatment are closely related to microbiome restructuring in soybean roots. This study provides valuable insights into the development of innovative and sustainable crop management strategies, highlighting the potential of SBC-based seed treatments to enhance growth and stress resilience in soybeans and other major crops.",
+    "topics": [
+      "Disease Resistance",
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "enhanced disease resistance",
+      "enhanced drought tolerance",
+      "enhanced waterlogging tolerance",
+      "plant-microbiome interactions",
+      "seed treatment",
+      "soybean microbiome",
+      "synthetic community"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41573225",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41573225/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12819778/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41415669",
+    "title": "Effects of soybean intercropping density on photosynthetic characteristics and disease resistance in tobacco",
+    "authors": [
+      "Xianglu Liu",
+      "Yanxia Hu",
+      "Chengwei Yang",
+      "Juan Li",
+      "Chunzhi Lu",
+      "Nengfei Tian",
+      "Haiyang Zhou",
+      "Shuangzhen Jin",
+      "Jiaen Su",
+      "Dexun Wang",
+      "Changhui Xu",
+      "Yukai Huang",
+      "Ming Liu"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-12-03",
+    "date_issue": "2025",
+    "journal": "Frontiers in plant science",
+    "doi": "10.3389/fpls.2025.1724956",
+    "pmid": "41415669",
+    "pmcid": "PMC12709392",
+    "abstract": "Intercropping tobacco with soybean is a sustainable approach to improve resource use efficiency and crop resilience. However, the optimal soybean planting density for maximizing the physiological and protective benefits to tobacco remains unclear. A field experiment was conducted in Yunnan Province, China, including five treatments: tobacco monoculture and four tobacco-soybean intercropping densities. Photosynthetic parameters, carbon and nitrogen metabolism, defense-related physiology, and leaf chemical composition were measured across key growth stages. Intercropping density significantly affected photosynthetic and metabolic performance in both species. The medium density with four soybean holes achieved the best results, increasing the net photosynthetic rate of tobacco by 30.8% compared with monoculture during the vigorous growth stage. This treatment also enhanced PSII photochemical efficiency, with Fv/Fm and ΦPSII values both higher than other treatments, and chlorophyll a content increased by 32.9% compared with high-density intercropping. The activities of Rubisco and nitrate reductase rose by 18.8% and 49.2%, respectively. At the same time, this density reduced the incidence of tobacco black shank disease and increased salicylic acid and jasmonic acid contents by 38.9% and 33.7%. Peroxidase, superoxide dismutase, and phenylalanine ammonia-lyase activities were also elevated. Tobacco leaves under this treatment showed a balanced chemical composition with high sugar, high potassium, and low chlorine contents, resulting in superior flue-cured quality and the highest economic return. The four-hole soybean density optimized photosynthesis, nitrogen metabolism, and defense responses, improving tobacco quality and yield. These findings provide a physiological and agronomic basis for developing efficient and sustainable tobacco-soybean intercropping systems.",
+    "topics": [
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "carbon and nitrogen metabolism",
+      "disease resistance",
+      "flue-cured tobacco quality",
+      "intercropping density",
+      "photosynthetic efficiency",
+      "tobacco–soybean intercropping"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41415669",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41415669/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12709392/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41363449",
+    "title": "Microbial dispersal from surrounding vegetation influences phyllosphere microbiome assembly of corn and soybean",
+    "authors": [
+      "Kyle M Meyer",
+      "Steven E Lindow"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-12-09",
+    "date_issue": "2026-01",
+    "journal": "mBio",
+    "doi": "10.1128/mbio.03335-25",
+    "pmid": "41363449",
+    "pmcid": "PMC12802260",
+    "abstract": "Non-crop plants surrounding agricultural fields provide numerous ecological services to crops but have rarely been considered a source of microorganisms during the early stages of crop growth. In this study, we test whether crops in close proximity to surrounding woodland habitat fragments develop a denser microbiome that more closely resembles the microbiome composition of the surrounding vegetation than plants farther away. We sampled epiphytic bacteria from corn and soybean plants weekly for 4 (corn) and 3 (soybean) weeks during early development using a spatially explicit design, and on the final time point, we sampled additional cohorts of younger leaves. To contextualize the source strength of the surrounding vegetation, we also sampled soil at each sampling location. Both crop species exhibited a microbiome density gradient and a decay of microbiome similarity to the surrounding vegetation over a distance of 100 m from the vegetation at many time points. Phyllosphere microbiome similarity to the soil tended to increase into the field interior. The strength of host microbiome filtering also depended on the proximity to the surrounding vegetation, with intermediate to most distant locations exhibiting the highest values of host filtering. Last, the microbiomes of younger leaves tended to more closely resemble those of the older surrounding conspecific leaves than the soil or surrounding woodland vegetation. Overall, our study demonstrates that dispersal of bacteria from nearby leaves can shape the abundance and composition of developing crop phyllosphere microbiomes and highlights the diminishing role that soil plays when plant sources are closer or more abundant.IMPORTANCEA central concern in microbial ecology is understanding the sources of microbial colonists and how proximity to such sources impacts community assembly. This area of research is especially important for plants during early stages of development, where the arrival of leaf-specialized bacteria plays an influential role in priming plant immunity and consequently promoting disease resistance. In this study, we test the effect of dispersal from surrounding vegetation on the phyllosphere assembly of corn and soybean using a time series over the early stages of growth. Our work demonstrates that at these early developmental stages, non-crop vegetation surrounding croplands acts as a meaningful source of phyllosphere microorganisms. We further show that the influence of soil on the phyllosphere depends on host proximity to surrounding vegetation and that microbiomes of young leaves emerging on more mature plants tend to be more influenced by older surrounding crop leaves than soil or non-crop leaves.",
+    "topics": [
+      "Disease Resistance",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "agroecosystems",
+      "distance-decay",
+      "microbial dispersal",
+      "microbial ecology",
+      "phyllosphere",
+      "plant microbiome"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41363449",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41363449/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12802260/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
+  },
+  {
+    "id": "pmid:41225812",
+    "title": "Effectiveness of Soil, Foliar, and Seed Selenium Applications in Modulating Physio-Biochemical, and Yield Responses to Drought Stress in Vegetable Soybean (Glycine max L. Merrill)",
+    "authors": [
+      "Masego Sekhurwane",
+      "Brigitta Tóth",
+      "Makoena Joyce Moloi"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-10-24",
+    "date_issue": "2025-10",
+    "journal": "Plants (Basel, Switzerland)",
+    "doi": "10.3390/plants14213261",
+    "pmid": "41225812",
+    "pmcid": "PMC12609595",
+    "abstract": "Drought stress severely affects the physio-biochemical processes and yield of nutritious crops like vegetable soybean (Glycine max L. Merrill), threatening global food security and emphasising the need for effective strategies to improve drought tolerance. This study, conducted under controlled conditions in a greenhouse, investigates the effects of three selenium application methods (seed priming, foliar spray, and soil application) on photosynthesis efficiency, relative water content (RWC), hydrogen peroxide (H2O2), antioxidative responses, and yield traits of two vegetable soybean cultivars, UVE14 (drought-tolerant) and UVE17 (drought-susceptible), under drought stress. Among the three Se application methods, soil application was the most effective in improving drought tolerance and yield performance in both cultivars. In UVE17 (drought-susceptible), soil application significantly increased the number of seeds per plant (SPP) and the number of pods per plant (PPP), while in UVE14 (drought-tolerant) SPP increased. Selenium foliar spray and seed priming treatments did not increase yield in drought-stressed UVE14, suggesting that they are unlikely to further enhance tolerance in drought-tolerant cultivars. For UVE17 under drought conditions, selenium soil application improved key physio-biochemical indicators of drought tolerance, including photosynthesis efficiency (total performance of photosystems I and II, total chlorophyll content, and stomatal conductance), water retention (RWC), and carotenoid content. These improved physio-biochemical responses directly impacted yield outcomes. Notably, RWC and total chlorophyll content at the pod-filling stage in drought-stressed UVE17 were positively correlated with an increase in PPP under selenium soil application. Selenium soil application stands out as the most effective method for enhancing drought tolerance in vegetable soybean, presenting a promising and practical solution for enhanced crop production under climate change.",
+    "topics": [
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "antioxidants",
+      "drought stress",
+      "photosynthesis",
+      "selenium",
+      "vegetable-type soybeans",
+      "yield"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41225812",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41225812/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12609595/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal",
+      "retrieved_at": "2026-12-26T16:39:14Z",
+      "notes": [
+        "Missing explicit soybean genetics/genomics/QTL/GWAS/breeding signal"
+      ]
+    },
+    "genes": [],
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-26"
+    }
   }
 ]

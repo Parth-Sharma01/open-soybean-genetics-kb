@@ -239,5 +239,186 @@
     "verification_status": "REJECTED",
     "reason": "Insect pest study (soybean pod borer Leguminivora glycinivorella), not soybean genetics.",
     "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:42517969",
+    "title": "Hyperspectral phenotyping and GWAS identify novel QTLs for soybean photosynthetic rate",
+    "authors": [
+      "Li Wang",
+      "Ning Fu",
+      "Jinyu Zhang",
+      "Ao Shen",
+      "Yuanmeng Yu",
+      "Yanhong Wang",
+      "Xiaoli Guan",
+      "Dan Zhang",
+      "Fang Huang",
+      "Xiaoyong Yang",
+      "Deyue Yu",
+      "Zhongwen Huang",
+      "Yuming Yang"
+    ],
+    "year": 2026,
+    "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+    "doi": "10.1007/s00122-026-05325-3",
+    "pmid": "42517969",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42517969/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"hyperspectral\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:41567400",
+    "title": "Seed yield and nutrition in slow-wilting soybean breeding lines as influenced by irrigated and non-irrigated conditions in the Midsouth USA",
+    "authors": [
+      "Nacer Bellaloui",
+      "James R Smith",
+      "Alemu Mengistu",
+      "Hamed K Abbas"
+    ],
+    "year": 2025,
+    "journal": "Frontiers in plant science",
+    "doi": "10.3389/fpls.2025.1662965",
+    "pmid": "41567400",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41567400/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"nutrition\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39718652",
+    "title": "Description of Cohnella rhizoplanae sp. nov., isolated from the root surface of soybean (Glycine max)",
+    "authors": [
+      "Peter Kämpfer",
+      "Stefanie P Glaeser",
+      "John A McInroy",
+      "Hans-Jürgen Busse",
+      "Dominique Clermont",
+      "Alexis Criscuolo"
+    ],
+    "year": 2024,
+    "journal": "Antonie van Leeuwenhoek",
+    "doi": "10.1007/s10482-024-02051-y",
+    "pmid": "39718652",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39718652/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"sp\\. nov\\.\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39460509",
+    "title": "Sympatric diversity pattern driven by the secondary contact of two deeply divergent lineages of the soybean pod borer Leguminivora glycinivorella",
+    "authors": [
+      "Mingsheng Yang",
+      "Ying Wang",
+      "Peng Dai",
+      "Dandan Feng",
+      "Alice C Hughes",
+      "Houhun Li",
+      "Aibing Zhang"
+    ],
+    "year": 2025,
+    "journal": "Integrative zoology",
+    "doi": "10.1111/1749-4877.12917",
+    "pmid": "39460509",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39460509/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"pod borer\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39692991",
+    "title": "Biodiesel Production from Soybean Oil Using a Free-Enzyme and Whole-Cell Dual Lipase System as a Biocatalyst",
+    "authors": [
+      "Dunchi Xiao",
+      "Xun Li",
+      "Yu Zhang",
+      "Fei Wang"
+    ],
+    "year": 2025,
+    "journal": "Applied biochemistry and biotechnology",
+    "doi": "10.1007/s12010-024-05115-x",
+    "pmid": "39692991",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39692991/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"biodiesel\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39591814",
+    "title": "Early addition of enzyme-treated soybean in the diet improves amino acid absorption and protein digestibility by promoting digestive enzyme activity in broilers",
+    "authors": [
+      "C L Ma",
+      "Z C Yin",
+      "X Y Zhang",
+      "C X Zhang",
+      "W Y Zhang",
+      "Y X Li",
+      "X J Yang"
+    ],
+    "year": 2024,
+    "journal": "Animal : an international journal of animal bioscience",
+    "doi": "10.1016/j.animal.2024.101364",
+    "pmid": "39591814",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39591814/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"broiler\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39481721",
+    "title": "High-level secretory expression and characterization of an acid protease in Komagataella phaffii and its application in soybean meal protein degradation",
+    "authors": [
+      "Yibin Xue",
+      "Qiaojuan Yan",
+      "Xueting Tian",
+      "Dong Han",
+      "Zhengqiang Jiang"
+    ],
+    "year": 2024,
+    "journal": "International journal of biological macromolecules",
+    "doi": "10.1016/j.ijbiomac.2024.137011",
+    "pmid": "39481721",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39481721/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"meal\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:39254853",
+    "title": "Redesigning soybean with improved oil and meal traits",
+    "authors": [
+      "Jeonghwa Kim",
+      "Andrew Scaboo",
+      "Katy Martin Rainey",
+      "Felix B Fritschi",
+      "Kristin Bilyeu"
+    ],
+    "year": 2024,
+    "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+    "doi": "10.1007/s00122-024-04732-8",
+    "pmid": "39254853",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39254853/",
+    "verification_status": "REJECTED",
+    "reason": "Off-target topic in title: \"meal\"",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "pmid:42980387",
+    "title": "Genome-Wide Analysis of the Carboxyl/Choline Esterase (CCE) Gene Family and Functional Validation of AgBe10 in Abamectin Detoxification in the Soybean Aphid, Aphis glycines",
+    "authors": [
+      "Naichen Guan",
+      "Fujie Dang",
+      "Shaolong Qiu",
+      "Jixing Xia"
+    ],
+    "year": 2026,
+    "journal": "Journal of agricultural and food chemistry",
+    "doi": "10.1021/acs.jafc.6c06526",
+    "pmid": "42980387",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42980387/",
+    "verification_status": "REJECTED",
+    "reason": "Insect pest study (soybean aphid Aphis glycines detoxification gene AgBe10), not soybean genetics.",
+    "checked_at": "2026-12-26"
   }
 ]
