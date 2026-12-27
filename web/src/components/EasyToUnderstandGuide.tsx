@@ -325,10 +325,10 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
               />
               {(
                 [
-                  { id: 'flowers', label: 'Flowers', pos: 'top-[14%] left-[52%]' },
-                  { id: 'leaves', label: 'Leaves', pos: 'top-[25%] left-[30%]' },
-                  { id: 'pods', label: 'Pods', pos: 'top-[45%] left-[58%]' },
-                  { id: 'roots', label: 'Roots', pos: 'top-[78%] left-[50%]' },
+                  { id: 'flowers', label: 'Flowers', pos: 'top-[24%] left-[54%]' },
+                  { id: 'leaves', label: 'Leaves', pos: 'top-[20%] left-[31%]' },
+                  { id: 'pods', label: 'Pods', pos: 'top-[42%] left-[44%]' },
+                  { id: 'roots', label: 'Roots', pos: 'top-[74%] left-[51%]' },
                 ] as const
               ).map((spot) => {
                 const active = selectedPart === spot.id;
