@@ -1130,7 +1130,7 @@ export function App() {
                                   )}
                                   <a
                                     href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
-                                      `"${stripHtml(paper.title)}"`,
+                                      stripHtml(paper.title),
                                     )}`}
                                     target="_blank"
                                     rel="noreferrer"
@@ -1664,7 +1664,7 @@ export function App() {
                 )}
                 <a
                   href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
-                    `"${stripHtml(activePaper.title)}"`,
+                    stripHtml(activePaper.title),
                   )}`}
                   target="_blank"
                   rel="noreferrer"
