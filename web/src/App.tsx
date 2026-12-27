@@ -1130,12 +1130,12 @@ export function App() {
                                   )}
                                   <a
                                     href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
-                                      paper.doi || stripHtml(paper.title),
+                                      `"${stripHtml(paper.title)}"`,
                                     )}`}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="inline-flex w-fit items-center gap-1 text-[10px] font-medium text-[var(--text-secondary)] hover:text-[var(--forest)] hover:underline"
-                                    title="Cross-check this paper on Google Scholar"
+                                    title="Cross-check this paper title on Google Scholar"
                                   >
                                     Google Scholar ↗
                                   </a>
@@ -1664,7 +1664,7 @@ export function App() {
                 )}
                 <a
                   href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
-                    activePaper.doi || stripHtml(activePaper.title),
+                    `"${stripHtml(activePaper.title)}"`,
                   )}`}
                   target="_blank"
                   rel="noreferrer"
