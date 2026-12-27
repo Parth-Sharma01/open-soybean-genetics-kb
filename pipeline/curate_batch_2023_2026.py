@@ -9,9 +9,7 @@ from datetime import datetime, timezone
 from difflib import SequenceMatcher
 
 QUERIES = [
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("CRISPR" OR "Cas9" OR "pangenome" OR "pan-genome" OR "genome editing") AND 2023:2026[DP]',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("seed protein" OR "oil content" OR "flowering" OR "nodulation" OR "nitrogen fixation") AND ("gene" OR "QTL" OR "GWAS") AND 2023:2026[DP]',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("drought" OR "salinity" OR "salt stress" OR "mosaic virus" OR "cyst nematode" OR "Phytophthora") AND ("gene" OR "QTL" OR "GWAS") AND 2023:2026[DP]',
+    '("Glycine max"[Title]) AND ("genetics" OR "genomics" OR "breeding" OR "sequencing") AND 2024:2026[DP]',
 ]
 
 TOPIC_RULES = [
@@ -65,7 +63,7 @@ def main() -> None:
 
     candidate_pmids: list[str] = []
     for q in QUERIES:
-        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 80, "sort": "pub date", "retmode": "json"})
+        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 150, "sort": "pub date", "retmode": "json"})
         with urllib.request.urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{params}", timeout=15) as r:
             ids = json.loads(r.read())["esearchresult"]["idlist"]
             for pid in ids:
@@ -75,7 +73,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = 90
+    target_new = max(0, 1000 - len(recs))
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
