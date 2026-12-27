@@ -316,40 +316,12 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Click a plant part to see which traits and research themes study it.
           </p>
-          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[170px_1fr]">
-            <svg viewBox="0 0 170 190" className="mx-auto h-44 w-44" aria-label="Soybean plant anatomy diagram">
-              <rect x="4" y="4" width="162" height="182" rx="12" fill="var(--surface-muted)" stroke="var(--border)" />
-              <line x1="16" y1="132" x2="154" y2="132" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
-              {/* Main stem */}
-              <path d="M85 132V36" stroke="var(--forest)" strokeWidth="3" strokeLinecap="round" />
-              {/* Roots & nodules (clickable) */}
-              <g onClick={() => setSelectedPart('roots')} className="cursor-pointer">
-                <path d="M85 132c-8 16-20 26-30 34M85 132c4 18 14 28 28 36M85 132v40" stroke={selectedPart === 'roots' ? '#9A6B2F' : '#6E5A3E'} strokeWidth="2.2" fill="none" strokeLinecap="round" />
-                <circle cx="72" cy="150" r="3.5" fill={selectedPart === 'roots' ? '#9A6B2F' : 'var(--botanical)'} />
-                <circle cx="96" cy="154" r="3.5" fill={selectedPart === 'roots' ? '#9A6B2F' : 'var(--botanical)'} />
-                <text x="85" y="180" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Roots</text>
-              </g>
-              {/* Leaves (clickable) */}
-              <g onClick={() => setSelectedPart('leaves')} className="cursor-pointer">
-                <path d="M85 68c-22-14-38-6-34 8 12 4 24 0 34-8Z" fill={selectedPart === 'leaves' ? 'var(--forest)' : 'var(--botanical)'} />
-                <path d="M85 54c22-14 38-6 34 8-12 4-24 0-34-8Z" fill={selectedPart === 'leaves' ? 'var(--forest)' : 'var(--botanical)'} />
-                <text x="44" y="54" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Leaves</text>
-              </g>
-              {/* Flowers (clickable) */}
-              <g onClick={() => setSelectedPart('flowers')} className="cursor-pointer">
-                <circle cx="85" cy="34" r="8" fill={selectedPart === 'flowers' ? '#9A6B2F' : 'var(--badge-bg)'} stroke="var(--forest)" strokeWidth="1.6" />
-                <circle cx="85" cy="34" r="3" fill="var(--forest)" />
-                <text x="100" y="37" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Flowers</text>
-              </g>
-              {/* Pods & Seeds (clickable) */}
-              <g onClick={() => setSelectedPart('pods')} className="cursor-pointer">
-                <rect x="92" y="84" width="30" height="12" rx="6" fill={selectedPart === 'pods' ? '#9A6B2F' : 'var(--botanical)'} stroke="var(--forest)" strokeWidth="1.3" />
-                <circle cx="100" cy="90" r="2.5" fill="#FAF9F4" />
-                <circle cx="107" cy="90" r="2.5" fill="#FAF9F4" />
-                <circle cx="114" cy="90" r="2.5" fill="#FAF9F4" />
-                <text x="108" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Pods &amp; Seeds</text>
-              </g>
-            </svg>
+          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[190px_1fr]">
+            <img
+              src="/images/soybean_anatomy_guide.jpg"
+              alt="Detailed botanical illustration of Glycine max soybean plant anatomy showing leaves, flowers, pods, seeds, and root nodules"
+              className="mx-auto h-48 w-48 rounded-xl border border-[var(--border)] object-cover shadow-sm"
+            />
 
             <div className="space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
@@ -440,7 +412,12 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
             3. How a Soybean Genetics Study Works
           </h4>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <img
+            src="/images/soybean_genetics_workflow.jpg"
+            alt="Four-stage soybean genetics workflow from field plant to DNA mapping, CRISPR gene editing, and improved pods"
+            className="mt-2.5 h-32 w-full rounded-lg border border-[var(--border)] object-cover"
+          />
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
               { step: '1. Observe', desc: 'Measure yield, stress, or seed trait in field' },
               { step: '2. Scan DNA', desc: 'Find chromosome regions via QTL or GWAS' },
