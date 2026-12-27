@@ -316,19 +316,19 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Click a plant part to see which traits and research themes study it.
           </p>
-          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[200px_1fr]">
-            <div className="relative mx-auto h-52 w-48 overflow-hidden rounded-xl border border-[var(--border)] shadow-sm">
+          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[220px_1fr]">
+            <div className="relative mx-auto aspect-square w-full max-w-[220px] overflow-hidden rounded-xl border border-[var(--border)] bg-[#FAF9F4] shadow-sm">
               <img
                 src="/images/soybean_anatomy_guide.jpg"
                 alt="Detailed botanical illustration of Glycine max soybean plant anatomy showing leaves, flowers, pods, seeds, and root nodules"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
               {(
                 [
-                  { id: 'flowers', label: 'Flowers', pos: 'top-[24%] left-[54%]' },
-                  { id: 'leaves', label: 'Leaves', pos: 'top-[20%] left-[31%]' },
-                  { id: 'pods', label: 'Pods', pos: 'top-[42%] left-[44%]' },
-                  { id: 'roots', label: 'Roots', pos: 'top-[74%] left-[51%]' },
+                  { id: 'flowers', label: 'Flowers', pos: 'top-[27%] left-[52%]' },
+                  { id: 'leaves', label: 'Leaves', pos: 'top-[24%] left-[68%]' },
+                  { id: 'pods', label: 'Pods', pos: 'top-[55%] left-[44%]' },
+                  { id: 'roots', label: 'Roots', pos: 'top-[77%] left-[51%]' },
                 ] as const
               ).map((spot) => {
                 const active = selectedPart === spot.id;
@@ -451,7 +451,7 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           <img
             src="/images/soybean_genetics_workflow.jpg"
             alt="Four-stage soybean genetics workflow from field plant to DNA mapping, CRISPR gene editing, and improved pods"
-            className="mt-2.5 h-32 w-full rounded-lg border border-[var(--border)] object-cover"
+            className="mt-2.5 h-auto w-full rounded-lg border border-[var(--border)] bg-[#FAF9F4] object-contain"
           />
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
