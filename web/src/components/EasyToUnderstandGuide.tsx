@@ -253,12 +253,47 @@ const PLANT_PARTS = [
   },
 ] as const;
 
+const GLOSSARY_TERMS = [
+  {
+    term: 'QTL (Quantitative Trait Locus)',
+    meaning: 'A stretch of DNA on a chromosome linked to a trait like seed weight or yield.',
+    example: 'Example: Mapping a region on chromosome Gm01 that increases pod number.',
+  },
+  {
+    term: 'GWAS',
+    meaning: 'Scanning hundreds of soybean varieties at once to find DNA markers linked to a trait.',
+    example: 'Example: Finding SNPs associated with drought tolerance across 300 cultivars.',
+  },
+  {
+    term: 'SNP',
+    meaning: 'A single-letter DNA difference (e.g., A vs. G) between two soybean plants.',
+    example: 'Example: A SNP inside a gene that changes seed oil composition.',
+  },
+  {
+    term: 'CRISPR-Cas9',
+    meaning: 'A precise molecular tool that edits a specific gene to test or improve a trait.',
+    example: 'Example: Editing GmFAD2 to produce healthier oleic acid levels in soybean oil.',
+  },
+  {
+    term: 'Pangenome',
+    meaning: 'The complete set of genes across many wild and cultivated soybeans, not just one reference.',
+    example: 'Example: Discovering stress-tolerance genes missing from Williams 82.',
+  },
+  {
+    term: 'Candidate Gene',
+    meaning: 'A specific gene inside a QTL or GWAS region suspected of controlling the trait.',
+    example: 'Example: Rhg1 for Soybean Cyst Nematode resistance.',
+  },
+] as const;
+
 export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
   themeCounts,
   onSelectTheme,
 }) => {
   const [selectedPart, setSelectedPart] = useState<(typeof PLANT_PARTS)[number]['id']>('pods');
+  const [selectedTerm, setSelectedTerm] = useState<string>(GLOSSARY_TERMS[0].term);
   const activePart = PLANT_PARTS.find((p) => p.id === selectedPart) || PLANT_PARTS[2];
+  const activeTerm = GLOSSARY_TERMS.find((g) => g.term === selectedTerm) || GLOSSARY_TERMS[0];
   const maxThemeCount = Math.max(1, ...CARDS.map((c) => themeCounts[c.id] ?? 0));
 
   return (
@@ -523,6 +558,81 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
             </div>
           );
         })}
+      </div>
+
+      {/* 5. KEY TERMS MADE SIMPLE + 6. HOW TO READ A PAPER IN 60 SECONDS */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+            5. Key Terms Made Simple
+          </h4>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+            Click any term to see a plain-English explanation and soybean example.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {GLOSSARY_TERMS.map((g) => (
+              <button
+                key={g.term}
+                type="button"
+                onClick={() => setSelectedTerm(g.term)}
+                className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                  selectedTerm === g.term
+                    ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                    : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-primary)]'
+                }`}
+              >
+                {g.term}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+            <div className="text-xs font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+              {activeTerm.term}
+            </div>
+            <p className="mt-1 text-xs text-[var(--text-primary)]">{activeTerm.meaning}</p>
+            <p className="mt-1 text-[11px] italic text-[var(--text-secondary)]">
+              {activeTerm.example}
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+            6. How to Read a Paper in 60 Seconds
+          </h4>
+          <div className="mt-3 space-y-2.5">
+            {[
+              {
+                num: 'Step 1',
+                title: 'Check the Title & Theme',
+                desc: 'Identify the trait or stress (e.g., drought, seed protein, SCN resistance).',
+              },
+              {
+                num: 'Step 2',
+                title: 'Spot the Method',
+                desc: 'Look for QTL mapping, GWAS, RNA-seq, or CRISPR-Cas9 in the abstract.',
+              },
+              {
+                num: 'Step 3',
+                title: 'Verify & Explore',
+                desc: 'Use the DOI, PubMed, or Detected Gene pills to trace the original data.',
+              },
+            ].map((s) => (
+              <div
+                key={s.num}
+                className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2.5"
+              >
+                <span className="shrink-0 rounded-md bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+                  {s.num}
+                </span>
+                <div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">{s.title}</div>
+                  <p className="text-[11px] text-[var(--text-secondary)]">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
