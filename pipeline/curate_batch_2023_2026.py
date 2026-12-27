@@ -9,11 +9,12 @@ from datetime import datetime, timezone
 from difflib import SequenceMatcher
 
 QUERIES = [
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2026"[DP]) AND ("hormone" OR "auxin" OR "abscisic" OR "jasmonate" OR "gibberellin" OR "ethylene")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2025"[DP]) AND ("metabolome" OR "proteome" OR "methylation" OR "epigenetic" OR "microRNA")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2024"[DP]) AND ("metabolome" OR "proteome" OR "methylation" OR "epigenetic" OR "microRNA")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP]) AND ("metabolome" OR "proteome" OR "methylation" OR "epigenetic" OR "microRNA")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("phosphorus" OR "nitrogen" OR "iron" OR "potassium" OR "zinc" OR "aluminum")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2026"[DP]) AND ("soybean" OR "Glycine") AND ("protein" OR "oil" OR "yield" OR "root" OR "leaf" OR "gene")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2025"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2024"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("promoter" OR "kinase" OR "transporter" OR "enzyme" OR "family")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("seed" OR "pod" OR "flower" OR "stem" OR "leaf") AND ("regulation" OR "analysis")',
 ]
 
 TOPIC_RULES = [
@@ -67,7 +68,7 @@ def main() -> None:
 
     candidate_pmids: list[str] = []
     for q in QUERIES:
-        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 150, "sort": "pub date", "retmode": "json"})
+        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 180, "sort": "pub date", "retmode": "json"})
         with urllib.request.urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{params}", timeout=15) as r:
             ids = json.loads(r.read())["esearchresult"]["idlist"]
             for pid in ids:
@@ -77,7 +78,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = max(0, 1300 - len(recs))
+    target_new = max(0, 1500 - len(recs))
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
