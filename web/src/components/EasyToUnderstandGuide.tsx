@@ -150,6 +150,80 @@ const CARDS: GuideCard[] = [
       </svg>
     ),
   },
+  {
+    id: 'seed_quality',
+    title: 'Seed Quality & Composition',
+    subtitle: 'Protein, Oil, Isoflavones & Vitamins',
+    problem:
+      'Soybean seeds are a major global source of plant protein and oil, but boosting protein often reduces oil content—scientists study how to balance both.',
+    steps: ['Measure seed nutrients', 'Find metabolic genes', 'Improve nutrition'],
+    illustration: (
+      <svg viewBox="0 0 180 96" className="h-24 w-full" aria-hidden="true">
+        <rect x="4" y="6" width="172" height="84" rx="10" fill="var(--surface-muted)" stroke="var(--border)" />
+        <ellipse cx="62" cy="48" rx="22" ry="15" fill="var(--badge-bg)" stroke="var(--forest)" strokeWidth="1.8" />
+        <ellipse cx="62" cy="48" rx="11" ry="7" fill="var(--botanical)" opacity="0.75" />
+        <rect x="102" y="28" width="52" height="10" rx="5" fill="var(--forest)" opacity="0.85" />
+        <rect x="102" y="44" width="40" height="10" rx="5" fill="var(--botanical)" />
+        <rect x="102" y="60" width="30" height="10" rx="5" fill="#9A6B2F" />
+      </svg>
+    ),
+  },
+  {
+    id: 'yield_architecture',
+    title: 'Yield & Plant Architecture',
+    subtitle: 'Pods, Seed Weight & Nitrogen Fixation',
+    problem:
+      'Plant height, branching, pod number, and root nitrogen fixation directly determine how much grain each soybean plant produces.',
+    steps: ['Measure plant traits', 'Map growth regulators', 'Optimize plant form'],
+    illustration: (
+      <svg viewBox="0 0 180 96" className="h-24 w-full" aria-hidden="true">
+        <rect x="4" y="6" width="172" height="84" rx="10" fill="var(--surface-muted)" stroke="var(--border)" />
+        <path d="M90 74V22" stroke="var(--forest)" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M90 54L64 38M90 44L116 30" stroke="var(--forest)" strokeWidth="1.8" strokeLinecap="round" />
+        <ellipse cx="62" cy="36" rx="8" ry="4" fill="var(--botanical)" />
+        <ellipse cx="118" cy="28" rx="8" ry="4" fill="var(--botanical)" />
+        <circle cx="84" cy="76" r="3" fill="#9A6B2F" />
+        <circle cx="96" cy="78" r="3" fill="#9A6B2F" />
+      </svg>
+    ),
+  },
+  {
+    id: 'flowering_maturity',
+    title: 'Flowering & Maturity',
+    subtitle: 'Photoperiod & Regional Adaptation',
+    problem:
+      'Soybean is sensitive to day length; varieties bred for one latitude may flower too early or too late in another region.',
+    steps: ['Track day-length response', 'Identify E/FT genes', 'Adapt to new regions'],
+    illustration: (
+      <svg viewBox="0 0 180 96" className="h-24 w-full" aria-hidden="true">
+        <rect x="4" y="6" width="172" height="84" rx="10" fill="var(--surface-muted)" stroke="var(--border)" />
+        <circle cx="52" cy="48" r="16" fill="none" stroke="#9A6B2F" strokeWidth="1.8" />
+        <path d="M52 26v5M52 65v5M30 48h5M69 48h5" stroke="#9A6B2F" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M84 48h26" stroke="var(--forest)" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M104 42l6 6-6 6" fill="none" stroke="var(--forest)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="132" cy="48" r="12" fill="var(--badge-bg)" stroke="var(--forest)" strokeWidth="1.6" />
+        <circle cx="132" cy="48" r="5" fill="var(--botanical)" />
+      </svg>
+    ),
+  },
+  {
+    id: 'genomic_selection',
+    title: 'Genomic Selection & AI',
+    subtitle: 'Predictive Breeding & Multi-Omics',
+    problem:
+      'Testing thousands of crosses in the field takes years; predictive models use DNA markers to select top-performing lines earlier.',
+    steps: ['Collect DNA + trait data', 'Train prediction model', 'Select elite lines'],
+    illustration: (
+      <svg viewBox="0 0 180 96" className="h-24 w-full" aria-hidden="true">
+        <rect x="4" y="6" width="172" height="84" rx="10" fill="var(--surface-muted)" stroke="var(--border)" />
+        <circle cx="42" cy="34" r="6" fill="var(--botanical)" />
+        <circle cx="42" cy="62" r="6" fill="var(--botanical)" />
+        <circle cx="90" cy="48" r="7" fill="var(--forest)" />
+        <circle cx="138" cy="48" r="8" fill="#9A6B2F" />
+        <path d="M48 34L83 46M48 62L83 50M97 48H130" stroke="var(--forest)" strokeWidth="1.6" />
+      </svg>
+    ),
+  },
 ];
 
 export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({

@@ -59,7 +59,11 @@ type ResearchThemeKey =
   | 'biotic'
   | 'validated_genes'
   | 'qtl'
-  | 'gwas';
+  | 'gwas'
+  | 'seed_quality'
+  | 'yield_architecture'
+  | 'flowering_maturity'
+  | 'genomic_selection';
 
 const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp | null }[] = [
   { key: 'all', label: 'All Verified', pattern: null },
@@ -92,6 +96,26 @@ const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp |
     key: 'gwas',
     label: 'GWAS',
     pattern: /\b(gwas|genome-wide association|association mapping|association study|manhattan)\b/i,
+  },
+  {
+    key: 'seed_quality',
+    label: 'Seed Quality & Composition',
+    pattern: /\b(protein|oil content|fatty acid|isoflavone|saponin|vitamin e|tocopherol|phytic acid|sucrose|amino acid|seed quality|seed composition)\b/i,
+  },
+  {
+    key: 'yield_architecture',
+    label: 'Yield & Architecture',
+    pattern: /\b(seed weight|100-seed|pod number|plant height|branching|leaf shape|nodulation|nitrogen fixation|symbiotic|root architecture|grain yield|seed yield)\b/i,
+  },
+  {
+    key: 'flowering_maturity',
+    label: 'Flowering & Maturity',
+    pattern: /\b(flowering|photoperiod|maturity|gmft2a|gmft5a|circadian|early maturity|heading date)\b/i,
+  },
+  {
+    key: 'genomic_selection',
+    label: 'Genomic Selection & AI',
+    pattern: /\b(genomic selection|genomic prediction|machine learning|deep learning|marker-assisted selection|\bmas\b|breeding value|multi-omics|ai-ready)\b/i,
   },
 ];
 
@@ -487,6 +511,10 @@ export function App() {
       validated_genes: 0,
       qtl: 0,
       gwas: 0,
+      seed_quality: 0,
+      yield_architecture: 0,
+      flowering_maturity: 0,
+      genomic_selection: 0,
     };
     for (const p of papers) {
       for (const th of RESEARCH_THEMES) {
