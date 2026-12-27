@@ -36,6 +36,7 @@ import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
 import { HomeSection } from './components/HomeSection';
 import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
+import { EasyToUnderstandGuide } from './components/EasyToUnderstandGuide';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
@@ -109,7 +110,7 @@ const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffector
 const PAPERS_PER_PAGE = 6;
 
 type ActiveView = 'home' | 'literature' | 'soyqtldb' | 'methodology' | 'about';
-type LitTab = 'verified' | 'pending' | 'rejected';
+type LitTab = 'verified' | 'pending' | 'rejected' | 'easy_guide';
 
 function SoybeanLeafLogo() {
   return (
@@ -262,7 +263,8 @@ function readInitialParams(): {
         ? v
         : 'home';
     const t = sp.get('tab');
-    const litTab: LitTab = t === 'pending' || t === 'rejected' || t === 'verified' ? t : 'verified';
+    const litTab: LitTab =
+      t === 'pending' || t === 'rejected' || t === 'easy_guide' || t === 'verified' ? t : 'verified';
     const th = sp.get('theme') as ResearchThemeKey | null;
     const validTheme = RESEARCH_THEMES.some((x) => x.key === th) ? (th as ResearchThemeKey) : 'all';
     return {
@@ -721,8 +723,32 @@ export function App() {
                     <XCircle className="h-3.5 w-3.5" />
                     Rejected Audit Log ({rejectedPapers.length})
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setLitTab('easy_guide')}
+                    className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
+                      litTab === 'easy_guide'
+                        ? 'border-[var(--botanical)] bg-[var(--botanical)] text-white'
+                        : 'border-[var(--border)] bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]'
+                    }`}
+                  >
+                    Easy to Understand
+                  </button>
                 </div>
               </div>
+
+              {/* TAB: EASY TO UNDERSTAND VISUAL GUIDE */}
+              {litTab === 'easy_guide' && (
+                <div className="px-5 pt-5 pb-5 sm:px-7">
+                  <EasyToUnderstandGuide
+                    themeCounts={themeCounts}
+                    onSelectTheme={(themeId) => {
+                      setSelectedTheme(themeId as ResearchThemeKey);
+                      setLitTab('verified');
+                    }}
+                  />
+                </div>
+              )}
 
               {/* TAB 1: VERIFIED ARCHIVE */}
               {litTab === 'verified' && (
