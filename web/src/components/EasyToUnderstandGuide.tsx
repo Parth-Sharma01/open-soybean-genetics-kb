@@ -475,45 +475,87 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
-              4. Soybean&apos;s 20 Chromosomes (2n = 40)
-            </h4>
-            <div className="flex items-center gap-3 text-[10px] font-semibold text-[var(--text-secondary)]">
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[var(--botanical)]" /> QTL Region
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#9A6B2F]" /> GWAS SNP
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[var(--forest)]" /> Gene
-              </span>
+        <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+                4. Soybean&apos;s 20 Chromosomes (2n = 40)
+              </h4>
+              <div className="flex items-center gap-3 text-[10px] font-semibold text-[var(--text-secondary)]">
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[var(--botanical)]" /> QTL Region
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[#9A6B2F]" /> GWAS SNP
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[var(--forest)]" /> Gene
+                </span>
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-10 gap-1.5">
+              {Array.from({ length: 20 }, (_, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                return (
+                  <div key={num} className="flex flex-col items-center gap-1">
+                    <div className="relative h-9 w-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]">
+                      <div
+                        className="absolute inset-x-0 rounded-full bg-[var(--botanical)] opacity-75"
+                        style={{ top: `${18 + ((i * 13) % 35)}%`, height: '24%' }}
+                      />
+                      <div
+                        className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#9A6B2F]"
+                        style={{ top: `${30 + ((i * 19) % 45)}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-[9px] text-[var(--text-secondary)]">
+                      {num}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3">
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2.5">
+                <div className="text-[11px] font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+                  Why 2n = 40 Chromosomes?
+                </div>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  Cultivated soybean (<span className="italic">Glycine max</span>) carries 20 chromosome pairs (Gm01–Gm20, ~1.1 Gb genome) shaped by ancient genome duplications—meaning many traits have backup gene copies across chromosomes.
+                </p>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-3">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2">
+                  <div className="text-[11px] font-bold text-[var(--botanical)]">QTL Region</div>
+                  <p className="mt-0.5 text-[10px] leading-snug text-[var(--text-secondary)]">
+                    Wide chromosome band linked to a trait in biparental crosses.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2">
+                  <div className="text-[11px] font-bold text-[#9A6B2F]">GWAS SNP</div>
+                  <p className="mt-0.5 text-[10px] leading-snug text-[var(--text-secondary)]">
+                    Single-letter DNA marker pinpointed across diverse varieties.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2">
+                  <div className="text-[11px] font-bold text-[var(--forest)] dark:text-[#9de0b5]">Candidate Gene</div>
+                  <p className="mt-0.5 text-[10px] leading-snug text-[var(--text-secondary)]">
+                    Specific <span className="font-mono">Glyma</span> gene inside a locus tested for function.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-10 gap-1.5">
-            {Array.from({ length: 20 }, (_, i) => {
-              const num = String(i + 1).padStart(2, '0');
-              return (
-                <div key={num} className="flex flex-col items-center gap-1">
-                  <div className="relative h-9 w-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]">
-                    <div
-                      className="absolute inset-x-0 rounded-full bg-[var(--botanical)] opacity-75"
-                      style={{ top: `${18 + ((i * 13) % 35)}%`, height: '24%' }}
-                    />
-                    <div
-                      className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#9A6B2F]"
-                      style={{ top: `${30 + ((i * 19) % 45)}%` }}
-                    />
-                  </div>
-                  <span className="font-mono text-[9px] text-[var(--text-secondary)]">
-                    {num}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+
+          <a
+            href="https://lohanilab.github.io/soyQTLdb/map"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--badge-bg)] px-3 py-2 text-xs font-semibold text-[var(--forest)] transition hover:border-[var(--botanical)] dark:text-[#9de0b5]"
+          >
+            Explore Mapped Loci on SoybeanQTLdb Chromosome Map ↗
+          </a>
         </div>
       </div>
 
