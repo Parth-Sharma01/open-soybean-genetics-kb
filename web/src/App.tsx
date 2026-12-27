@@ -35,6 +35,7 @@ import reviewQueueData from './data/review_queue.json';
 import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
 import { HomeSection } from './components/HomeSection';
+import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
@@ -107,7 +108,7 @@ const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffector
 
 const PAPERS_PER_PAGE = 6;
 
-type ActiveView = 'home' | 'literature' | 'methodology' | 'about';
+type ActiveView = 'home' | 'literature' | 'soyqtldb' | 'methodology' | 'about';
 type LitTab = 'verified' | 'pending' | 'rejected';
 
 function SoybeanLeafLogo() {
@@ -257,7 +258,7 @@ function readInitialParams(): {
     const sp = new URLSearchParams(window.location.search);
     const v = sp.get('view');
     const view: ActiveView =
-      v === 'literature' || v === 'methodology' || v === 'about' || v === 'home'
+      v === 'literature' || v === 'soyqtldb' || v === 'methodology' || v === 'about' || v === 'home'
         ? v
         : 'home';
     const t = sp.get('tab');
@@ -591,6 +592,12 @@ export function App() {
                   onClick={() => setActiveNav('literature')}
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   label={`Literature (${papers.length})`}
+                />
+                <NavButton
+                  active={activeNav === 'soyqtldb'}
+                  onClick={() => setActiveNav('soyqtldb')}
+                  icon={<GitBranch className="h-3.5 w-3.5" />}
+                  label="QTL & GWAS (soyQTLdb)"
                 />
                 <NavButton
                   active={activeNav === 'methodology'}
@@ -1444,6 +1451,9 @@ export function App() {
               )}
             </section>
           )}
+
+          {/* LAB QTL & GWAS GATEWAY (LINKS TO SOYQTLDB — NO DUPLICATE QTL DATA) */}
+          {activeNav === 'soyqtldb' && <SoyQtlDbPortalSection />}
 
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
           {activeNav === 'methodology' && (
