@@ -2,26 +2,24 @@ import { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  BarChart2,
   BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Dna,
   ExternalLink,
-  GitBranch,
   Link2,
   ShieldCheck,
 } from 'lucide-react';
 import type { LiteraturePaper } from '../types';
 
+const LOHANILAB_URL = 'https://lohanilab.com';
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 
 interface HomeSectionProps {
   papers: LiteraturePaper[];
   pendingCount: number;
   onOpenLiterature: (topic?: string, litTab?: 'verified' | 'pending' | 'rejected') => void;
-  onOpenSoyQtlDb: () => void;
   onOpenMethodology: () => void;
   onOpenAbout: () => void;
   onReadPaper: (paper: LiteraturePaper) => void;
@@ -29,36 +27,36 @@ interface HomeSectionProps {
 
 const EDU_ITEMS = [
   {
-    id: 'qtl',
-    title: 'What is QTL Mapping?',
+    id: 'sequencing',
+    title: 'Sequencing & Pangenomes',
     summary:
-      'QTL mapping links measurable variation in quantitative traits (such as seed protein, oil, or disease resistance) to chromosome intervals in a segregating cross.',
+      'Reference assemblies (Wm82, ZH13, T2T) and pangenomes map structural variants and core vs. dispensable soybean genes.',
     detail:
-      'Researchers genotype molecular markers across progeny lines (e.g., RIL, F2:3, or NAM populations) and compute LOD scores and phenotypic variance explained (R²).',
+      'Whole-genome resequencing across wild and cultivated accessions reveals domestication sweeps and presence-absence variation.',
+  },
+  {
+    id: 'validated',
+    title: 'Validated Genes & CRISPR',
+    summary:
+      'Functional studies confirm causal soybean genes via CRISPR/Cas9 knockouts, overexpression, or genetic complementation.',
+    detail:
+      'Unlike mapped intervals that contain dozens of candidates, functionally validated genes establish direct biological causality.',
+  },
+  {
+    id: 'qtl',
+    title: 'QTL Mapping',
+    summary:
+      'Links variation in traits (protein, oil, stress, yield) to chromosome intervals in segregating biparental crosses.',
+    detail:
+      'Researchers score molecular markers across progeny lines (e.g., RIL or F2:3) using LOD scores and variance explained (R²).',
   },
   {
     id: 'gwas',
-    title: 'What is GWAS?',
+    title: 'GWAS',
     summary:
-      'Genome-Wide Association Studies scan diverse soybean germplasm panels to detect statistical links between SNPs and observable traits.',
+      'Genome-Wide Association Studies scan diverse germplasm panels to detect statistical links between SNPs and traits.',
     detail:
-      'Historical recombination in diverse panels provides finer resolution than biparental crosses. Results are commonly summarized with -log₁₀(p) values, minor allele frequency (MAF), and LD blocks.',
-  },
-  {
-    id: 'snps',
-    title: 'What are SNPs?',
-    summary:
-      'Single Nucleotide Polymorphisms (SNPs) are single-base differences (A, T, C, or G) at defined coordinates along a chromosome.',
-    detail:
-      'Because coordinate systems can shift across assemblies (e.g., Wm82.a1, Wm82.a2, Wm82.a4, ZH13), always check the reported genome build before comparing positions.',
-  },
-  {
-    id: 'genes',
-    title: 'What are Candidate Genes?',
-    summary:
-      'Candidate genes lie within a QTL interval or near a significant GWAS SNP and are prioritized based on annotation or expression evidence.',
-    detail:
-      'Proximity alone does not prove causality. Validating a candidate gene requires functional experiments, expression support, or independent genetic evidence.',
+      'Historical recombination in diverse panels provides finer resolution than biparental crosses, summarized with -log₁₀(p) values.',
   },
 ];
 
@@ -84,7 +82,6 @@ export function HomeSection({
   papers,
   pendingCount,
   onOpenLiterature,
-  onOpenSoyQtlDb,
   onOpenMethodology,
   onOpenAbout,
   onReadPaper,
@@ -123,42 +120,30 @@ export function HomeSection({
     return lo === hi ? String(lo) : `${lo}–${hi}`;
   }, [papers]);
 
-  const newForSoyQtlDbCount = useMemo(
-    () => papers.filter((p) => p.soyqtldb_match && !p.soyqtldb_match.indexed).length,
-    [papers],
-  );
   const oaVerifiedCount = useMemo(
     () => papers.filter((p) => p.open_access_verified).length,
+    [papers],
+  );
+  const newForSoyQtlDbCount = useMemo(
+    () => papers.filter((p) => p.soyqtldb_match && !p.soyqtldb_match.indexed).length,
     [papers],
   );
 
   return (
     <div className="space-y-5">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION — LITERATURE KNOWLEDGE BASE */}
       <section className="panel-card botanical-bg overflow-hidden rounded-2xl px-6 py-8 sm:px-9 sm:py-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <em>Glycine max</em> · Independently Verified Literature Archive
+              <em>Glycine max</em> · Open Literature Knowledge Base
             </p>
             <h2 className="font-serif-heading mt-2.5 text-3xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-[2.65rem]">
               Open Soybean Genetics Knowledge Base
             </h2>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              Discover and verify published research on <em>Glycine max</em> molecular biology, population genetics, QTL mapping, and GWAS — cross-checked against NCBI PubMed and Crossref with zero fabricated records.
-            </p>
-            <p className="mt-2 max-w-xl text-xs font-medium text-[var(--text-muted)]">
-              Coordinated with Lohani Lab&apos;s live{' '}
-              <a
-                href={SOYQTLDB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-[var(--forest)]"
-              >
-                SoybeanQTLdb v1.0
-              </a>{' '}
-              (16,661 curated QTL &amp; GWAS loci on Wm82.a4).
+              A curated, searchable archive of <em>Glycine max</em> sequencing resources, abiotic &amp; biotic stress studies, validated genes, CRISPR editing, QTL mapping, and GWAS — verified against NCBI PubMed and Crossref.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
@@ -168,15 +153,7 @@ export function HomeSection({
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--forest)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--forest-hover)] cursor-pointer"
               >
                 <BookOpen className="h-4 w-4" />
-                Browse Verified Literature ({papers.length})
-              </button>
-              <button
-                type="button"
-                onClick={onOpenSoyQtlDb}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] cursor-pointer"
-              >
-                <GitBranch className="h-4 w-4 text-[var(--botanical)]" />
-                QTL &amp; GWAS Integration (soyQTLdb)
+                Browse Literature ({papers.length})
               </button>
               <button
                 type="button"
@@ -184,7 +161,7 @@ export function HomeSection({
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] cursor-pointer"
               >
                 <ShieldCheck className="h-4 w-4 text-[var(--botanical)]" />
-                Verification Methodology
+                Curation Methodology
               </button>
             </div>
           </div>
@@ -200,21 +177,12 @@ export function HomeSection({
                     PubMed + Crossref Verified
                   </p>
                   <p className="text-xs font-semibold text-[var(--text-primary)]">
-                    Current Coverage ({yearsPresent})
+                    Literature Coverage ({yearsPresent})
                   </p>
                 </div>
                 <svg width="112" height="36" viewBox="0 0 112 36" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 18 C16 4, 28 32, 40 18 C52 4, 64 32, 76 18"
-                    stroke="#17452B"
-                    strokeWidth="1.6"
-                  />
-                  <path
-                    d="M4 18 C16 32, 28 4, 40 18 C52 32, 64 4, 76 18"
-                    stroke="#2E7D4F"
-                    strokeWidth="1.6"
-                    strokeDasharray="3 2"
-                  />
+                  <path d="M4 18 C16 4, 28 32, 40 18 C52 4, 64 32, 76 18" stroke="#17452B" strokeWidth="1.6" />
+                  <path d="M4 18 C16 32, 28 4, 40 18 C52 32, 64 4, 76 18" stroke="#2E7D4F" strokeWidth="1.6" strokeDasharray="3 2" />
                   <line x1="82" y1="18" x2="90" y2="18" stroke="#617767" strokeWidth="1" />
                   <rect x="93" y="4" width="6" height="28" rx="3" fill="#dceadd" stroke="#17452B" strokeWidth="1" />
                   <rect x="93" y="10" width="6" height="6" fill="#2E7D4F" />
@@ -235,7 +203,7 @@ export function HomeSection({
                 </div>
                 <div className="px-2 py-2 text-center">
                   <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{newForSoyQtlDbCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">New vs soyQTLdb</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">New Studies</div>
                 </div>
                 <button
                   type="button"
@@ -248,142 +216,14 @@ export function HomeSection({
                 </button>
               </div>
               <p className="mt-2.5 text-[10px] text-[var(--text-muted)]">
-                Literature archive cross-matched against{' '}
-                <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="underline">
-                  SoybeanQTLdb v1.0
-                </a>{' '}
-                (16,661 QTL &amp; GWAS loci). <strong>{newForSoyQtlDbCount}</strong> verified papers are not yet indexed there.
+                Organized by research theme with direct PubMed, DOI, and Google Scholar cross-validation links.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. EXPLORE THE KNOWLEDGE BASE */}
-      <section className="panel-card rounded-2xl p-6 sm:p-7">
-        <div className="mb-5">
-          <h2 className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">
-            Explore the Knowledge Base
-          </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Two coordinated scientific components — verified literature here, linked with the lab&apos;s live QTL &amp; GWAS database.
-          </p>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-12">
-          {/* Primary Component: Literature Archive */}
-          <div className="flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 lg:col-span-6">
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--badge-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--badge-text)]">
-                  <CheckCircle2 className="h-3 w-3" />
-                  Part 1 · Primary Archive
-                </span>
-                <span className="font-serif-heading text-lg font-bold text-[var(--forest)]">
-                  {papers.length} verified
-                </span>
-              </div>
-
-              <div className="mt-4 flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--badge-bg)] text-[var(--forest)]">
-                  <BookOpen className="h-5 w-5" />
-                </div>
-                <h3 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-                  Soybean Literature Archive
-                </h3>
-              </div>
-
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Every public entry is retrieved from NCBI PubMed XML, cross-checked against Crossref DOI metadata (title similarity ≥ 0.72), screened for soybean genetics relevance, and mapped to controlled vocabulary topics.
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {popularTopics.slice(0, 5).map(([topic]) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    onClick={() => onOpenLiterature(topic)}
-                    className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)] hover:border-[var(--botanical)] cursor-pointer"
-                  >
-                    {topic}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onOpenLiterature()}
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--forest)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
-            >
-              Browse Verified Literature
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {/* Part 2: Coordinated SoybeanQTLdb */}
-          <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-6">
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
-                  Part 2 · Linked Lab Resource
-                </span>
-                <span className="text-xs font-semibold text-[var(--botanical)]">Wm82.a4 unified</span>
-              </div>
-
-              <div className="mt-4 flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--badge-bg)] text-[var(--forest)]">
-                  <BarChart2 className="h-5 w-5" />
-                </div>
-                <h3 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-                  SoybeanQTLdb v1.0 (QTL &amp; GWAS)
-                </h3>
-              </div>
-
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Lohani Lab&apos;s live, actively maintained soybean locus database hosts <strong>7,674 QTL</strong> and <strong>8,987 GWAS</strong> records, <strong>457 meta-QTL</strong>, <strong>269 cloned genes</strong>, and <strong>1,888 linked papers</strong> on <em>Wm82.a4</em>. Rather than duplicating QTL data here, this platform links directly to SoybeanQTLdb.
-              </p>
-
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-2">
-                  <div className="font-bold text-[var(--forest)]">7,674</div>
-                  <div className="text-[var(--text-muted)]">QTL</div>
-                </div>
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-2">
-                  <div className="font-bold text-[var(--forest)]">8,987</div>
-                  <div className="text-[var(--text-muted)]">GWAS</div>
-                </div>
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-2">
-                  <div className="font-bold text-[var(--forest)]">1,888</div>
-                  <div className="text-[var(--text-muted)]">Studies</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <a
-                href={SOYQTLDB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--forest)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)]"
-              >
-                Open SoybeanQTLdb
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={onOpenSoyQtlDb}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--panel-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
-              >
-                Integration Details
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. RECENTLY VERIFIED RESEARCH */}
+      {/* 2. RECENTLY VERIFIED RESEARCH */}
       <section className="panel-card rounded-2xl p-6 sm:p-7">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -391,7 +231,7 @@ export function HomeSection({
               Recently Verified Research
             </h2>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Latest <em>Glycine max</em> publications sorted by online publication date (distinguishing online vs. issue year).
+              Latest <em>Glycine max</em> publications sorted by online publication date.
             </p>
           </div>
           <button
@@ -410,7 +250,7 @@ export function HomeSection({
               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1 rounded bg-[var(--oa-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
                   <CheckCircle2 className="h-2.5 w-2.5" />
-                  VERIFIED
+                  Verified
                 </span>
                 <span className="rounded bg-[var(--surface-soft)] px-2 py-0.5 font-semibold text-[var(--text-primary)]">
                   {formatPubYear(p)}
@@ -473,7 +313,7 @@ export function HomeSection({
         </div>
       </section>
 
-      {/* 4. CURATION PIPELINE + 5. CONTROLLED TOPICS */}
+      {/* 3. CURATION PIPELINE + 4. CONTROLLED TOPICS */}
       <div className="grid gap-5 lg:grid-cols-12">
         <section className="panel-card rounded-2xl p-6 lg:col-span-6">
           <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
@@ -485,10 +325,10 @@ export function HomeSection({
 
           <div className="mt-5 flex flex-col items-stretch gap-2">
             {[
-              { title: 'Multi-Source Discovery', sub: 'NCBI PubMed E-utilities + Europe PMC REST API (dynamic year window)' },
+              { title: 'Multi-Source Discovery', sub: 'NCBI PubMed XML + SoyBase datasource DOIs + Google Scholar cross-checks' },
               { title: 'Independent DOI Cross-Check', sub: 'Crossref metadata & title-similarity matching (Jaccard ≥ 0.72)' },
-              { title: 'Relevance & Controlled Vocabulary', sub: 'Filters non-soybean, dietary, animal-feed & editorial artifacts' },
-              { title: 'Human Review Gate → Public Archive', sub: 'New candidates stay in data/review_queue.json until reviewed & approved' },
+              { title: 'Research Theme Organization', sub: 'Grouped into Sequencing & Genomes, Abiotic/Biotic Stress, Validated Genes, QTL & GWAS' },
+              { title: 'Human Review Gate → Public Archive', sub: 'Borderline candidates stay in Pending Review until approved' },
             ].map((step, i, arr) => (
               <div key={step.title}>
                 <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
@@ -515,7 +355,7 @@ export function HomeSection({
             Controlled Research Topics
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            All {papers.length} verified papers are mapped to one or more controlled categories. Click any topic to filter the archive.
+            All {papers.length} verified papers are mapped to controlled categories. Click any topic to filter the archive.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {popularTopics.map(([topic, count]) => (
@@ -533,14 +373,14 @@ export function HomeSection({
         </section>
       </div>
 
-      {/* 6. UNDERSTANDING SOYBEAN GENETICS */}
+      {/* 5. UNDERSTANDING SOYBEAN GENETICS */}
       <section className="panel-card rounded-2xl p-6">
         <div className="mb-4">
           <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-            Understanding Soybean Genetics
+            Understanding Soybean Genetics Literature
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Concise explanations of core concepts referenced across soybean genetics literature.
+            Concise explanations of the major research categories in this knowledge base.
           </p>
         </div>
 
@@ -575,7 +415,7 @@ export function HomeSection({
         </div>
       </section>
 
-      {/* 7. ABOUT STRIP */}
+      {/* 6. ABOUT + SUBTLE LOHANI LAB RESOURCES */}
       <section className="panel-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
@@ -589,7 +429,7 @@ export function HomeSection({
                 About This Knowledge Base
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)]">
-                An open academic resource curated from PubMed, Europe PMC, and Crossref under a strict zero-hallucination policy. Developed by <strong>Parth Sharma</strong> (Project Intern / Developer) under the academic guidance of <strong>Dr. Neeta Lohani</strong>, Thapar Institute of Engineering &amp; Technology.
+                An open academic literature resource curated from PubMed, Crossref, and SoyBase under a strict zero-hallucination policy. Developed by <strong>Parth Sharma</strong> under the academic guidance of <strong>Dr. Neeta Lohani</strong>, Thapar Institute of Engineering &amp; Technology.
               </p>
             </div>
           </div>
@@ -600,6 +440,20 @@ export function HomeSection({
           >
             View About &amp; Credits →
           </button>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--text-muted)]">
+          <span>
+            For other resources from <strong>Lohani Lab</strong> (QTL/GWAS, Differential Expression &amp; Variant databases), see:
+          </span>
+          <div className="flex flex-wrap items-center gap-3 font-medium">
+            <a href={LOHANILAB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--forest)] hover:underline">
+              Lohani Lab Hub <ExternalLink className="h-3 w-3" />
+            </a>
+            <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--forest)] hover:underline">
+              SoybeanQTLdb v1.0 <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </section>
     </div>

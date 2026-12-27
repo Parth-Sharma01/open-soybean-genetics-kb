@@ -35,7 +35,6 @@ import reviewQueueData from './data/review_queue.json';
 import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
 import { HomeSection } from './components/HomeSection';
-import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
@@ -54,55 +53,43 @@ const auditSummary = auditSummaryData as AuditSummary;
 type ResearchThemeKey =
   | 'all'
   | 'sequencing'
+  | 'abiotic'
+  | 'biotic'
   | 'validated_genes'
-  | 'crispr'
-  | 'qtl_gwas'
-  | 'popgen'
-  | 'stress_disease'
-  | 'seed_yield'
-  | 'transcriptomics';
+  | 'qtl'
+  | 'gwas';
 
 const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp | null }[] = [
   { key: 'all', label: 'All Verified', pattern: null },
   {
     key: 'sequencing',
-    label: 'Sequencing Resources & Pangenomes',
-    pattern: /\b(pangenome|pan-genome|reference genome|genome assembly|t2t|telomere-to-telomere|whole[- ]genome re[- ]?sequencing|\bwgr\b|structural variation|genome sequencing|williams 82|soybase)\b/i,
+    label: 'Sequencing & Genomes',
+    pattern: /\b(pangenome|pan-genome|reference genome|genome assembly|t2t|telomere-to-telomere|whole[- ]genome re[- ]?sequencing|\bwgr\b|structural variation|genome sequencing|williams 82|soybase|transcriptom|rna-seq|single-cell)\b/i,
+  },
+  {
+    key: 'abiotic',
+    label: 'Abiotic Stress',
+    pattern: /\b(drought|salt|salin|alkal|flood|waterlog|cold|chilling|heat|iron deficiency|cadmium|aluminum|heavy metal|abiotic stress|oxidative stress|osmotic)\b/i,
+  },
+  {
+    key: 'biotic',
+    label: 'Biotic Stress',
+    pattern: /\b(nematode|scn|heterodera|rhg1|rhg4|smv|mosaic virus|phytophthora|rust|fusarium|sclerotinia|rot|blight|anthracnose|biotic stress|pathogen|disease resistance|aphid resistance|defense|defence)\b/i,
   },
   {
     key: 'validated_genes',
-    label: 'Validated & Cloned Genes',
-    pattern: /\b(cloned gene|map-based cloning|positional cloning|functional validation|functionally validated|functional characterization|complementation|knockout|mutant|rhg1|rhg4|gmft2a|gmsweet39|powr1|fad2)\b/i,
+    label: 'Validated Genes & CRISPR',
+    pattern: /\b(cloned gene|map-based cloning|positional cloning|functional validation|functionally validated|functional characterization|complementation|knockout|crispr|cas9|cas12|genome editing|gene editing|overexpression|mutant)\b/i,
   },
   {
-    key: 'crispr',
-    label: 'CRISPR & Gene Editing',
-    pattern: /\b(crispr|cas9|cas12|gene editing|genome editing|base editing|prime editing|knockout|targeted mutagenesis)\b/i,
+    key: 'qtl',
+    label: 'QTL Mapping',
+    pattern: /\b(qtl|quantitative trait loc|linkage map|fine[- ]mapping|meta-qtl|bsa-seq)\b/i,
   },
   {
-    key: 'qtl_gwas',
-    label: 'QTL & GWAS',
-    pattern: /\b(qtl|quantitative trait loc|gwas|genome-wide association|bsa-seq|fine[- ]mapping|meta-qtl|linkage map|association mapping)\b/i,
-  },
-  {
-    key: 'popgen',
-    label: 'Population Genetics & Diversity',
-    pattern: /\b(population genetic|genetic diversity|domestication|selective sweep|landrace|germplasm|haplotype|introgression|phylogenom|evolutionary)\b/i,
-  },
-  {
-    key: 'stress_disease',
-    label: 'Stress & Disease Resistance',
-    pattern: /\b(drought|salt|salin|alkal|flood|waterlog|cold|heat|iron deficiency|cadmium|aluminum|abiotic stress|resistance|nematode|scn|rhg1|smv|mosaic virus|phytophthora|rust|fusarium|sclerotinia|rot|blight)\b/i,
-  },
-  {
-    key: 'seed_yield',
-    label: 'Seed Quality & Yield',
-    pattern: /\b(seed protein|seed oil|fatty acid|isoflavone|tocopherol|vitamin e|seed composition|seed weight|seed size|yield|pod number|flowering|maturity|nodulat|nitrogen fixation)\b/i,
-  },
-  {
-    key: 'transcriptomics',
-    label: 'Transcriptomics & Mol. Biology',
-    pattern: /\b(transcriptom|rna-seq|single-cell|epigenet|methylation|transcription factor|kinase|mirna|lncrna|promoter|biosynthesis|gene family|functional characterization)\b/i,
+    key: 'gwas',
+    label: 'GWAS',
+    pattern: /\b(gwas|genome-wide association|association mapping|association study|manhattan)\b/i,
   },
 ];
 
@@ -120,7 +107,7 @@ const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffector
 
 const PAPERS_PER_PAGE = 6;
 
-type ActiveView = 'home' | 'literature' | 'soyqtldb' | 'methodology' | 'about';
+type ActiveView = 'home' | 'literature' | 'methodology' | 'about';
 type LitTab = 'verified' | 'pending' | 'rejected';
 
 function SoybeanLeafLogo() {
@@ -270,7 +257,7 @@ function readInitialParams(): {
     const sp = new URLSearchParams(window.location.search);
     const v = sp.get('view');
     const view: ActiveView =
-      v === 'literature' || v === 'soyqtldb' || v === 'methodology' || v === 'about' || v === 'home'
+      v === 'literature' || v === 'methodology' || v === 'about' || v === 'home'
         ? v
         : 'home';
     const t = sp.get('tab');
@@ -492,13 +479,11 @@ export function App() {
     const out: Record<ResearchThemeKey, number> = {
       all: papers.length,
       sequencing: 0,
+      abiotic: 0,
+      biotic: 0,
       validated_genes: 0,
-      crispr: 0,
-      qtl_gwas: 0,
-      popgen: 0,
-      stress_disease: 0,
-      seed_yield: 0,
-      transcriptomics: 0,
+      qtl: 0,
+      gwas: 0,
     };
     for (const p of papers) {
       for (const th of RESEARCH_THEMES) {
@@ -589,7 +574,7 @@ export function App() {
                     Open Soybean Genetics Knowledge Base
                   </h1>
                   <p className="text-[11px] italic text-[var(--text-muted)]">
-                    Glycine max Verified Literature Archive · Linked with SoybeanQTLdb v1.0
+                    Glycine max Curated Literature Knowledge Base · Lohani Lab
                   </p>
                 </div>
               </button>
@@ -606,12 +591,6 @@ export function App() {
                   onClick={() => setActiveNav('literature')}
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   label={`Literature (${papers.length})`}
-                />
-                <NavButton
-                  active={activeNav === 'soyqtldb'}
-                  onClick={() => setActiveNav('soyqtldb')}
-                  icon={<GitBranch className="h-3.5 w-3.5" />}
-                  label="QTL & GWAS (soyQTLdb)"
                 />
                 <NavButton
                   active={activeNav === 'methodology'}
@@ -658,10 +637,6 @@ export function App() {
               papers={papers}
               pendingCount={pendingPapers.length}
               onOpenLiterature={openLiteratureWithTopic}
-              onOpenSoyQtlDb={() => {
-                setActiveNav('soyqtldb');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
               onOpenMethodology={() => {
                 setActiveNav('methodology');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1470,9 +1445,6 @@ export function App() {
             </section>
           )}
 
-          {/* PART 2: LAB QTL & GWAS GATEWAY (LINKS TO SOYQTLDB — NO DUPLICATE QTL DATA) */}
-          {activeNav === 'soyqtldb' && <SoyQtlDbPortalSection />}
-
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
           {activeNav === 'methodology' && (
             <section className="panel-card space-y-6 rounded-2xl p-6 sm:p-8">
@@ -1768,6 +1740,23 @@ export function App() {
           </div>
         )}
 
+        {/* SUBTLE LOHANI LAB RESOURCES FOOTER */}
+        <footer className="mx-auto mt-4 flex max-w-[1440px] flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel-bg)] px-5 py-3 text-[11px] text-[var(--text-muted)]">
+          <span>
+            Part of <strong>Lohani Lab</strong> (Thapar Institute of Engineering &amp; Technology) · Dedicated Literature Knowledge Base
+          </span>
+          <div className="flex flex-wrap items-center gap-3 font-medium">
+            <span>Other Lab Resources:</span>
+            <a href={LOHANILAB_URL} target="_blank" rel="noreferrer" className="text-[var(--forest)] hover:underline">
+              lohanilab.com ↗
+            </a>
+            <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="text-[var(--forest)] hover:underline">
+              SoybeanQTLdb (QTL &amp; GWAS) ↗
+            </a>
+            <span className="text-[var(--text-muted)]">· DEG &amp; Variant DBs (upcoming)</span>
+          </div>
+        </footer>
+
         <SoyGeneAssistant
           papers={papers}
           onNavigateLiterature={(q) => {
@@ -1781,8 +1770,7 @@ export function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onNavigateSoyQtlDb={() => {
-            setActiveNav('soyqtldb');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.open(SOYQTLDB_URL, '_blank', 'noopener,noreferrer');
           }}
           onNavigateMethodology={() => {
             setActiveNav('methodology');
