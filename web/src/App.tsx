@@ -1080,6 +1080,33 @@ export function App() {
                         {copiedShare ? <Check className="h-3.5 w-3.5 text-[var(--botanical)]" /> : <Share2 className="h-3.5 w-3.5" />}
                         {copiedShare ? 'Copied' : 'Share'}
                       </button>
+                      {(selectedTheme !== 'all' ||
+                        selectedYear !== 'all' ||
+                        selectedTopic !== 'all' ||
+                        selectedJournal !== 'all' ||
+                        oaOnly ||
+                        savedOnly ||
+                        soyMatchFilter !== 'all' ||
+                        searchQuery.trim() !== '') && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedTheme('all');
+                            setSelectedYear('all');
+                            setSelectedTopic('all');
+                            setSelectedJournal('all');
+                            setOaOnly(false);
+                            setSavedOnly(false);
+                            setSoyMatchFilter('all');
+                            setSearchQuery('');
+                            setPage(1);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#9A6B2F] bg-[#9A6B2F]/10 px-2.5 py-1.5 text-xs font-semibold text-[#7A521E] hover:bg-[#9A6B2F]/20 dark:text-[#e6be84] cursor-pointer"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                          Reset Filters
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => exportCrossCheckCsv('verified')}
