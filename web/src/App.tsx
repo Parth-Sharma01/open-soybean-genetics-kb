@@ -37,6 +37,7 @@ import auditSummaryData from './data/audit_summary.json';
 import { HomeSection } from './components/HomeSection';
 import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { EasyToUnderstandGuide } from './components/EasyToUnderstandGuide';
+import { extractGeneMentions, toAPA } from './utils/citations';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
@@ -1680,6 +1681,34 @@ export function App() {
                 {activePaper.abstract || 'Abstract not reported.'}
               </p>
 
+              {(() => {
+                const genes = extractGeneMentions(activePaper.title, activePaper.abstract);
+                if (genes.length === 0) return null;
+                return (
+                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
+                      Detected Genes / Loci:
+                    </span>
+                    {genes.map((g) => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery(g);
+                          setActivePaper(null);
+                          setActiveNav('literature');
+                          setLitTab('verified');
+                        }}
+                        className="rounded-md border border-[var(--border)] bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--forest)] hover:border-[var(--botanical)] dark:text-[#9de0b5] cursor-pointer"
+                        title={`Filter literature by ${g}`}
+                      >
+                        {g}
+                      </button>
+                    ))}
+                  </div>
+                );
+              })()}
+
               <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
                 <button
                   type="button"
@@ -1695,6 +1724,13 @@ export function App() {
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
                 >
                   {copiedId === `${activePaper.id}-ris` ? 'Copied RIS!' : 'Copy RIS'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyCitation(`${activePaper.id}-apa`, toAPA(activePaper))}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                >
+                  {copiedId === `${activePaper.id}-apa` ? 'Copied APA!' : 'Copy APA'}
                 </button>
                 {activePaper.doi && (
                   <a

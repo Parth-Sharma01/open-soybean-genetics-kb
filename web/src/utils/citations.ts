@@ -77,3 +77,31 @@ export function formatMb(pos: number | null | undefined): string {
   if (pos === null || pos === undefined || !Number.isFinite(pos)) return 'Not reported';
   return `${(pos / 1_000_000).toFixed(2)} Mb`;
 }
+
+export function toAPA(p: {
+  title: string;
+  authors?: string[];
+  year?: number | null;
+  journal?: string;
+  doi?: string | null;
+}): string {
+  const authors =
+    p.authors && p.authors.length > 0
+      ? p.authors.length > 3
+        ? `${p.authors[0]} et al.`
+        : p.authors.join(', ')
+      : 'Unknown Author';
+  const year = p.year ? `(${p.year})` : '(n.d.)';
+  const cleanTitle = p.title.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const doiPart = p.doi ? ` https://doi.org/${p.doi}` : '';
+  return `${authors} ${year}. ${cleanTitle}. ${p.journal || 'Unknown Journal'}.${doiPart}`;
+}
+
+const GENE_REGEX = /\b(Glyma\.\d{2}G\d{6}(?:\.\d+)?|Gm[A-Z]{2,}[A-Za-z0-9-]*|Rhg[1-4]|Dt[12]|E[1-4]\b|Sg-\d+|Wp\b)\b/g;
+
+export function extractGeneMentions(title: string, abstract?: string | null): string[] {
+  const clean = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const text = `${clean(title)} ${abstract ? clean(abstract) : ''}`;
+  const matches = text.match(GENE_REGEX) || [];
+  return Array.from(new Set(matches)).slice(0, 10);
+}

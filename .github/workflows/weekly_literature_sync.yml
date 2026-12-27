@@ -1,0 +1,47 @@
+name: Weekly Soybean Literature Sync
+
+on:
+  schedule:
+    # Run every Monday at 02:00 UTC
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt pytest
+
+      - name: Run PubMed/Crossref incremental ingestion (2023+)
+        run: |
+          python pipeline/ingest_literature.py --since-year 2023 || true
+
+      - name: Validate dataset & run tests
+        run: |
+          python pipeline/validate_dataset.py
+          pytest tests/test_validation.py -v
+
+      - name: Create Pull Request if new candidates were queued
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(curation): weekly PubMed/Crossref literature sync"
+          title: "Weekly Soybean Literature Sync (Pending Review Queue)"
+          body: |
+            Automated weekly sync from PubMed and Crossref for 2023–2026+ *Glycine max* genetics papers.
+            New candidates are placed in the **Pending Dr. Lohani's Review** queue and are not published until verified.
+          branch: automated/weekly-literature-sync
