@@ -34,19 +34,13 @@ import literatureData from './data/literature.json';
 import reviewQueueData from './data/review_queue.json';
 import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
-import qtlData from './data/qtl.json';
-import gwasData from './data/gwas.json';
-import extractedLociData from './data/extracted_qtl_gwas_review.json';
 import { HomeSection } from './components/HomeSection';
-import { QtlGwasSection } from './components/QtlGwasSection';
+import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
   AuditSummary,
-  ExtractedLocusReview,
-  GWASRecord,
   LiteraturePaper,
-  QTLRecord,
   RejectedLiteraturePaper,
 } from './types';
 
@@ -56,9 +50,63 @@ const papers = (literatureData as LiteraturePaper[]).filter(
 const pendingPapers = reviewQueueData as LiteraturePaper[];
 const rejectedPapers = rejectedRecordsData as RejectedLiteraturePaper[];
 const auditSummary = auditSummaryData as AuditSummary;
-const qtls = (qtlData as QTLRecord[]).filter((q) => q.verification_status === 'VERIFIED');
-const gwasList = (gwasData as GWASRecord[]).filter((g) => g.verification_status === 'VERIFIED');
-const pendingLoci = extractedLociData as ExtractedLocusReview[];
+
+type ResearchThemeKey =
+  | 'all'
+  | 'genomes'
+  | 'crispr'
+  | 'qtl_gwas'
+  | 'popgen'
+  | 'stress_disease'
+  | 'seed_yield'
+  | 'transcriptomics';
+
+const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp | null }[] = [
+  { key: 'all', label: 'All Verified', pattern: null },
+  {
+    key: 'genomes',
+    label: 'Genomes, Pangenomes & WGR',
+    pattern: /\b(pangenome|pan-genome|reference genome|genome assembly|t2t|telomere-to-telomere|whole[- ]genome re[- ]?sequencing|\bwgr\b|structural variation|genome sequencing)\b/i,
+  },
+  {
+    key: 'crispr',
+    label: 'CRISPR & Gene Editing',
+    pattern: /\b(crispr|cas9|cas12|gene editing|genome editing|base editing|prime editing|knockout|targeted mutagenesis)\b/i,
+  },
+  {
+    key: 'qtl_gwas',
+    label: 'QTL & GWAS',
+    pattern: /\b(qtl|quantitative trait loc|gwas|genome-wide association|bsa-seq|fine[- ]mapping|meta-qtl|linkage map|association mapping)\b/i,
+  },
+  {
+    key: 'popgen',
+    label: 'Population Genetics & Diversity',
+    pattern: /\b(population genetic|genetic diversity|domestication|selective sweep|landrace|germplasm|haplotype|introgression|phylogenom|evolutionary)\b/i,
+  },
+  {
+    key: 'stress_disease',
+    label: 'Stress & Disease Resistance',
+    pattern: /\b(drought|salt|salin|alkal|flood|waterlog|cold|heat|iron deficiency|cadmium|aluminum|abiotic stress|resistance|nematode|scn|rhg1|smv|mosaic virus|phytophthora|rust|fusarium|sclerotinia|rot|blight)\b/i,
+  },
+  {
+    key: 'seed_yield',
+    label: 'Seed Quality & Yield',
+    pattern: /\b(seed protein|seed oil|fatty acid|isoflavone|tocopherol|vitamin e|seed composition|seed weight|seed size|yield|pod number|flowering|maturity|nodulat|nitrogen fixation)\b/i,
+  },
+  {
+    key: 'transcriptomics',
+    label: 'Transcriptomics & Mol. Biology',
+    pattern: /\b(transcriptom|rna-seq|single-cell|epigenet|methylation|transcription factor|kinase|mirna|lncrna|promoter|biosynthesis|gene family|functional characterization)\b/i,
+  },
+];
+
+function matchesTheme(paper: LiteraturePaper, theme: ResearchThemeKey): boolean {
+  if (theme === 'all') return true;
+  const def = RESEARCH_THEMES.find((t) => t.key === theme);
+  if (!def || !def.pattern) return true;
+  const hay = `${paper.title} ${paper.abstract ?? ''} ${(paper.keywords ?? []).join(' ')}`;
+  return def.pattern.test(hay);
+}
 
 const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 const LOHANILAB_URL = 'https://lohanilab.com';
@@ -204,7 +252,14 @@ function pendingReason(paper: LiteraturePaper): string {
   return parts.length > 0 ? parts.join(' · ') : 'Flagged for supervisor relevance & metadata cross-check';
 }
 
-function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string; year: string; query: string } {
+function readInitialParams(): {
+  view: ActiveView;
+  litTab: LitTab;
+  theme: ResearchThemeKey;
+  topic: string;
+  year: string;
+  query: string;
+} {
   try {
     const sp = new URLSearchParams(window.location.search);
     const v = sp.get('view');
@@ -214,15 +269,18 @@ function readInitialParams(): { view: ActiveView; litTab: LitTab; topic: string;
         : 'home';
     const t = sp.get('tab');
     const litTab: LitTab = t === 'pending' || t === 'rejected' || t === 'verified' ? t : 'verified';
+    const th = sp.get('theme') as ResearchThemeKey | null;
+    const validTheme = RESEARCH_THEMES.some((x) => x.key === th) ? (th as ResearchThemeKey) : 'all';
     return {
       view,
       litTab,
+      theme: validTheme,
       topic: sp.get('topic') || 'all',
       year: sp.get('year') || 'all',
       query: sp.get('q') || '',
     };
   } catch {
-    return { view: 'home', litTab: 'verified', topic: 'all', year: 'all', query: '' };
+    return { view: 'home', litTab: 'verified', theme: 'all', topic: 'all', year: 'all', query: '' };
   }
 }
 
@@ -233,6 +291,7 @@ export function App() {
 
   // Literature state
   const [litTab, setLitTab] = useState<LitTab>(init.litTab);
+  const [selectedTheme, setSelectedTheme] = useState<ResearchThemeKey>(init.theme);
   const [searchInput, setSearchInput] = useState(init.query);
   const [searchQuery, setSearchQuery] = useState(init.query);
   const [selectedYear, setSelectedYear] = useState(init.year);
@@ -271,6 +330,7 @@ export function App() {
       if (activeNav !== 'home') sp.set('view', activeNav);
       if (activeNav === 'literature') {
         if (litTab !== 'verified') sp.set('tab', litTab);
+        if (selectedTheme !== 'all') sp.set('theme', selectedTheme);
         if (selectedYear !== 'all') sp.set('year', selectedYear);
         if (selectedTopic !== 'all') sp.set('topic', selectedTopic);
         if (searchQuery.trim()) sp.set('q', searchQuery.trim());
@@ -280,7 +340,7 @@ export function App() {
     } catch {
       // ignore history errors
     }
-  }, [activeNav, litTab, selectedYear, selectedTopic, searchQuery]);
+  }, [activeNav, litTab, selectedTheme, selectedYear, selectedTopic, searchQuery]);
 
   useEffect(() => {
     try {
@@ -422,9 +482,29 @@ export function App() {
   const journals = useMemo(() => Array.from(new Set(papers.map((p) => p.journal).filter(Boolean))).sort(), []);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
 
+  const themeCounts = useMemo(() => {
+    const out: Record<ResearchThemeKey, number> = {
+      all: papers.length,
+      genomes: 0,
+      crispr: 0,
+      qtl_gwas: 0,
+      popgen: 0,
+      stress_disease: 0,
+      seed_yield: 0,
+      transcriptomics: 0,
+    };
+    for (const p of papers) {
+      for (const th of RESEARCH_THEMES) {
+        if (th.key !== 'all' && matchesTheme(p, th.key)) out[th.key] += 1;
+      }
+    }
+    return out;
+  }, []);
+
   const filteredPapers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = papers.filter((p) => {
+      if (!matchesTheme(p, selectedTheme)) return false;
       if (savedOnly && !bookmarks.includes(p.id)) return false;
       if (oaOnly && !p.open_access_verified) return false;
       if (selectedYear !== 'all' && String(p.year) !== selectedYear) return false;
@@ -457,7 +537,7 @@ export function App() {
       }
       return a.title.localeCompare(b.title);
     });
-  }, [searchQuery, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
+  }, [searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPapers.length / PAPERS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -520,24 +600,12 @@ export function App() {
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   label={`Literature (${papers.length})`}
                 />
-                <button
-                  type="button"
+                <NavButton
+                  active={activeNav === 'soyqtldb'}
                   onClick={() => setActiveNav('soyqtldb')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    activeNav === 'soyqtldb'
-                      ? 'bg-[var(--forest)] text-white'
-                      : 'text-[var(--text-primary)] hover:bg-[var(--surface-soft)]'
-                  }`}
-                >
-                  <GitBranch className="h-3.5 w-3.5" />
-                  <span>QTL &amp; GWAS (2024–26)</span>
-                  {pendingLoci.length > 0 && (
-                    <span
-                      className="h-2 w-2 rounded-full bg-[#b07a12]"
-                      title={`${pendingLoci.length} newly extracted loci awaiting Dr. Lohani's spot-check`}
-                    />
-                  )}
-                </button>
+                  icon={<GitBranch className="h-3.5 w-3.5" />}
+                  label="QTL & GWAS (soyQTLdb)"
+                />
                 <NavButton
                   active={activeNav === 'methodology'}
                   onClick={() => setActiveNav('methodology')}
@@ -581,8 +649,6 @@ export function App() {
           {activeNav === 'home' && (
             <HomeSection
               papers={papers}
-              qtlCount={qtls.length}
-              gwasCount={gwasList.length}
               pendingCount={pendingPapers.length}
               onOpenLiterature={openLiteratureWithTopic}
               onOpenSoyQtlDb={() => {
@@ -672,6 +738,39 @@ export function App() {
               {/* TAB 1: VERIFIED ARCHIVE */}
               {litTab === 'verified' && (
                 <div className="px-5 pt-5 pb-5 sm:px-7">
+                  {/* THEMATIC RESEARCH TABS (Reference Genomes/Pangenomes/WGR, CRISPR, QTL/GWAS, etc.) */}
+                  <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Research theme tabs">
+                    {RESEARCH_THEMES.map((th) => {
+                      const active = selectedTheme === th.key;
+                      return (
+                        <button
+                          key={th.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => {
+                            setSelectedTheme(th.key);
+                            setPage(1);
+                          }}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)] hover:bg-[var(--surface-soft)]'
+                          }`}
+                        >
+                          <span>{th.label}</span>
+                          <span
+                            className={`font-mono text-[10.5px] ${
+                              active ? 'text-white/85' : 'text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {themeCounts[th.key]}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   {/* COMPACT ARCHIVE OVERVIEW STRIP (inspired by SoybeanQTLdb Statistics) */}
                   <div className="mb-4 grid gap-3 md:grid-cols-3">
                     <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
@@ -1353,10 +1452,8 @@ export function App() {
             </section>
           )}
 
-          {/* PART 2: CLEAN, VISUAL 2024–2026 QTL & GWAS CATALOGUE */}
-          {activeNav === 'soyqtldb' && (
-            <QtlGwasSection qtls={qtls} gwasList={gwasList} pendingLoci={pendingLoci} onDownloadCsv={downloadCsv} />
-          )}
+          {/* PART 2: LAB QTL & GWAS GATEWAY (LINKS TO SOYQTLDB — NO DUPLICATE QTL DATA) */}
+          {activeNav === 'soyqtldb' && <SoyQtlDbPortalSection />}
 
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
           {activeNav === 'methodology' && (
@@ -1424,7 +1521,7 @@ export function App() {
                     About This Knowledge Base
                   </h2>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    The <strong>Open Soybean Genetics Knowledge Base</strong> hosts <strong>{papers.length} independently verified</strong> <em>Glycine max</em> papers (plus <strong>{pendingPapers.length} pending cross-check</strong> in a dedicated review tab), alongside a <strong>2024–2026 Crossref-verified QTL &amp; GWAS preview ({qtls.length} QTL + {gwasList.length} GWAS across all 20 chromosomes)</strong> linked with Lohani Lab&apos;s SoybeanQTLdb v1.0.
+                    The <strong>Open Soybean Genetics Knowledge Base</strong> hosts <strong>{papers.length} independently verified</strong> <em>Glycine max</em> papers (plus <strong>{pendingPapers.length} pending cross-check</strong> in a dedicated review tab), organized by research themes and linked directly to Lohani Lab&apos;s <strong>SoybeanQTLdb v1.0</strong> for QTL and GWAS data.
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     Developed under the academic guidance of <strong>Dr. Neeta Lohani</strong>, Department of Biotechnology, Thapar Institute of Engineering &amp; Technology, Patiala, Punjab, India.

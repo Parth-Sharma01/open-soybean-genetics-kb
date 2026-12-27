@@ -19,8 +19,6 @@ const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
 
 interface HomeSectionProps {
   papers: LiteraturePaper[];
-  qtlCount: number;
-  gwasCount: number;
   pendingCount: number;
   onOpenLiterature: (topic?: string, litTab?: 'verified' | 'pending' | 'rejected') => void;
   onOpenSoyQtlDb: () => void;
@@ -84,8 +82,6 @@ function formatPubYear(p: LiteraturePaper): string {
 
 export function HomeSection({
   papers,
-  qtlCount,
-  gwasCount,
   pendingCount,
   onOpenLiterature,
   onOpenSoyQtlDb,
@@ -129,6 +125,10 @@ export function HomeSection({
 
   const newForSoyQtlDbCount = useMemo(
     () => papers.filter((p) => p.soyqtldb_match && !p.soyqtldb_match.indexed).length,
+    [papers],
+  );
+  const oaVerifiedCount = useMemo(
+    () => papers.filter((p) => p.open_access_verified).length,
     [papers],
   );
 
@@ -230,12 +230,12 @@ export function HomeSection({
                   <div className="text-[11px] text-[var(--text-secondary)]">Verified Papers</div>
                 </div>
                 <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{qtlCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">QTL (2024–26)*</div>
+                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{oaVerifiedCount}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Open Access</div>
                 </div>
                 <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{gwasCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">GWAS (2024–26)*</div>
+                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{newForSoyQtlDbCount}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">New vs soyQTLdb</div>
                 </div>
                 <button
                   type="button"
@@ -248,11 +248,11 @@ export function HomeSection({
                 </button>
               </div>
               <p className="mt-2.5 text-[10px] text-[var(--text-muted)]">
-                *Verified 2024–2026 preview across Gm01–Gm20 synced from{' '}
+                Literature archive cross-matched against{' '}
                 <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="underline">
                   SoybeanQTLdb v1.0
                 </a>{' '}
-                (16,661 total loci). <strong>{newForSoyQtlDbCount}</strong> verified 2026 papers are newly discovered and not yet indexed in soyQTLdb.
+                (16,661 QTL &amp; GWAS loci). <strong>{newForSoyQtlDbCount}</strong> verified papers are not yet indexed there.
               </p>
             </div>
           </div>
@@ -341,7 +341,7 @@ export function HomeSection({
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Lohani Lab&apos;s live, actively maintained soybean locus database already houses <strong>7,674 QTL</strong> and <strong>8,987 GWAS</strong> records, <strong>457 meta-QTL</strong>, <strong>269 cloned genes</strong>, and <strong>1,888 linked papers</strong>. Browse our Crossref-verified <strong>{qtlCount} QTL + {gwasCount} GWAS (2024–2026)</strong> preview across all 20 chromosomes here with visual strength indicators.
+                Lohani Lab&apos;s live, actively maintained soybean locus database hosts <strong>7,674 QTL</strong> and <strong>8,987 GWAS</strong> records, <strong>457 meta-QTL</strong>, <strong>269 cloned genes</strong>, and <strong>1,888 linked papers</strong> on <em>Wm82.a4</em>. Rather than duplicating QTL data here, this platform links directly to SoybeanQTLdb.
               </p>
 
               <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">
