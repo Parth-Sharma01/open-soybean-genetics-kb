@@ -1011,7 +1011,7 @@ export function App() {
                           setSelectedJournal(v);
                           setPage(1);
                         }}
-                        defaultLabel={`Journal: All (${journalOptions.length})`}
+                        defaultLabel={`All ${journalOptions.length} Journals`}
                         options={journalOptions}
                       />
                       <FilterSelect
