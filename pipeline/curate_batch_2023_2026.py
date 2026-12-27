@@ -9,7 +9,11 @@ from datetime import datetime, timezone
 from difflib import SequenceMatcher
 
 QUERIES = [
-    '("Glycine max"[Title]) AND ("genetics" OR "genomics" OR "breeding" OR "sequencing") AND 2024:2026[DP]',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2026"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "stress" OR "seed")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2025"[DP]) AND ("expression" OR "pathway" OR "transcription factor" OR "mutant")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2024"[DP]) AND ("expression" OR "pathway" OR "transcription factor" OR "mutant")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP]) AND ("expression" OR "pathway" OR "transcription factor" OR "mutant")',
+    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("nodule" OR "rhizobia" OR "root" OR "chloroplast" OR "photosynthesis")',
 ]
 
 TOPIC_RULES = [
@@ -73,7 +77,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = max(0, 1000 - len(recs))
+    target_new = max(0, 1250 - len(recs))
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
