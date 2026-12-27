@@ -316,12 +316,48 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Click a plant part to see which traits and research themes study it.
           </p>
-          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[190px_1fr]">
-            <img
-              src="/images/soybean_anatomy_guide.jpg"
-              alt="Detailed botanical illustration of Glycine max soybean plant anatomy showing leaves, flowers, pods, seeds, and root nodules"
-              className="mx-auto h-48 w-48 rounded-xl border border-[var(--border)] object-cover shadow-sm"
-            />
+          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[200px_1fr]">
+            <div className="relative mx-auto h-52 w-48 overflow-hidden rounded-xl border border-[var(--border)] shadow-sm">
+              <img
+                src="/images/soybean_anatomy_guide.jpg"
+                alt="Detailed botanical illustration of Glycine max soybean plant anatomy showing leaves, flowers, pods, seeds, and root nodules"
+                className="h-full w-full object-cover"
+              />
+              {(
+                [
+                  { id: 'flowers', label: 'Flowers', pos: 'top-[14%] left-[52%]' },
+                  { id: 'leaves', label: 'Leaves', pos: 'top-[25%] left-[30%]' },
+                  { id: 'pods', label: 'Pods', pos: 'top-[45%] left-[58%]' },
+                  { id: 'roots', label: 'Roots', pos: 'top-[78%] left-[50%]' },
+                ] as const
+              ).map((spot) => {
+                const active = selectedPart === spot.id;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => setSelectedPart(spot.id)}
+                    aria-label={`Select ${spot.label}`}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all ${spot.pos}`}
+                  >
+                    <span
+                      className={`flex items-center justify-center rounded-full border-2 transition-all ${
+                        active
+                          ? 'h-7 w-7 border-white bg-[var(--forest)]/90 text-white ring-4 ring-[#9A6B2F]/60 shadow-md'
+                          : 'h-4 w-4 border-white bg-[var(--botanical)]/85 hover:scale-125'
+                      }`}
+                    >
+                      {active && <span className="h-2 w-2 rounded-full bg-white" />}
+                    </span>
+                    {active && (
+                      <span className="mt-1 block whitespace-nowrap rounded bg-[var(--forest)] px-1.5 py-0.5 text-[9px] font-bold text-white shadow">
+                        {spot.label}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
