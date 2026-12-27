@@ -500,7 +500,39 @@ export function App() {
   const maxYearCount = useMemo(() => Math.max(...yearCounts.map(([, c]) => c), 1), [yearCounts]);
   const maxTopicCount = useMemo(() => Math.max(...topTopics.map(([, c]) => c), 1), [topTopics]);
   const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), []);
-  const journals = useMemo(() => Array.from(new Set(papers.map((p) => p.journal).filter(Boolean))).sort(), []);
+  const journalOptions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const counts = new Map<string, number>();
+    for (const p of papers) {
+      if (!p.journal) continue;
+      if (!matchesTheme(p, selectedTheme)) continue;
+      if (savedOnly && !bookmarks.includes(p.id)) continue;
+      if (oaOnly && !p.open_access_verified) continue;
+      if (selectedYear !== 'all' && String(p.year) !== selectedYear) continue;
+      if (selectedTopic !== 'all' && !p.topics.includes(selectedTopic)) continue;
+      if (soyMatchFilter === 'indexed' && !p.soyqtldb_match?.indexed) continue;
+      if (soyMatchFilter === 'new' && p.soyqtldb_match?.indexed) continue;
+      if (
+        q &&
+        !(
+          p.title.toLowerCase().includes(q) ||
+          (p.abstract ?? '').toLowerCase().includes(q) ||
+          p.authors.some((a) => a.toLowerCase().includes(q)) ||
+          p.journal.toLowerCase().includes(q) ||
+          (p.doi ?? '').toLowerCase().includes(q) ||
+          (p.pmid ?? '').toLowerCase().includes(q) ||
+          p.topics.some((t) => t.toLowerCase().includes(q)) ||
+          (p.keywords ?? []).some((k) => k.toLowerCase().includes(q))
+        )
+      ) {
+        continue;
+      }
+      counts.set(p.journal, (counts.get(p.journal) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([j, c]) => ({ value: j, label: `${j} (${c})` }));
+  }, [searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
 
   const themeCounts = useMemo(() => {
@@ -979,8 +1011,8 @@ export function App() {
                           setSelectedJournal(v);
                           setPage(1);
                         }}
-                        defaultLabel="Journal: All"
-                        options={journals.map((j) => ({ value: j, label: j }))}
+                        defaultLabel={`Journal: All (${journalOptions.length})`}
+                        options={journalOptions}
                       />
                       <FilterSelect
                         icon={<GitBranch className="h-3.5 w-3.5" />}
