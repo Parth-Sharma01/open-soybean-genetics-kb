@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface EasyToUnderstandGuideProps {
   themeCounts: Record<string, number>;
@@ -226,19 +226,247 @@ const CARDS: GuideCard[] = [
   },
 ];
 
+const PLANT_PARTS = [
+  {
+    id: 'leaves',
+    label: 'Leaves & Canopy',
+    traits: 'Disease resistance (SMV, rust), photosynthesis, and drought/heat tolerance.',
+    themes: ['biotic', 'abiotic'],
+  },
+  {
+    id: 'flowers',
+    label: 'Flowers & Photoperiod',
+    traits: 'Flowering time, day-length sensitivity, and regional maturity adaptation.',
+    themes: ['flowering_maturity', 'validated_genes'],
+  },
+  {
+    id: 'pods',
+    label: 'Pods & Seeds',
+    traits: 'Seed protein, oil, fatty acids, vitamin E, 100-seed weight, and pod number.',
+    themes: ['seed_quality', 'yield_architecture'],
+  },
+  {
+    id: 'roots',
+    label: 'Roots & Nodules',
+    traits: 'Nitrogen fixation, root architecture, salinity/drought tolerance, and SCN defense.',
+    themes: ['abiotic', 'biotic', 'yield_architecture'],
+  },
+] as const;
+
 export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
   themeCounts,
   onSelectTheme,
 }) => {
+  const [selectedPart, setSelectedPart] = useState<(typeof PLANT_PARTS)[number]['id']>('pods');
+  const activePart = PLANT_PARTS.find((p) => p.id === selectedPart) || PLANT_PARTS[2];
+  const maxThemeCount = Math.max(1, ...CARDS.map((c) => themeCounts[c.id] ?? 0));
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
         <h3 className="font-serif text-lg font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
           Easy-to-Understand Visual Guide
         </h3>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          New to soybean genetics? Explore what problem each research theme is solving and how scientists approach it—then click any card to browse its verified papers.
+          New to soybean genetics? Explore the plant anatomy, how a genetics study works, soybean&apos;s 20 chromosomes, and what problem each research theme is solving.
         </p>
+      </div>
+
+      {/* 1. INTERACTIVE SOYBEAN PLANT ANATOMY + 2. RESEARCH FOCUS BAR CHART */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+            1. Interactive Soybean Plant Anatomy
+          </h4>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+            Click a plant part to see which traits and research themes study it.
+          </p>
+          <div className="mt-3 grid items-center gap-4 sm:grid-cols-[170px_1fr]">
+            <svg viewBox="0 0 170 190" className="mx-auto h-44 w-44" aria-label="Soybean plant anatomy diagram">
+              <rect x="4" y="4" width="162" height="182" rx="12" fill="var(--surface-muted)" stroke="var(--border)" />
+              <line x1="16" y1="132" x2="154" y2="132" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
+              {/* Main stem */}
+              <path d="M85 132V36" stroke="var(--forest)" strokeWidth="3" strokeLinecap="round" />
+              {/* Roots & nodules (clickable) */}
+              <g onClick={() => setSelectedPart('roots')} className="cursor-pointer">
+                <path d="M85 132c-8 16-20 26-30 34M85 132c4 18 14 28 28 36M85 132v40" stroke={selectedPart === 'roots' ? '#9A6B2F' : '#6E5A3E'} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                <circle cx="72" cy="150" r="3.5" fill={selectedPart === 'roots' ? '#9A6B2F' : 'var(--botanical)'} />
+                <circle cx="96" cy="154" r="3.5" fill={selectedPart === 'roots' ? '#9A6B2F' : 'var(--botanical)'} />
+                <text x="85" y="180" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Roots</text>
+              </g>
+              {/* Leaves (clickable) */}
+              <g onClick={() => setSelectedPart('leaves')} className="cursor-pointer">
+                <path d="M85 68c-22-14-38-6-34 8 12 4 24 0 34-8Z" fill={selectedPart === 'leaves' ? 'var(--forest)' : 'var(--botanical)'} />
+                <path d="M85 54c22-14 38-6 34 8-12 4-24 0-34-8Z" fill={selectedPart === 'leaves' ? 'var(--forest)' : 'var(--botanical)'} />
+                <text x="44" y="54" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Leaves</text>
+              </g>
+              {/* Flowers (clickable) */}
+              <g onClick={() => setSelectedPart('flowers')} className="cursor-pointer">
+                <circle cx="85" cy="34" r="8" fill={selectedPart === 'flowers' ? '#9A6B2F' : 'var(--badge-bg)'} stroke="var(--forest)" strokeWidth="1.6" />
+                <circle cx="85" cy="34" r="3" fill="var(--forest)" />
+                <text x="100" y="37" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Flowers</text>
+              </g>
+              {/* Pods & Seeds (clickable) */}
+              <g onClick={() => setSelectedPart('pods')} className="cursor-pointer">
+                <rect x="92" y="84" width="30" height="12" rx="6" fill={selectedPart === 'pods' ? '#9A6B2F' : 'var(--botanical)'} stroke="var(--forest)" strokeWidth="1.3" />
+                <circle cx="100" cy="90" r="2.5" fill="#FAF9F4" />
+                <circle cx="107" cy="90" r="2.5" fill="#FAF9F4" />
+                <circle cx="114" cy="90" r="2.5" fill="#FAF9F4" />
+                <text x="108" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--text-secondary)">Pods &amp; Seeds</text>
+              </g>
+            </svg>
+
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                {PLANT_PARTS.map((part) => (
+                  <button
+                    key={part.id}
+                    type="button"
+                    onClick={() => setSelectedPart(part.id)}
+                    className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                      selectedPart === part.id
+                        ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                        : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {part.label}
+                  </button>
+                ))}
+              </div>
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                <div className="text-xs font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+                  {activePart.label}
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">
+                  {activePart.traits}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {activePart.themes.map((tid) => {
+                    const card = CARDS.find((c) => c.id === tid);
+                    if (!card) return null;
+                    return (
+                      <button
+                        key={tid}
+                        type="button"
+                        onClick={() => onSelectTheme(tid)}
+                        className="rounded-md bg-[var(--badge-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--forest)] hover:underline dark:text-[#9de0b5] cursor-pointer"
+                      >
+                        {card.title} ({themeCounts[tid] ?? 0}) →
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* LIVE RESEARCH FOCUS BAR CHART */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+            2. Research Focus Across 738 Verified Papers
+          </h4>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+            Click any bar to jump straight to those verified papers.
+          </p>
+          <div className="mt-3 space-y-2">
+            {CARDS.map((c) => {
+              const count = themeCounts[c.id] ?? 0;
+              const pct = Math.max(4, Math.round((count / maxThemeCount) * 100));
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => onSelectTheme(c.id)}
+                  className="group flex w-full items-center gap-2 text-left cursor-pointer"
+                >
+                  <span className="w-40 shrink-0 truncate text-[11px] font-medium text-[var(--text-primary)] group-hover:text-[var(--forest)]">
+                    {c.title}
+                  </span>
+                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                    <div
+                      className="h-full rounded-full bg-[var(--botanical)] transition-all group-hover:bg-[var(--forest)]"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <span className="w-9 shrink-0 text-right font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* 3. HOW A SOYBEAN GENETICS STUDY WORKS + 4. 20 CHROMOSOMES STRIP */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+            3. How a Soybean Genetics Study Works
+          </h4>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              { step: '1. Observe', desc: 'Measure yield, stress, or seed trait in field' },
+              { step: '2. Scan DNA', desc: 'Find chromosome regions via QTL or GWAS' },
+              { step: '3. Validate', desc: 'Test candidate gene with CRISPR or RNA-seq' },
+              { step: '4. Breed', desc: 'Select elite lines for improved varieties' },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-2.5"
+              >
+                <div className="text-xs font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+                  {item.step}
+                </div>
+                <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
+              4. Soybean&apos;s 20 Chromosomes (2n = 40)
+            </h4>
+            <div className="flex items-center gap-3 text-[10px] font-semibold text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-[var(--botanical)]" /> QTL Region
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-[#9A6B2F]" /> GWAS SNP
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-[var(--forest)]" /> Gene
+              </span>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-10 gap-1.5">
+            {Array.from({ length: 20 }, (_, i) => {
+              const num = String(i + 1).padStart(2, '0');
+              return (
+                <div key={num} className="flex flex-col items-center gap-1">
+                  <div className="relative h-9 w-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]">
+                    <div
+                      className="absolute inset-x-0 rounded-full bg-[var(--botanical)] opacity-75"
+                      style={{ top: `${18 + ((i * 13) % 35)}%`, height: '24%' }}
+                    />
+                    <div
+                      className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#9A6B2F]"
+                      style={{ top: `${30 + ((i * 19) % 45)}%` }}
+                    />
+                  </div>
+                  <span className="font-mono text-[9px] text-[var(--text-secondary)]">
+                    {num}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
