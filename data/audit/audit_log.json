@@ -4366,5 +4366,3382 @@
     },
     "reason": "Insect pest study (soybean aphid Aphis glycines detoxification gene AgBe10), not soybean genetics.",
     "source": "data/literature.json"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31787988",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"feed\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23388059",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"human\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41241834",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"aphis glycines\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40655291",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"fermented\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42233663",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"mouse\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41599413",
+    "action": "REJECTED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "Off-target topic in title: \"flour\"",
+    "source": "PubMed"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40540624",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39926644",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38875777",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35782726",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33098207",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31779909",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28598036",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25452420",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24846334",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23342093",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40874116",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39313002",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36438085",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31981430",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28235823",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.857) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24733883",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.833) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24372721",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:20075913",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41197331",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39146910",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38564429",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35269637",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34978122",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32209590",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32155727",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:26371882",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25914592",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:16919368",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40636009",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40394901",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36931563",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36307423",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35599880",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33368860",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29550969",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25005919",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:22107112",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:19091879",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42055252",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41732898",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34265872",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32499790",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32119117",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28363587",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:27062090",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23984715",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:22258749",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:20428921",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:12175012",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33963661",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32192425",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31981443",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31852439",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31724182",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28979275",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28319089",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24845624",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23636663",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:21617948",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:19106300",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39163906",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38806545",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37011215",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32954627",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31569565",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25004933",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24452833",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:21046066",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:20828382",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.85) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38235827",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35562858",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35498680",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33452487",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32186464",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:30087346",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29085246",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=0.864) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24072327",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23963672",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:21198362",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37186600",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34245624",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33742087",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:30195273",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29120038",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:26134161",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24284817",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:20345602",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:18780733",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40060180",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39406006",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36349957",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36107150",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35371153",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33995435",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31550433",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29575545",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25663621",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24465684",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:22619331",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:21638036",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41775167",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40716498",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34531883",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:32584851",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31333686",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31206092",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31123331",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29769571",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:17701395",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40708189",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38600703",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37384360",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37348581",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33458938",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31766569",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31240772",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31035293",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:27832313",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:27404272",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28338712",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25779701",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25369033",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:24586488",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:22070454",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:20219831",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:19602544",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42401335",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40446993",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40365869",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40158630",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35946571",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31437808",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:30113770",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:29292374",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:27345221",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:23636865",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42546645",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36614246",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34594361",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:34587329",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:33175845",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:31596499",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:28838319",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:27065041",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:25074550",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:43229666",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42980421",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42666362",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42650098",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42589263",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42410509",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42316918",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42280647",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42221884",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42117809",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41977727",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41925523",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41876896",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41747009",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41591312",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41535767",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41491959",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41459444",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41370232",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41348760",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41168245",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41009764",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40822721",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40650105",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40650081",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40622069",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40596782",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40506403",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40262190",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40190663",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40146318",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:40033060",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39966671",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39822960",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39796049",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:39792861",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41649712",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:43161852",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:43026960",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42960680",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42809019",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42749193",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42665973",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42638014",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42633702",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42589185",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42519833",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42514578",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42514558",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42456113",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42453109",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42435755",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42432503",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42374133",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42343093",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42342925",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42341169",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42322275",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42310878",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42289105",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42203974",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42117866",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42112620",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42108921",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42107542",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41877966",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41877644",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41755637",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41735773",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41631719",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41619978",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41607056",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41407014",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:43017818",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42987197",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42835145",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42740447",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42729520",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42704488",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42676616",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42519891",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42519610",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42452277",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42418716",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42331038",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42265371",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42197643",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42197415",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42189266",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42148550",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:42081667",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41840837",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41831752",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41788214",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:41691189",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38259929",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38259908",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38173927",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38140455",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38070185",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38062401",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38053759",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38046612",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38034552",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38032373",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38023859",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38023839",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38003278",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37995699",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37965372",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37962664",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37960065",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37933254",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37896053",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37884530",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37880577",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37877091",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37877078",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37836238",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37834218",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37821458",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37805454",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37790790",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37780968",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37693311",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37663546",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37655952",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37636105",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37635359",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37631207",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37596724",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37514272",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37404349",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37399251",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37393202",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37375891",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37372451",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37352204",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37346139",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313526",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313523",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313514",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313505",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313252",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313220",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313128",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37313012",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37312867",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37312748",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37310498",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37309452",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37298521",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37294438",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37193909",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37175456",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37171033",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37152131",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37138543",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37111888",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37103627",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37095646",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36986992",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36959925",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36916709",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36912956",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36903865",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36902050",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36866374",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36835486",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36834578",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36811193",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36808470",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36792954",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36743549",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38274768",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38075684",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:38005704",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37960027",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37953790",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37836230",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37836185",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37805547",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37749803",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37735613",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37641045",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37503354",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37433301",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37351341",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37264096",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37256876",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37176892",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37107287",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:37066995",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36947519",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36869205",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36685981",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36658660",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36613461",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36611140",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36602595",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36559636",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36555336",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36553683",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36552318",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36501296",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36472991",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36447395",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36432913",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36430287",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36422673",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36384698",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36340388",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36312442",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36304518",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36304517",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36299790",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36218273",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36119593",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:36068955",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35997916",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35991396",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35979081",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T07:55:24Z",
+    "record_id": "pmid:35968122",
+    "action": "VERIFIED",
+    "actor": "expand_landmark_and_soybase",
+    "previous_value": null,
+    "reason": "PubMed XML + Crossref DOI verified (title match=1.0) from SoyBase/landmark expansion.",
+    "source": "PubMed+Crossref"
+  },
+  {
+    "timestamp": "2026-12-27T08:00:18Z",
+    "record_id": "pmid:41535767",
+    "action": "REQUIRES_REVIEW",
+    "actor": "spot-check-audit",
+    "previous_value": {
+      "verification_status": "VERIFIED"
+    },
+    "reason": "Nematode pathogen pangenome — moved to Dr. Lohani review queue.",
+    "source": "data/literature.json"
   }
 ]

@@ -1,5 +1,74 @@
 [
   {
+    "id": "pmid:41535767",
+    "title": "Pangenome analysis of nine soybean cyst nematode genomes reveals hidden variation contributing to diversity and adaptation",
+    "authors": [
+      "Lucas Borges Dos Santos",
+      "Kurt C Showmaker",
+      "Rick E Masonbrink",
+      "Kimberly K O Walden",
+      "João P Gomes Viana",
+      "Khee-Man Kwon",
+      "Alvaro G Hernandez",
+      "Zhihai Zhang",
+      "Christopher J Fields",
+      "Thomas R Maier",
+      "Andrew J Severin",
+      "Thomas J Baum",
+      "Melissa G Mitchum",
+      "Matthew Hudson"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-01-15",
+    "date_issue": "2026-01",
+    "journal": "BMC genomics",
+    "doi": "10.1186/s12864-025-12493-x",
+    "pmid": "41535767",
+    "pmcid": "PMC12892471",
+    "abstract": "The soybean cyst nematode (SCN) is a persistent threat to soybean production. SCN populations continually overcome resistant cultivars, causing significant yield losses. Studies conducted with a single reference genome restrict our understanding of intraspecific diversity, masking significant mechanisms of virulence evolution and host adaptation. Here we report a pangenome constructed of nine SCN populations of different pathotypes, including eight newly generated high-fidelity genome assemblies. We detected over 19,000 orthologous gene families and more than 12,000 putative secreted proteins in SCN. Combined, these data indicate substantial diversity across populations. Gene content analysis showed that 35% of gene families were the conserved core, 15% were soft-core, and 48% were accessory. Evidence of rapid evolution was identified in a high portion (40%) of core single-copy genes, most notably inside the protein domains responsible for host recognition and immune modulation. Analysis of gene-family expansion revealed extensive duplication and loss across lineages, suggesting ongoing paralog turnover within SCN populations. Finally, a graph-based pangenome enabled the identification of numerous structural variants within regions under selection. Our study highlights substantial genetic variation in SCN that is not captured by single-reference analyses. By integrating multiple high-quality assemblies, we show that the SCN genome is highly dynamic, with extensive gene duplication and loss as well as structural variation shaping the differences among nematode populations. Collectively, the SCN pangenome provides a robust resource for studying virulence and adaptation mechanisms in SCN and establishes a genomic foundation for the development of more precise management strategies.",
+    "topics": [
+      "Genetic Diversity",
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Genomics and Bioinformatics"
+    ],
+    "keywords": [
+      "Genome evolution",
+      "Pangenome",
+      "Soybean cyst nematode"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41535767",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41535767/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12892471/",
+    "open_access_verified": true,
+    "verification_status": "REQUIRES REVIEW",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Pathogen genome study (soybean cyst nematode pangenome) — hold for Dr. Lohani review",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:42966084",
     "title": "Quorum sensing-mediated rhizosphere engineering: Synthetic microbial consortia as a next-generation strategy to induce soybean resistance against Heterodera glycines",
     "authors": [
@@ -59,7 +128,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -127,7 +196,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -177,7 +246,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -243,7 +312,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -313,7 +382,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -375,7 +444,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -439,7 +508,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -521,7 +590,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -580,7 +649,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -644,7 +713,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -709,7 +778,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -779,7 +848,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -838,7 +907,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -894,7 +963,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -953,7 +1022,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1005,7 +1074,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1057,7 +1126,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1109,7 +1178,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1169,7 +1238,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1223,7 +1292,7 @@
       "records": 0,
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1281,7 +1350,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1340,7 +1409,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1395,7 +1464,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1457,7 +1526,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1520,7 +1589,7 @@
       "records": 0,
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1585,7 +1654,7 @@
       "records": 0,
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1654,7 +1723,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1723,7 +1792,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1791,7 +1860,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1857,7 +1926,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1922,7 +1991,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -1983,7 +2052,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2046,7 +2115,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2112,7 +2181,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2174,7 +2243,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2245,7 +2314,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2304,7 +2373,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   },
   {
@@ -2365,7 +2434,7 @@
       "records": 0,
       "record_types": null,
       "url": null,
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-27"
     }
   }
 ]

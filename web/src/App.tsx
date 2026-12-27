@@ -53,7 +53,8 @@ const auditSummary = auditSummaryData as AuditSummary;
 
 type ResearchThemeKey =
   | 'all'
-  | 'genomes'
+  | 'sequencing'
+  | 'validated_genes'
   | 'crispr'
   | 'qtl_gwas'
   | 'popgen'
@@ -64,9 +65,14 @@ type ResearchThemeKey =
 const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp | null }[] = [
   { key: 'all', label: 'All Verified', pattern: null },
   {
-    key: 'genomes',
-    label: 'Genomes, Pangenomes & WGR',
-    pattern: /\b(pangenome|pan-genome|reference genome|genome assembly|t2t|telomere-to-telomere|whole[- ]genome re[- ]?sequencing|\bwgr\b|structural variation|genome sequencing)\b/i,
+    key: 'sequencing',
+    label: 'Sequencing Resources & Pangenomes',
+    pattern: /\b(pangenome|pan-genome|reference genome|genome assembly|t2t|telomere-to-telomere|whole[- ]genome re[- ]?sequencing|\bwgr\b|structural variation|genome sequencing|williams 82|soybase)\b/i,
+  },
+  {
+    key: 'validated_genes',
+    label: 'Validated & Cloned Genes',
+    pattern: /\b(cloned gene|map-based cloning|positional cloning|functional validation|functionally validated|functional characterization|complementation|knockout|mutant|rhg1|rhg4|gmft2a|gmsweet39|powr1|fad2)\b/i,
   },
   {
     key: 'crispr',
@@ -485,7 +491,8 @@ export function App() {
   const themeCounts = useMemo(() => {
     const out: Record<ResearchThemeKey, number> = {
       all: papers.length,
-      genomes: 0,
+      sequencing: 0,
+      validated_genes: 0,
       crispr: 0,
       qtl_gwas: 0,
       popgen: 0,
@@ -778,7 +785,7 @@ export function App() {
                         Verified Papers by Year
                       </p>
                       <div className="space-y-1.5">
-                        {yearCounts.map(([yr, cnt]) => {
+                        {yearCounts.slice(0, 4).map(([yr, cnt]) => {
                           const active = selectedYear === String(yr);
                           return (
                             <button
@@ -1139,6 +1146,17 @@ export function App() {
                                       {paper.source_database || 'PubMed'} {paper.source_id} ↗
                                     </a>
                                   )}
+                                  <a
+                                    href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
+                                      paper.doi || stripHtml(paper.title),
+                                    )}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex w-fit items-center gap-1 text-[10px] font-medium text-[var(--text-secondary)] hover:text-[var(--forest)] hover:underline"
+                                    title="Cross-check this paper on Google Scholar"
+                                  >
+                                    Google Scholar ↗
+                                  </a>
                                   {paper.open_access_verified && paper.open_access_url ? (
                                     <a
                                       href={paper.open_access_url}
@@ -1662,6 +1680,16 @@ export function App() {
                     View on {activePaper.source_database || 'Source'} ↗
                   </a>
                 )}
+                <a
+                  href={`https://scholar.google.com/scholar?q=${encodeURIComponent(
+                    activePaper.doi || stripHtml(activePaper.title),
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)]"
+                >
+                  Google Scholar ↗
+                </a>
                 {activePaper.soyqtldb_match?.indexed && activePaper.soyqtldb_match.url && (
                   <a
                     href={activePaper.soyqtldb_match.url}

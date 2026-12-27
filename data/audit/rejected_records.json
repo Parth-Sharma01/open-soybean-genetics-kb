@@ -1088,5 +1088,325 @@
       "url": null,
       "checked_at": "2026-12-26"
     }
+  },
+  {
+    "id": "pmid:31787988",
+    "title": "Transcriptome-Enabled Network Inference Revealed the GmCOL1 Feed-Forward Loop and Its Roles in Photoperiodic Flowering of Soybean",
+    "authors": [
+      "Faqiang Wu",
+      "Xiaohan Kang",
+      "Minglei Wang",
+      "Waseem Haider",
+      "William B Price",
+      "Bruce Hajek",
+      "Yoshie Hanzawa"
+    ],
+    "year": 2019,
+    "date_published_online": "2019-11-08",
+    "date_issue": "2019",
+    "journal": "Frontiers in plant science",
+    "doi": "10.3389/fpls.2019.01221",
+    "pmid": "31787988",
+    "pmcid": "PMC6856076",
+    "abstract": null,
+    "topics": [
+      "Functional Genomics",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Glycine max",
+      "feedforward loop",
+      "network inference",
+      "photoperiodic flowering",
+      "transcriptome"
+    ],
+    "source_database": "PubMed",
+    "source_id": "31787988",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/31787988/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6856076/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"feed\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"feed\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:23388059",
+    "title": "GmGBP1, a homolog of human ski interacting protein in soybean, regulates flowering and stress tolerance in Arabidopsis",
+    "authors": [
+      "Yanwei Zhang",
+      "Lin Zhao",
+      "Haiyan Li",
+      "Yang Gao",
+      "Yongguang Li",
+      "Xiaoxia Wu",
+      "Weili Teng",
+      "Yingpeng Han",
+      "Xue Zhao",
+      "Wenbin Li"
+    ],
+    "year": 2013,
+    "date_published_online": "2013-02-06",
+    "date_issue": "2013-02",
+    "journal": "BMC plant biology",
+    "doi": "10.1186/1471-2229-13-21",
+    "pmid": "23388059",
+    "pmcid": "PMC3571917",
+    "abstract": null,
+    "topics": [
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "23388059",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/23388059/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3571917/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"human\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"human\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:41241834",
+    "title": "Demography of Aphis glycines Matsumura (Hemiptera: Aphididae) on 4 soybean germplasms",
+    "authors": [
+      "Kaice Yang",
+      "Chengxu Gu",
+      "Qi Wang",
+      "Yifan Tian",
+      "Zhenqi Tian",
+      "Xiangdong Yang",
+      "Jian Liu"
+    ],
+    "year": 2026,
+    "date_published_online": null,
+    "date_issue": "2026-01",
+    "journal": "Environmental entomology",
+    "doi": "10.1093/ee/nvaf122",
+    "pmid": "41241834",
+    "pmcid": null,
+    "abstract": null,
+    "topics": [
+      "Genetic Diversity"
+    ],
+    "keywords": [
+      "Dowling",
+      "Williams 82",
+      "clip cage",
+      "soybean aphid"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41241834",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41241834/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"aphis glycines\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"aphis glycines\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:40655291",
+    "title": "Harnessing genomic insights to identify antimicrobial traits in Bacillus velezensis MJ06 from Korean soybean-fermented Meju",
+    "authors": [
+      "Yeajin Song",
+      "Eunhye Jo",
+      "Minjeong Kim",
+      "Hyeyoung Lee",
+      "Jaeho Cha"
+    ],
+    "year": 2025,
+    "date_published_online": "2025-05-22",
+    "date_issue": "2025-08",
+    "journal": "Food science and biotechnology",
+    "doi": "10.1007/s10068-025-01901-3",
+    "pmid": "40655291",
+    "pmcid": "PMC12240915",
+    "abstract": null,
+    "topics": [
+      "Genomics and Bioinformatics"
+    ],
+    "keywords": [
+      "Antimicrobial activity",
+      "Antimicrobial compounds",
+      "Bacillus velezensis",
+      "Comparative genome analysis",
+      "Meju",
+      "Whole genome sequencing"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40655291",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40655291/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12240915/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"fermented\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"fermented\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42233663",
+    "title": "Soybean-Derived Soluble Fiber Enhances Antimicrobial Proteins in the Mouse Small Intestine via a Tuft Cell-Group 2 Innate Lymphoid Cell Axis",
+    "authors": [
+      "Arslan Ahmad",
+      "Bambang Dwi Wijatniko",
+      "Cláudia Domingos Mapure Siueia",
+      "Chisato Yanagi",
+      "Yoshiki Ishii",
+      "Shodai Ishikawa",
+      "Ryo Inoue",
+      "Dina Mustika Rini",
+      "Noriyuki Yanaka",
+      "Takuya Suzuki"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-06-03",
+    "date_issue": "2026-06",
+    "journal": "Journal of agricultural and food chemistry",
+    "doi": "10.1021/acs.jafc.6c01854",
+    "pmid": "42233663",
+    "pmcid": "PMC13281540",
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "antimicrobial proteins",
+      "dietary fiber",
+      "tuft cells",
+      "type 2 immunity"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42233663",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42233663/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13281540/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"mouse\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"mouse\""
+      ]
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:41599413",
+    "title": "Nutritional and Antioxidant Profile of Brown Eragrostis tef (Zucc.) Trotter Flour in Blends with Glycine max (L.) Merr. Flour",
+    "authors": [
+      "Shewangzaw Addisu Mekuria",
+      "Kamil Czwartkowski",
+      "Joanna Harasym"
+    ],
+    "year": 2026,
+    "date_published_online": "2026-01-20",
+    "date_issue": "2026-01",
+    "journal": "Molecules (Basel, Switzerland)",
+    "doi": "10.3390/molecules31020365",
+    "pmid": "41599413",
+    "pmcid": "PMC12843889",
+    "abstract": null,
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "amino acid complementation",
+      "antioxidant capacity",
+      "composite flour",
+      "gluten-free",
+      "pasting properties",
+      "protein-starch interactions"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41599413",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41599413/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12843889/",
+    "open_access_verified": true,
+    "verification_status": "REJECTED",
+    "last_verified": null,
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": false,
+      "crossref_status": null,
+      "crossref_title_match": null,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": false,
+      "relevance_reason": "Off-target topic in title: \"flour\"",
+      "retrieved_at": "2026-12-27T07:55:24Z",
+      "notes": [
+        "Off-target topic in title: \"flour\""
+      ]
+    },
+    "genes": []
   }
 ]

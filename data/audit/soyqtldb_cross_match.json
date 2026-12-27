@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-26T16:43:02Z",
+  "checked_at": "2026-12-27T08:00:19Z",
   "soyqtldb_publications_total": 1888,
-  "verified_literature_total": 388,
-  "verified_indexed_in_soyqtldb": 153,
-  "verified_new_not_in_soyqtldb": 235,
-  "pending_review_total": 38,
+  "verified_literature_total": 755,
+  "verified_indexed_in_soyqtldb": 279,
+  "verified_new_not_in_soyqtldb": 476,
+  "pending_review_total": 39,
   "pending_indexed_in_soyqtldb": 3,
-  "rejected_total": 20
+  "rejected_total": 26
 }
