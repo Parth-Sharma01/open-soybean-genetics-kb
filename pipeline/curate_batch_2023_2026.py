@@ -10,8 +10,9 @@ from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2026"[DP] OR "2025"[DP]) AND ("QTL" OR "GWAS" OR "RNA-seq" OR "transcriptome" OR "yield" OR "protein" OR "oil")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2024"[DP] OR "2023"[DP]) AND ("QTL" OR "GWAS" OR "RNA-seq" OR "transcriptome" OR "yield" OR "protein" OR "oil")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2022"[DP] OR "2021"[DP]) AND ("QTL" OR "GWAS" OR "CRISPR" OR "gene" OR "genome" OR "transcriptome")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2020"[DP] OR "2019"[DP] OR "2018"[DP]) AND ("QTL" OR "GWAS" OR "CRISPR" OR "gene" OR "genome" OR "transcriptome")',
+    '("Glycine soja"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("germplasm" OR "cultivar" OR "SNP" OR "locus" OR "resistance")',
 ]
 
 TOPIC_RULES = [
@@ -75,7 +76,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = 40
+    target_new = 120
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
@@ -102,7 +103,7 @@ def main() -> None:
                 continue
 
             year_str = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or ""
-            m_yr = re.search(r"(202[3-6])", year_str)
+            m_yr = re.search(r"(201[89]|202[0-6])", year_str)
             if not m_yr:
                 continue
             year = int(m_yr.group(1))
