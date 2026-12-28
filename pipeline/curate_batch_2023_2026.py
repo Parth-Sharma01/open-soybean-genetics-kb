@@ -10,11 +10,8 @@ from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2026"[DP]) AND ("WRKY" OR "MYB" OR "NAC" OR "bHLH" OR "auxin" OR "ABA" OR "nodule" OR "haplotype")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2025"[DP]) AND ("WRKY" OR "MYB" OR "NAC" OR "bHLH" OR "auxin" OR "ABA" OR "nodule" OR "haplotype")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2024"[DP]) AND ("WRKY" OR "MYB" OR "NAC" OR "bHLH" OR "auxin" OR "ABA" OR "nodule" OR "haplotype")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP]) AND ("WRKY" OR "MYB" OR "NAC" OR "bHLH" OR "auxin" OR "ABA" OR "nodule" OR "haplotype")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("domestication" OR "flowering" OR "photoperiod" OR "nitrogen fixation" OR "mosaic virus")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2026"[DP] OR "2025"[DP]) AND ("QTL" OR "GWAS" OR "RNA-seq" OR "transcriptome" OR "yield" OR "protein" OR "oil")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2024"[DP] OR "2023"[DP]) AND ("QTL" OR "GWAS" OR "RNA-seq" OR "transcriptome" OR "yield" OR "protein" OR "oil")',
 ]
 
 TOPIC_RULES = [
@@ -78,7 +75,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = max(0, 1300 - len(recs))
+    target_new = 40
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
