@@ -7,14 +7,14 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
+from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2026"[DP]) AND ("soybean" OR "Glycine") AND ("protein" OR "oil" OR "yield" OR "root" OR "leaf" OR "gene")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2025"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2024"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP]) AND ("resistance" OR "tolerance" OR "growth" OR "development" OR "synthesis")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("promoter" OR "kinase" OR "transporter" OR "enzyme" OR "family")',
-    '("Glycine max"[Title/Abstract] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP]) AND ("seed" OR "pod" OR "flower" OR "stem" OR "leaf") AND ("regulation" OR "analysis")',
+    '("Glycine max"[Title]) AND ("2026"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "CRISPR" OR "stress" OR "seed" OR "root")',
+    '("Glycine max"[Title]) AND ("2025"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "CRISPR" OR "stress" OR "seed" OR "root")',
+    '("Glycine max"[Title]) AND ("2024"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "CRISPR" OR "stress" OR "seed" OR "root")',
+    '("Glycine max"[Title]) AND ("2023"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "CRISPR" OR "stress" OR "seed" OR "root")',
+    '("soybean"[Title]) AND ("2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("QTL" OR "GWAS" OR "CRISPR" OR "transcriptome" OR "pangenome" OR "nodulation")',
 ]
 
 TOPIC_RULES = [
@@ -78,7 +78,7 @@ def main() -> None:
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
     added = []
-    target_new = max(0, 1500 - len(recs))
+    target_new = max(0, 1250 - len(recs))
 
     for i in range(0, len(candidate_pmids), 40):
         if len(added) >= target_new:
@@ -132,6 +132,10 @@ def main() -> None:
 
             journal = art.findtext(".//Journal/Title") or art.findtext(".//MedlineJournalInfo/MedlineTA") or ""
             if not journal:
+                continue
+
+            rel_ok, _ = is_soybean_genetics_paper({"journal": journal, "title": title, "abstract": abstract})
+            if not rel_ok:
                 continue
 
             ok, cr_ratio = crossref_verify(doi, title)

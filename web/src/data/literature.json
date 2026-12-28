@@ -6558,6 +6558,66 @@
     "genes": []
   },
   {
+    "id": "pmid:42896370",
+    "title": "Mulberry-soybean intercropping reshapes rhizosphere metabolites and microbiota alongside enhanced soybean nodulation",
+    "authors": [
+      "Chaowei Liu",
+      "Jie Li",
+      "Keyan Zhu",
+      "Gang Liu",
+      "Jiang Liu",
+      "Jian Zou",
+      "Gaiqun Huang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111866",
+    "pmid": "42896370",
+    "pmcid": null,
+    "abstract": "Woody perennial-legume intercropping may improve nitrogen-use efficiency, but the belowground links among root-zone configuration, soybean nodulation, rhizosphere chemistry, microbial assembly and nitrogen movement remain unclear. We conducted a greenhouse pot experiment with soybean monoculture (Mono-S), mulberry monoculture (Mono-M), full-contact mulberry-soybean intercropping (Int), and root-separated intercropping with a 30 μm nylon-mesh barrier (Int + B). Physiological and N-related traits were assessed with six pot-level biological replicates, whereas untargeted rhizosphere metabolomics, bacterial full-length 16S rRNA profiling and fungal full-length ITS profiling used three pot-level replicates per treatment-plant component. Relative to Mono-S, Int increased soybean total nodule number by 12.3%, nitrogenase activity by 21.6%, whole-plant N accumulation by 9.1% and shoot dry weight by 26.5%. GmNIN and GmENOD40 transcript abundance was 2.60- and 2.22-fold higher, respectively, in Int-S than in Mono-S. Metabolomics revealed broad, host-specific treatment-associated shifts across multiple chemical classes, while selected putatively annotated soybean isoflavonoids and mulberry flavonoids showed contrasting response patterns. Host-specific PERMANOVA revealed significant differences in bacterial and fungal community composition. 15N label applied to soybean-side soil was recovered in mulberry roots, stems and leaves under both intercropping configurations, indicating recovery of soil-applied 15N label in mulberry. Mean land equivalent ratios exceeded 1 in both treatments and differed significantly. Cross-omics associations were largely treatment-structured, highlighting the need for targeted validation of specific metabolite-microbe relationships. Overall, full root-zone continuity was associated with the strongest coordinated soybean symbiotic and growth responses, while both intercropping configurations produced distinct rhizosphere restructuring. These findings provide a framework for understanding rhizosphere-mediated interactions in woody perennial-legume intercropping systems.",
+    "topics": [
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Biological nitrogen fixation",
+      "Intercropping",
+      "Rhizosphere microbiome",
+      "Soybean nodulation",
+      "Stable-isotope tracing"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42896370",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42896370/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:54Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:42884900",
     "title": "Integrative GWAS and Transcriptome Analysis Reveal Genetic Architecture and Candidate Genes for Drought Tolerance During Soybean Germination",
     "authors": [
@@ -8697,6 +8757,73 @@
       "url": null,
       "checked_at": "2026-12-27"
     }
+  },
+  {
+    "id": "pmid:42747149",
+    "title": "Enhanced eugenol biosynthesis through GmEGS overexpression confers broad-spectrum pathogen protection in soybean",
+    "authors": [
+      "Menghua Zhang",
+      "Sen Yang",
+      "Ning Xu",
+      "Jingxue Li",
+      "Longxiaoran Liu",
+      "Yaxuan Zhang",
+      "Biao Ding",
+      "Tengfei Liu",
+      "Ming Wang",
+      "Bo Yang",
+      "Kaixuan Duan",
+      "Yuanchao Wang"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Journal of integrative plant biology",
+    "doi": "10.1111/jipb.70396",
+    "pmid": "42747149",
+    "pmcid": null,
+    "abstract": "Soybean is a major source of plant protein and oil, yet its production is severely constrained by diverse pathogen infections. Here, we identify eugenol as a pathogen-induced defense metabolite in soybean with broad-spectrum antimicrobial activity against fungal, oomycete, and bacterial pathogens. Pathogen-associated molecular patterns (PAMPs), including Flg22, Chitin, and Elicitin, strongly induced soybean eugenol synthase (GmEGS) genes and promoted eugenol accumulation. Phylogenetic and expression analyses identified five GmEGS genes, among which GmEGS1a, GmEGS1c, and GmEGS2a were strongly induced by PAMPs and pathogen infection. Eugenol inhibited mycelial growth, spore germination, and zoospore release, while transcriptome analyses of Phytophthora sojae and Fusarium graminearum showed disruption of central carbon, amino acid, and membrane-associated metabolic pathways. In soybean, exogenous eugenol induced antioxidant metabolism and protein homeostasis without activating canonical immune responses, consistent with a protective effect associated with its antimicrobial activity rather than canonical immune activation. Overexpression of GmEGS1a or GmEGS1c increased endogenous eugenol accumulation and conferred broad-spectrum disease resistance without detectable growth penalties. Moreover, exogenous eugenol reduced disease severity in soybean, rice, maize, and tomato. Together, our findings establish GmEGS-mediated eugenol biosynthesis as an inducible chemical defense pathway and highlight eugenol as a promising natural antimicrobial compound for sustainable crop protection.",
+    "topics": [
+      "Functional Genomics",
+      "Disease Resistance",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "GmEGS",
+      "PAMPs",
+      "broad‐spectrum antimicrobial",
+      "eugenol",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42747149",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42747149/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.982,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:50:03Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
   },
   {
     "id": "pmid:42747128",
@@ -12022,6 +12149,71 @@
     "genes": []
   },
   {
+    "id": "pmid:42555894",
+    "title": "Characterization of the MLO gene family in Glycine max and its role in rust infection",
+    "authors": [
+      "Matheus Mertz Ribeiro",
+      "Liliane Santana Oliveira",
+      "Bruna Barbosa Avelino",
+      "Valéria Yukari Abe",
+      "Fernanda Machado Castanho",
+      "Ivani de Oliveira Negrão Lopes",
+      "Adriana Brombini Dos Santos",
+      "Danielle C Gregório da Silva",
+      "Ricardo V Abdelnoor",
+      "Francismar Corrêa Marcelino-Guimarães"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Genome",
+    "doi": "10.1139/gen-2025-0125",
+    "pmid": "42555894",
+    "pmcid": null,
+    "abstract": "The MLO gene family plays a critical role in plant-pathogen interactions, regulating susceptibility and resistance to fungal diseases. In this study, we performed a genome-wide characterization of the MLO genes in soybean (Glycine max), integrating structural analysis, phylogenetic classification, expression profiling, functional validation by virus-induced gene silencing (VIGS), and SNP mining. We identified 40 MLO genes, including a novel member (GmMLO25) with an unusually small MLO domain (93 aa). Protein length varied from 130 to 600 aa, with differences in the number of transmembrane domains and conserved motifs, including calmodulin-binding domains (CaMBDs). Analysis of SNPs in coding sequences revealed missense substitutions affecting conserved motifs and transmembrane regions, particularly in clade V genes. RNA-seq and RT-qPCR analyses revealed differential regulation of clade V members between resistant (Rpp5) and susceptible (BRS 184) genotypes during Phakopsora pachyrhizi infection. Functional validation by VIGS demonstrated that silencing multiple clade V genes did not reduce the number of uredinia but drastically reduced fungal sporulation. This study identified GmMLO38 as a functional susceptibility gene in soybean and as a prime target for gene editing or RNAi-based strategies to enhance resistance to Asian soybean rust (ASR).",
+    "topics": [
+      "Functional Genomics",
+      "Disease Resistance",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Glycine max",
+      "MLO genes",
+      "Phakopsora pachyrhizi",
+      "gene silencing",
+      "susceptibility genes"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42555894",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42555894/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.955,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:00Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:42550823",
     "title": "Genetic diversity and yield trait associations in soybean germplasm using SSR markers",
     "authors": [
@@ -15208,6 +15400,133 @@
     "genes": []
   },
   {
+    "id": "pmid:42235244",
+    "title": "Metal nanoparticles enhance ROS scavenging, nitrogen metabolism, and stress-responsive pathways to improve soybean yield and seed quality",
+    "authors": [
+      "Ghulam Muhae-Ud-Din",
+      "Fuhan Zhong",
+      "Muhammad Jabran",
+      "Yong Wang",
+      "Guy Smagghe",
+      "Xiaoli Sun",
+      "Mingzhe Sun"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111363",
+    "pmid": "42235244",
+    "pmcid": null,
+    "abstract": "Gold (Au)-nanoparticles (NPs), silver (Ag)-NPs, zinc oxide (ZnO)-NPs, and copper (Cu)-NPs were tested under field-relevant conditions to dissect their functional roles in soybean growth regulation, nitrogen assimilation, stress defense and seed metabolite composition. NPs accelerated vegetative development, enhanced photosynthetic performance, biomass increase and root-shoot integration. Cu-NPs produced the strongest effects, increasing shoot and root biomass by +25% and +48%, respectively, while ZnO-NPs promoted root elongation (+28%). Reinforcement of nitrogen metabolism was observed in case of Cu-NPs via increased nodulation and ureide accumulation. Cu-NPs and ZnO-NPs enhanced antioxidant enzyme activities and defense-related enzymes, coupled with transcriptional upregulation of stress-responsive genes. Yield components (grain number, 100-seed weight) improved in parallel with metabolic reprogramming, with ZnO-NPs achieving the highest enhancement (+52%). NP application also optimized protein storage, amino acid and fatty acid composition, and micronutrient allocation, establishing the possibility of a direct interaction of nanoparticles with the seed metabolism. However, the impacts of Au-NPs and Ag-NPs were not prominent as compared to Cu-NPs and ZnO-NPs. Our findings identify Cu-NPs and ZnO-NPs as biostimulants that integrate biochemical, physiological, and genetic processes to improve growth and yield in soybean.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Antioxidant enzymes",
+      "Growth stimulation",
+      "Nanoparticles",
+      "ROS scavenging",
+      "Root nodules",
+      "Soybean",
+      "Yield enhancement"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42235244",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42235244/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:50:14Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42224745",
+    "title": "GmSOD from Glycine max fine-tunes H2O2 homeostasis to coordinate antioxidant defense and citrate exudation under aluminum stress in Nicotiana benthamiana",
+    "authors": [
+      "Chaoqun Zeng",
+      "Dannan Fan",
+      "Jingyi Hao",
+      "Hongjuan Nian",
+      "Huini Xu",
+      "Yuanshuang Wu",
+      "Xing Zhao",
+      "Kunzhi Li"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111425",
+    "pmid": "42224745",
+    "pmcid": null,
+    "abstract": "Aluminum (Al) toxicity in acidic soils severely inhibits root growth. While enhanced antioxidant defense and organic acid exudation are both known Al tolerance mechanisms, how these processes are coordinated remains unclear. This study investigates whether and how the soybean (Glycine max) superoxide dismutase gene GmSOD (GenBank accession no. M64267.1) orchestrates these responses via modulation of hydrogen peroxide (H2O2) signaling. Wild-type (WT) and GmSOD-overexpressing transgenic tobacco (Nicotiana benthamiana) lines ST7 were exposed to Al stress (0-400 μM). A combination of physiological assays, biochemical activity measurements, gene expression analysis (quantitative RT-PCR), protein-protein interaction studies (co-immunoprecipitation), and multivariate factor analysis was employed to dissect the response pathways. GmSOD overexpression conferred superior Al tolerance, as evidenced by better-maintained root growth in ST7 under moderate stress (≤200 μM). The transgenic line ST7 exhibited a stronger antioxidant system, resulting in lower H2O2 and malondialdehyde (MDA) accumulation. Crucially, under moderate Al stress, ST7 maintained root tips H2O2 within a narrow signaling range (0.35-0.6 μmol g-1 FW). This specific H2O2 level promoted the phosphorylation of plasma membrane (PM) H+-ATPase (Gene: NtAHA2, GenBank Accession no: M80490) and enhanced its interaction with 14-3-3 proteins, leading to increased H+-pump activity and a significant boost in citrate exudation. In contrast, under severe stress (400 μM), H2O2 accumulated to toxic levels (>1.0 μmol g-1 FW), inhibiting this pathway. Factor analysis distilled ten stress-response variables into two principal components-\"Antioxidant Capacity\" and \"Al Toxicity Index\"-quantitatively demonstrating that ST7 maintains a favorable balance at higher Al concentrations than WT. We propose a novel model in which GmSOD-mediated fine-tuning of H2O2 homeostasis plays a dual role: it directly alleviates oxidative damage and, at a specific low concentration, acts as a signal to activate the PM H+-ATPase-dependent citrate exudation pathway. This coupling of internal redox control with external detoxification constitutes a key integrative mechanism for Al tolerance, offering strategic insights for crop improvement.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Aluminum stress",
+      "Citrate exudation",
+      "H(2)O(2) homeostasis",
+      "Plasma membrane H(+)-ATPase",
+      "Reactive oxygen species signaling",
+      "Superoxide dismutase"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42224745",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42224745/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:44:16Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:42221884",
     "title": "Pan-genome analysis of soybean terpene synthase identifies GmTPS20 as a defense-related linalool synthase",
     "authors": [
@@ -16705,6 +17024,67 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:42077179",
+    "title": "Metabolic Regulations of Glycine max Induced by Potassium Nanoparticles Under Simulated Salinity Conditions: A Comparative Morpho-Physiological Aspect",
+    "authors": [
+      "Xue Huang",
+      "Umm E Hani",
+      "Tuba Tariq",
+      "Khadim Hussain",
+      "Sana Batool",
+      "Ghazala Mustafa",
+      "Mansour Ghorbanpour",
+      "Murtaza Hasan"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Physiologia plantarum",
+    "doi": "10.1111/ppl.70918",
+    "pmid": "42077179",
+    "pmcid": null,
+    "abstract": "Crop productivity is a major concern in modern agriculture due to fluctuating environmental conditions, such as salinity. This study aims to explore the green-synthesized potassium nanoparticles (K-NPs) mediated metabolic regulations, including improved ion homeostasis, photosynthetic efficiency, and antioxidative defense mechanisms in soybean (Glycine max var. Soygold) under salinity stress. The K-NPs were green synthesized using the leaf extract of Cordia myxa L. and then characterized using UV-Vis spectroscopy, high-resolution transmission electron microscopy (HRTEM), and zeta potential. Soybean seedlings were treated with 0, 30, 60, and 90 mg L-1 of K-NPs along with salinity stress of 30, 60, and 90 mg L-1 NaCl at 3, 7, and 14 days of plant growth. After the treatments, morphological, biochemical and antioxidant activities were measured. The plant root/shoot lengths were enhanced by 9% and 59%, respectively, while the number of leaves was increased by 32%, fresh biomass by 84%, and dry weight by 105% under K-NPs treatments compared to control. K-NPs at 30 and 60 mg L-1showed non-significant results under 60 and 90 mg L-1 NaCl concentrations, but highly significant results were observed at 90 mg L-1 K-NPs under 30 and 90 mg L-1 NaCl concentrations. The 90 mg L-1 K-NP concentration improved the root/shoot lengths of soybean seedlings by 33% and 132%, respectively. The number of leaves were increased by 38%, the plant fresh biomass by 22%, and dry weight by 133% as compared to lower concentrations under salinity stress. Furthermore, phenolic contents, secondary metabolites, and ionic homeostasis were also increased in the presence of 90 mg L-1 K-NPs under 90 mg L-1 NaCl salinity stress. When exposed to salt stress, K-NPs treatment increased antioxidant enzymes (SOD, CAT, and POX) more than the salt stressed control. Taken together, these results suggest that K-NPs are effective nanomaterials for plant growth enhancement by regulating the defense mechanisms of soybean to cope with salt stress conditions. The findings could help in the designing and optimization of nanomaterial-based fertilizers in order to achieve sustainable agriculture.",
+    "topics": [
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "ion homeostasis",
+      "potassium nanoparticles",
+      "salinity stress",
+      "secondary metabolites",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "42077179",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42077179/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.987,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:44:26Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -18982,6 +19362,69 @@
     "genes": []
   },
   {
+    "id": "pmid:41758383",
+    "title": "Targeted expression of Glycine max isoflavone synthase enhances daidzein and genistein content in soybean",
+    "authors": [
+      "Nandakumar Vidya",
+      "Krishnagowdu Saravanan",
+      "Jayachandran Halka",
+      "Kumaresan Kowsalya",
+      "Packiaraj Gurusaravanan",
+      "Muthukrishnan Anand",
+      "Gomathi Selvavinayagam",
+      "Jesudass Joseph Sahayarayan",
+      "Muthukrishnan Arun"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Transgenic research",
+    "doi": "10.1007/s11248-026-00485-w",
+    "pmid": "41758383",
+    "pmcid": null,
+    "abstract": "Isoflavonoids are key secondary metabolites in leguminous plants that play essential roles in plant physiology and provide significant health benefits to humans. In the isoflavone biosynthetic pathway, isoflavone synthase (IFS) catalyzes the conversion of naringenin and liquiritigenin into the bioactive isoflavones genistein and daidzein. This study aimed to enhance genistein and daidzein accumulation in soybean seeds through genetic engineering. Agrobacterium tumefaciens strain EHA105 harboring the binary vector pCAMBIA1301 containing GmIFS under the control of a seed-specific promoter (Gmβ-conglycinin) was used to transform modified half-seed explants of soybean cv. JS335. Hygromycin-B-resistant plants were regenerated, hardened, and confirmed by histochemical GUS assay. Molecular analysis by PCR validated the presence of the GmIFS transgene, yielding a 700 bp amplicon. Biochemical analysis revealed that seeds of T₀ transgenic plants showed a 1.53-fold increase in total phenolic content and a 3.67-fold increase in flavonoid content compared to non-transformed controls. Antioxidant assays demonstrated significantly higher DPPH radical-scavenging activity and ferric-reducing antioxidant power (FRAP) in GmIFS-overexpressing plants. HPLC analysis further indicated that transgenic seeds accumulated, on average, 4.07-fold higher daidzein and 1.75-fold higher genistein levels relative to control plants. qRT-PCR analysis showed significantly elevated GmIFS expression in immature cotyledons, mature cotyledons, and seeds of transgenic plants. Overall, these results demonstrate that GmIFS overexpression effectively enhances isoflavone production in soybean seeds, highlighting the potential of metabolic engineering of biosynthetic pathway genes to improve nutritional quality.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Glycine max",
+      "Isoflavone synthase",
+      "Isoflavones",
+      "Soybean seeds",
+      "Targeted expression"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41758383",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41758383/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:44:45Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:41755637",
     "title": "Glycine max Jumonji C domain-containing proteins JMJ19/20 exhibit endopeptidase activity and interact with LUXs to mediate flowering time",
     "authors": [
@@ -20549,6 +20992,68 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:41604778",
+    "title": "GmFIP37, a core m6A methyltransferase in soybean (Glycine max), confers salt and drought tolerance via synergistic regulation of m6A modification and antioxidant-osmolyte homeostasis",
+    "authors": [
+      "Peng Chen",
+      "Xu Wang",
+      "Meiling Qu",
+      "Caijin Wang",
+      "Dengjie Luo"
+    ],
+    "year": 2026,
+    "date_published_online": "2026",
+    "date_issue": "2026",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2026.111082",
+    "pmid": "41604778",
+    "pmcid": null,
+    "abstract": "RNA N6-methyladenosine (m6A) modification, the most abundant epigenetic modification in eukaryotic mRNAs, regulates gene expression via modulating mRNA translation, degradation, and other post-transcriptional processes, and is critical for plant growth, development, and abiotic stress responses. Soybean (Glycine max), a globally vital food and oil crop, suffers severe yield and quality losses under salt and drought stresses; however, the functions of m6A regulatory genes, especially methyltransferases, in soybean abiotic stress responses remain largely uncharacterized. In this study, four GmFIP37 genes were identified in the soybean genome. Bioinformatic analyses revealed that GmFIP37 proteins have conserved physicochemical properties, harbor the core WTAP functional domain, and their promoters contain abundant abiotic stress-responsive cis-acting elements. Expression pattern analysis showed GmFIP37 are ubiquitously expressed across soybean tissues (with the highest expression in stems and roots) and are rapidly induced under salt and PEG (drought-mimic) stresses. Subcellular localization assays confirmed GmFIP37 localizes to the nucleus. Functional validation demonstrated that heterologous expression of GmFIP37c in the yeast Saccharomyces cerevisiae strain INVSc1 significantly enhanced yeast tolerance to salt and drought stresses. Overexpression of GmFIP37c in soybean hairy root composite plants increased total root m6A content, improved growth traits (e.g., root length, root surface area, plant height), and enhanced salt tolerance via increasing antioxidant enzyme (SOD, POD) activities and osmolyte (proline, betaine) contents while reducing reactive oxygen species (ROS) accumulation. Conversely, virus-induced gene silencing (VIGS) of GmFIP37c in soybean reduced salt and drought tolerance. Additionally, heterologous overexpression of GmFIP37c in Arabidopsis thaliana promoted seedling growth and improved tolerance to both stresses. Collectively, our findings indicate that GmFIP37 acts as a key component of the soybean m6A methyltransferase complex and positively regulates soybean responses to salt and drought stresses by modulating m6A modification. This study provides novel insights into the epigenetic regulatory mechanisms underlying soybean abiotic stress tolerance and lays a foundation for the genetic improvement of stress-resistant soybean varieties.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Disease Resistance",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Abiotic stress",
+      "GmFIP37",
+      "Methyltransferase",
+      "N6-methyladenosine (m(6)A)",
+      "Soybean (Glycine max)"
+    ],
+    "source_database": "PubMed",
+    "source_id": "41604778",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/41604778/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:44:55Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -32433,6 +32938,134 @@
     "genes": []
   },
   {
+    "id": "pmid:40862337",
+    "title": "Biochemical and Biophysical Investigation of a Calmodulin-Like Protein From Glycine max Delineates Its Role as a Calcium Sensor During Herbivory",
+    "authors": [
+      "Manisha Yadav",
+      "Indrakant Kumar Singh",
+      "Md Imtaiyaz Hassan",
+      "Archana Singh"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Physiologia plantarum",
+    "doi": "10.1111/ppl.70480",
+    "pmid": "40862337",
+    "pmcid": null,
+    "abstract": "The environment surrounding plants is far from stable, compelling the plant to perceive and adapt to numerous biotic and abiotic constraints, including insect attacks. The perception of a feeding insect typically entails the identification of herbivore-associated molecular patterns causing a sequential increase in cytosolic Ca2+ levels. Calmodulin-like proteins (CMLs) are Ca2+ sensor proteins with conserved EF-hands, which decode Ca2+ signals to generate a stress-specific response. Although few of the CMLs have been investigated and their role in plant defence has been deciphered in model plants, the role of CMLs as a Ca2+ sensor protein and their interaction mechanism with calcium and downstream targets remains poorly understood in leguminous crop plants. Herein, we demonstrated the presence of a Ca2+ signature in Glycine max during herbivory. Gene expression analysis of GmCML77 (a member of the CML family) indicated its upregulation during S. litura infestation. Phylogenetic analysis and in silico studies predicted GmCML77 as a Ca2+ binding protein. Employing computational modelling and MD simulations, we showed that GmCML77 has predominantly α-helical conformation with 3 functional Ca2+ binding loops. Also, Ca2+ binding initiates an expansion of tertiary structure, leading to the exposure of hydrophobic residues that may be implicated in its interaction with target proteins. Moreover, gel shift assay and CD spectroscopy results confirmed the Ca2+ binding ability of GmCML77. Our study demonstrated that GmCML77 is a functional calcium-binding protein, which exhibits conformational changes on Ca2+ binding and acts as a Ca2+ sensor during insect infestation.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Ca2+ binding protein",
+      "Ca2+ signature",
+      "EF‐hand motif",
+      "MD simulation"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40862337",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40862337/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.96,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:28Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:40859159",
+    "title": "Genome-wide investigation of peptides containing tyrosine sulfation (PSY) gene family: identification, evolutionary and expression analysis in soybean (Glycine max L.)",
+    "authors": [
+      "Mahipal Singh Kesawat",
+      "Swati Manohar",
+      "Ankit Anand",
+      "Salman Freeh Alamery",
+      "Meenakshi Badu",
+      "Mandakini Kabi",
+      "Ankita Mohanty",
+      "Islavath Suresh Naik",
+      "Santosh Kumar",
+      "Bhagwat Singh Kherawat",
+      "Vinay Kumar",
+      "Sangram K Lenka",
+      "Shreya Verma",
+      "Harsha Shrivastava",
+      "Giriraj Kumawat",
+      "Fred Bwayo Masika"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "BMC plant biology",
+    "doi": "10.1186/s12870-025-07052-1",
+    "pmid": "40859159",
+    "pmcid": "PMC9964777",
+    "abstract": "Soybean is a fundamental oilseed crop, recognized for its notable protein and oil levels. Tyrosine Sulfation (PSY) genes play an essential role in plant growth, development, and responses to stress. However, the precise functions and mechanisms regulated by PSY are still being explored. Currently, there is insufficient information on the PSY gene family in soybean. Therefore, this study conducted a comprehensive genome-wide survey to detect and PSY family members were categorized in soybean. The phylogenetic analysis revealed that PSY family was categorized into nine distinct groups. Further, we precisely mapped the locations of the 12 GmPSY genes across seven soybean chromosomes. Examination of gene duplication revealed six pairs of duplicated genes within the PSY gene family in soybean. A consistent gene structure pattern was observed among GmPSY gene family members. The alignment of GmPSY protein amino acid sequences revealed a conserved PSY domain present in all proteins. Furthermore, RNA-seq data from the Soybean Expression Atlas revealed varying expression patterns of GmPSY genes across different tissues. To validate the expression profiles, qRT-PCR analysis was performed on selected GmPSY genes using root tissues from contrasting soybean accessions. In addition, identified eight out of the 12 GmPSY genes as targets for ten specific miRNAs. Moreover, we constructed a protein-protein interaction network to explore the connections between GmPSY and other soybean proteins. Thus, these discoveries lay a robust groundwork for future research aimed at elucidating the specific roles of GmPSY members across different tissues and under various stress conditions in soybean.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "GmPSY",
+      "Cis-regulatory elements",
+      "Gene expression",
+      "MiRNA",
+      "Protein-protein interaction and soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40859159",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40859159/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9964777/",
+    "open_access_verified": true,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:31Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:40859024",
     "title": "The phytochrome-interacting factor PIL13 enhances water use efficiency under fluctuating light and drought resilience in rice and soybean",
     "authors": [
@@ -36659,6 +37292,67 @@
     "genes": []
   },
   {
+    "id": "pmid:40267531",
+    "title": "Flux in the field: genome-scale modelling reveals changes in soybean (Glycine max) seed reserve metabolism under drought stress",
+    "authors": [
+      "Christina Cleo Vinson",
+      "Erica Mangaravite",
+      "Humberto Nasser Louro Lopes",
+      "Eduardo Luís Menezes de Almeida",
+      "Eduard Kerkhoven",
+      "João Vitor Vieira Barros",
+      "Maria Lucrecia Gerosa Ramos",
+      "Walter Ribeiro Quadros Junior",
+      "Thomas Christopher Rhys Williams"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2025.109905",
+    "pmid": "40267531",
+    "pmcid": null,
+    "abstract": "Soybean (Glyine max) is particularly sensitive to drought stress during reproductive growth, which causes decreased productivity. Rates of reserve accumulation are altered, indicating perturbations in source-sink relations between different organs and in the metabolism of the developing seeds. Here we performed field experiments using controlled irrigation and in silico flux balance analysis to determine how drought alters the mobilisation of reserves in vegetative organs and their accumulation in the seed. Reduced irrigation resulted in stomatal closure and lower rates of photosynthesis and transpiration, together with earlier senescence in leaves and stems, characterized by decreases in starch, nitrogen and fatty acids. On the other hand, seed reserve accumulation, demonstrated by decreasing starch and increasing nitrogen, fatty acids and raffinose series oligosaccharides occurred earlier under stress. This shift in development, with a shortened period of grain filling, ultimately resulted in decreased productivity. The experimental data was used to constrain a genome-scale metabolic model of soybean, and flux balance analysis of seed metabolism predicted that whilst stress affected metabolism the relative distribution of fluxes showed a degree of robustness. Simulations performed with different rates of photon usage support multiple possible roles for seed photosynthesis in reserve accumulation. Overall drought leads to earlier senescence and a shorter window for seed filling that together with alterations in seed metabolism results in reduced productivity.",
+    "topics": [
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Drought stress",
+      "Flux balance analysis",
+      "Genome scale model",
+      "Seed reserves"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40267531",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40267531/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:39Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:40262190",
     "title": "Sugar Transporter GmSWEET20 Contributes to the Resistance of Soybean to Cyst Nematode",
     "authors": [
@@ -36856,6 +37550,69 @@
     "genes": []
   },
   {
+    "id": "pmid:40168859",
+    "title": "Identification of miRNA-mRNA regulatory network during the germination of soybean seed (Glycine max) and the role of Gma-miR1512a-GmKIN10 interaction",
+    "authors": [
+      "Yiqiang Han",
+      "Hongyan Zhao",
+      "Yamei Gao",
+      "Haonan Chen",
+      "Jidao Du",
+      "Zheng Hu"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2025.109853",
+    "pmid": "40168859",
+    "pmcid": null,
+    "abstract": "Seed germination is a key and complex physiological process in plant life, including soybeans. Here, we explored the miRNA-mRNA transcriptome changes and the key genes in the germination stages of the soybean. Morphological analysis showed that the imbibition of seeds was completed at 12 h, and the embryo broke through the seed coat at 36 h. During seed germination, mRNA and miRNA sequencing identified 20845 differentially expressed mRNAs (DEMs) and 421 differentially expressed miRNAs (DEMIs) at three specific time points: 12 h, 36 h, and 108 h. KEGG enrichment revealed that plant hormone signal transduction, plant-pathogen interaction and MAPK signaling pathway-plant were the crucial biological processes for seed germination. ABA and GA related DEMs on plant hormone signal transduction were abundant. miRNA-mRNA integrated analysis showed that 5170 miRNA-mRNA pairs were found. During germination, 20 significant miRNA-mRNA interactions were identified, involving the top 10 differentially expressed miRNAs (DEMIs) and 198 differentially expressed mRNAs (DEMs). Interestingly, the expression level of Gma-miR1512a increased significantly during soybean seed germination. This miRNA specifically regulates GmKIN10, homologous to AtKIN10, which mediates germination. To verify this interaction, co-agroinjection of GmKIN10-GFP/GUS and Gma-miR1512a into tobacco leaves demonstrated that Gma-miR1512a can inhibit GmKIN10 expression by cleaving its target site. Furthermore, the function of Gma-miR1512a-GmKIN10 were verified by overexpression transgene. Although Arabidopsis seeds overexpressing Gma-miR1512a (OE-Gma-miR1512a) showed no significant differences in germination indices compared to wild-type (WT) seeds, those overexpressing GmKIN10 (OE-GmKIN10) exhibited significantly lower germination indices. The seeds germination index of GmKIN10 and Gma-miR1512a double overexpression lines recovered. Additionally, the yeast two-hybrid assay, protein interaction prediction,and molecular docking all showed that GmKIN10 might interact with GmPP2A and GmDSP4. This study identified a complex miRNA-mRNA regulatory network that plays a crucial role in soybean seed germination. Specifically, Gma-miR1512a was found to regulate GmKIN10, significantly influencing germination rates and hormone signaling pathways.",
+    "topics": [
+      "Functional Genomics",
+      "Disease Resistance",
+      "Seed Composition",
+      "Genomics and Bioinformatics"
+    ],
+    "keywords": [
+      "GmKIN10",
+      "Gma-miR1512a",
+      "Seed germination",
+      "Soybean",
+      "mRNAs",
+      "miRNAs"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40168859",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40168859/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:44Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:40158630",
     "title": "Physiological functions of the transcription factor GmZAT10-1 gene involved in the salt stress adaptation in soybean",
     "authors": [
@@ -36976,6 +37733,193 @@
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:40125797",
+    "title": "Functional genomics dissection of the nodulation autoregulation pathway (AON) in soybean (Glycine max)",
+    "authors": [
+      "Peter M Gresshoff",
+      "Chao Su",
+      "Huanan Su",
+      "April Hastwell",
+      "Yanyan Cha",
+      "Mengbai Zhang",
+      "Estelle B Grundy",
+      "Xitong Chu",
+      "Brett J Ferguson",
+      "Xia Li"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Journal of integrative plant biology",
+    "doi": "10.1111/jipb.13898",
+    "pmid": "40125797",
+    "pmcid": null,
+    "abstract": "The combination of mutation-based genetics and functional genomics has allowed a detailed dissection of the nodulation-induction and autoregulation of nodulation (AON) pathways of soybean. Applicable to all legumes, nodulation is induced by Rhizobium/Bradyrhizobium-produced lipopolysaccharides (Nod factors), perceived by Nod factor receptors (NFR1/NFR5 dimers), leading to cortical and pericycle cell divisions. These induce the production of CLAVATA3-like (CLE) peptides, which travel in the xylem to the shoot, where they are perceived by a receptor complex including a leucine-rich repeat (LRR) receptor kinase, encoded by GmNARK, LjHAR1, MtSUNN and closely related receptors in other legumes like Phaseolus vulgaris (common bean), Pisum sativum (pea), and Glycine soja. The activated receptor complex negatively regulates by phosphorylation of the constitutive synthesis of miR2111 in the shoot. This is normally is translocated via the phloem to the entire plant body, initiating suppression of a root-expressed Kelch repeat-containing F-box protein \"Too Much Love (TML),\" which in turn suppresses the nodule initiation cascade. Nodulation is therefore permitted during a developmental window between the induction and progress of the nodulation/cell division/infection cascade during the first few days after inoculation and the functional \"readiness\" of the AON cascade, delayed by the root-shoot-root loop. Loss-of-function mutations in GmNARK and LjTML result in excessive nodulation (supernodulation/hypernodulation/supernummary nodulation) as well as localized tolerance to externally applied nitrate. Recent analyses have indicated an interaction of the AON with lateral root formation as well as with the autoregulation of mycorrhization (AOM). Further details of the parallel functions of key points in this regulatory loop remain to be elucidated.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "autoregulation of nodulation",
+      "legumes",
+      "soybean",
+      "symbiotic nodulation"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40125797",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40125797/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.98,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:23Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:40114086",
+    "title": "Genome-wide identification of the P4ATPase gene family and its response to biotic and abiotic stress in soybean (Glycine max L.)",
+    "authors": [
+      "Jingjing Wei",
+      "Gaoyang Zhang",
+      "Huanhuan Lv",
+      "Saidi Wang",
+      "Xingyu Liu",
+      "Yanli Qi",
+      "Zhongke Sun",
+      "Chengwei Li"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "BMC genomics",
+    "doi": "10.1186/s12864-025-11468-2",
+    "pmid": "40114086",
+    "pmcid": "PMC11612459",
+    "abstract": "Soybean is an important legume crop and has significant agricultural and economic value. P4-ATPases (aminophospholipid ATPases, ALAs), one of the classes of P-type ATPases, can transport or flip phospholipids across membranes, creating and maintaining lipid asymmetry and playing crucial roles in plant growth and development. To date, however, the ALA gene family and its expression patterns under abiotic and biotic stresses have not been studied in the soybean genome. A total of 27 GmALA genes were identified in the soybean genome and these genes were unevenly distributed on 15 chromosomes and classified into five groups based on phylogenetic analysis. The GmALAs family had diverse intron-exon patterns and a highly conserved motif distribution. A total of eight domains were found in GmALAs, and all GmALAs had conserved PhoLip_ATPase_C, phosphorylation and transmembrane domains. Cis-acting elements in the promoter demonstrated that GmALAs are associated with cellular development, phytohormones, environmental stress and photoresponsiveness. Analysis of gene duplication events revealed 24 orthologous gene pairs in soybean and synteny analysis revealed that GmALAs had greater collinearity with AtALAs than with OsALAs. Evolutionary constraint analyses suggested that GmALAs have undergone strong selective pressure for purification during the evolution of soybeans. Tissue-specific expression profiles revealed that GmALAs were differentially expressed in roots, stems, seeds, flowers, nodules and leaves. The expression pattern of these genes appeared to be diverse in the different developmental tissues. Combined transcriptome and qRT-PCR data confirmed the differential expression of GmALAs under abiotic (dehydration, saline, low temperature, ozone, light, wounding and phytohormones) and biotic stresses (aphid, fungi, rhizobia and rust pathogen). In summary, genome-wide identification and evolutionary and expression analyses of the GmALAs gene family in soybean were conducted. Our work provides an important theoretical basis for further understanding GmALAs in biological functional studies.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Disease Resistance"
+    ],
+    "keywords": [
+      "Bioinformatics analysis",
+      "Expression patterns",
+      "P4-ATPases",
+      "Stress response"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40114086",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40114086/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11612459/",
+    "open_access_verified": true,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:09Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:40106154",
+    "title": "Photoperiod-mediated rapid generation advancement in soybean (Glycine max (L.) Merr.)",
+    "authors": [
+      "Ambika Rajendran",
+      "Ayyagari Ramlal",
+      "Dhandapani Raju",
+      "Manisha Saini",
+      "Pinkal Bishnoi",
+      "Sreeramanan Subramaniam"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Photosynthesis research",
+    "doi": "10.1007/s11120-025-01144-7",
+    "pmid": "40106154",
+    "pmcid": null,
+    "abstract": "Soybean is a short-day crop and the long-duration variety takes 120 days for maturity. A protocol for rapid generation advancement in soybean breeding is worthwhile keeping in view its utility. The study emphasizes standardisation of physical conditions, especially using warm white and cool white light-emitting diodes to hasten flowering and pod setting in soybean (DS9712 genotype). Complete open flowers were obtained with a 16 L/8D (dark/light) photoperiod in 30 days. The results also highlighted the application of interventions of physical conditions and inputs, especially during the reproductive phase to shorten the seed-to-seed generation time by around 15 days in a low-cost method for soybean breeding. Breeding will be revolutionised in case economic speed breeding is combined with modern breeding technologies, thereby resulting in more generations per year.",
+    "topics": [
+      "Yield and Agronomic Traits",
+      "Molecular Breeding"
+    ],
+    "keywords": [
+      "Generation advancement",
+      "Generation time",
+      "Photoperiod",
+      "Protocol",
+      "Soybean",
+      "Speed breeding"
+    ],
+    "source_database": "PubMed",
+    "source_id": "40106154",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/40106154/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:10Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -37243,6 +38187,69 @@
     "genes": []
   },
   {
+    "id": "pmid:39970081",
+    "title": "A Novel Quantitative Trait Locus Reduces Fusarium graminearum Infection in Glycine max Seedlings",
+    "authors": [
+      "Christopher Detranaltes",
+      "Charles Quigley",
+      "Qijian Song",
+      "Jianxin Ma",
+      "Guohong Cai"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Phytopathology",
+    "doi": "10.1094/PHYTO-11-24-0364-R",
+    "pmid": "39970081",
+    "pmcid": null,
+    "abstract": "Over the past 5 years, seedling diseases have caused an average annual loss of $21.8 million worth of United States' soybean (Glycine max) production, with Fusarium graminearum (teleomorph Gibberella zeae) emerging as a significant threat within the seedling disease complex. Its cross-pathogenicity on wheat and maize, along with increasing reports of fungicide resistance, highlights the need for improved genetic resistance in soybean. In a previous germplasm screening and genome-wide association study, we identified a significantly resistant accession, PI 438500, from a panel of 208 diverse soybean accessions. This accession carried fewer marker-trait associations and lower predicted resistance than other significantly resistant accessions yet displayed a highly resistant phenotype with low standard deviations. In this study, we developed an F2:3 mapping population from a biparental cross between PI 438500 and PI 548631 (highly susceptible to F. graminearum) and identified a quantitative trait locus (QTL) that explains 20.29% of the variation in postemergent visual severity. This QTL region contains multiple candidate genes with predicted roles in plant defense mechanisms and helps elucidate PI 438500's significant resistance to F. graminearum. Molecular markers linked and within this QTL region can help facilitate marker-assisted selection for F. graminearum resistance in soybean breeding.",
+    "topics": [
+      "QTL Mapping",
+      "GWAS",
+      "Population Genetics",
+      "Genetic Diversity",
+      "Disease Resistance",
+      "Molecular Breeding"
+    ],
+    "keywords": [
+      "Fusarium graminearum",
+      "QTL mapping",
+      "genetic resistance",
+      "seedling diseases",
+      "soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39970081",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39970081/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.96,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:45:48Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39966671",
     "title": "Discovery of two tightly linked soybean genes at the qSCN10 (O) locus conferring broad-spectrum resistance to soybean cyst nematode",
     "authors": [
@@ -37433,6 +38440,67 @@
     "genes": []
   },
   {
+    "id": "pmid:39893944",
+    "title": "Waterlogging stress mechanism and membrane transporters in soybean (Glycine max (L.) Merr.)",
+    "authors": [
+      "Ambika Rajendran",
+      "Ayyagari Ramlal",
+      "Amooru Harika",
+      "Sreeramanan Subramaniam",
+      "Dhandapani Raju",
+      "S K Lal"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2025.109579",
+    "pmid": "39893944",
+    "pmcid": null,
+    "abstract": "An excess of water is more harmful to plant growth, root growth and the uniformity of the plant population than a water deficit. Water is a crucial factor in the three basic stages of soybean development: germination, emergence and flowering/seed filling. Waterlogging is one of the biggest constraints to crop production and productivity in India and can occur at any stage in soybean. However, seeds and seedlings are damaged by waterlogging resulting in a significant reduction in grain yield. Seed yield and growth are significantly correlated at the seedling stage. In addition, the plant is under constant pressure due to changing environmental conditions and has difficulty withstanding these harsh, unpredictable and difficult situations. Membrane transporters are essential and play fundamental roles during waterlogging thereby facilitating cellular homeostasis and gaseous exchange, which support plant growth and development. This review highlights the genetic basis and mechanism of waterlogging tolerance in soybean and the role of climate in influencing the genetic makeup of the crop, paving the way for further development of improved soybean varieties. Simultaneously, the article highlights membrane transporters' importance in water-mediated stress in soybeans.",
+    "topics": [
+      "Population Genetics",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Germination",
+      "Membrane transporters",
+      "Soybean",
+      "Tolerance",
+      "Waterlogging",
+      "Yield and breeding"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39893944",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39893944/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:27Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39887912",
     "title": "A modulatory role of CG methylation on gene expression in soybean implicates its potential utility in breeding",
     "authors": [
@@ -37566,6 +38634,132 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39886654",
+    "title": "Pulsating Drought and Insect Herbivory Cause Differential Effects on Soybean (Glycine max) Genotypes That Vary in Canopy Wilting Speed",
+    "authors": [
+      "Jessica Ayala",
+      "Manish Gautam",
+      "Adriana Peissel",
+      "Justin George",
+      "Rupesh Kariyat"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "Plant-environment interactions (Hoboken, N.J.)",
+    "doi": "10.1002/pei3.70028",
+    "pmid": "39886654",
+    "pmcid": "PMC6946001",
+    "abstract": "As a result of climate change, global temperatures are increasing, and water scarcity is on the rise. Soybean [Glycine max (L.) Merr] is one of the most important crops in the world due to its importance as food and feed. One of the major limiting factors for soybean production is drought, which can cause up to 80% reduction in yield. Therefore, growers and plant breeders are turning to soybean accessions that demonstrate better water use efficiency (WUE). However, in addition to drought, insect herbivory by soybean looper (Chrysodeixis includens, SBL) and fall armyworm (Spodoptera frugiperda, FAW) can also reduce soybean yield by feeding on foliar and floral organs. Using soybean accessions that differ in their wilting speed, we examined the relationship between physiological traits associated with WUE, and how they affect both herbivore and host plant growth and development. Results showed that both fast- and slow-wilting genotypes displayed strong overcompensation in terms of growth and development, but slow-wilting genotypes produced higher-quality pods and seeds. Regardless of treatment effects, FAW fed at a significantly higher rate than SBL despite being less specialized to feed on soybeans. While fast-wilting plants produced more pods than slow-wilting plants regardless of treatment, slow-wilting plants produced heavier pods with larger and heavier seeds. Collectively, we show that despite fast-wilting plants overcompensating in pod production and growth traits, slow-wilting plants may still be better fit through seed functions.",
+    "topics": [
+      "Abiotic Stress",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "canopy wilting",
+      "drought",
+      "fall armyworm",
+      "herbivory",
+      "soybean looper",
+      "water use efficiency"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39886654",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39886654/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6946001/",
+    "open_access_verified": true,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.957,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:38Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39863853",
+    "title": "Genome-wide identification of the Sec14 gene family and the response to salt and drought stress in soybean (Glycine max)",
+    "authors": [
+      "Jinyu Zhang",
+      "Liying Zou",
+      "Li Wang",
+      "Dongchao Zhang",
+      "Ao Shen",
+      "Yongqi Lei",
+      "Maoni Chao",
+      "Xinjuan Xu",
+      "Zhiwei Xue",
+      "Zhongwen Huang"
+    ],
+    "year": 2025,
+    "date_published_online": "2025",
+    "date_issue": "2025",
+    "journal": "BMC genomics",
+    "doi": "10.1186/s12864-025-11270-0",
+    "pmid": "39863853",
+    "pmcid": "PMC6030838",
+    "abstract": "The Sec14 domain is an ancient lipid-binding domain that evolved from yeast Sec14p and performs complex lipid-mediated regulatory functions in subcellular organelles and intracellular traffic. The Sec14 family is characterized by a highly conserved Sec14 domain, and is ubiquitously expressed in all eukaryotic cells and has diverse functions. However, the number and characteristics of Sec14 homologous genes in soybean, as well as their potential roles, remain understudied. In this study, we identified 77 Sec14 genes in the soybean genome that were unevenly distributed across 19 chromosomes. Based on the classification method used for Arabidopsis Sec14 members, GmSec14s can be categorized into three classes: GmPITP1 to GmPITP37, GmSFH1 to GmSFH25, and GmPATL1 to GmPATL15. Structural analysis of the GmSec14 genes revealed that the SFH subfamily contained more introns than the other subfamilies. A total of 10 conserved protein motifs were detected within GmSec14 proteins, with each subfamily possessing unique motifs. Two tandem duplications and 73 segmental duplications were identified among the GmSec14 genes. Additionally, a large number of cis-acting elements, particularly those related to plant hormones, were abundant in the promoter regions of the GmSec14 genes. Tissue expression analysis of the GmSec14 genes indicated that they exhibited distinct tissue-specific expression patterns. In response to salt stress, multiple genes were found to be either upregulated or downregulated. In contrast, the majority of genes were downregulated under drought stress conditions. Notably, 12 GmSec14 genes exhibited significant alterations in expression following salt or drought stress, suggesting a potential role for these genes in stress response mechanisms. Furthermore, the protein interaction network and miRNA regulation associated with GmSec14s were predicted to elucidate the potential functions of GmSec14 members. This study provides a systematic and comprehensive examination of the Sec14 gene family in soybean, which will facilitate further functional research into their roles in response to salt and drought tolerance.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Drought stress",
+      "Expression pattern",
+      "Gene family",
+      "Salt stress",
+      "Sec14",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39863853",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39863853/",
+    "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030838/",
+    "open_access_verified": true,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:46:39Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -43842,6 +45036,69 @@
     "genes": []
   },
   {
+    "id": "pmid:39333439",
+    "title": "Expansion and diversification of the Glycine max (Gm) ERD15-like subfamily of the PAM2-like superfamily",
+    "authors": [
+      "Otto T Fraga",
+      "Lucas A C Silva",
+      "José Cleydson F Silva",
+      "Rosângela Bevitori",
+      "Fredy D A Silva",
+      "Welison A Pereira",
+      "Pedro A B Reis",
+      "Elizabeth P B Fontes"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Planta",
+    "doi": "10.1007/s00425-024-04538-4",
+    "pmid": "39333439",
+    "pmcid": null,
+    "abstract": "Despite modulating senescence and drought responses, the GmERD15-like subfamily members are differentially induced by multiple stresses and diverge partially in stress signaling functions. The PAM2 motif represents a binding site for poly (A)-binding proteins (PABPs), often associated with RNA metabolism regulation. The PAM2-containing protein ERD15 stands out as a critical regulator of diverse stress responses in plants. Despite the relevance of the PAM2 motif, a comprehensive analysis of the PAM2 superfamily and ERD15-like subfamily in the plant kingdom is lacking. Here, we provide an extensive in silico analysis of the PAM2 superfamily and the ERD15-like subfamily in soybean, using Arabidopsis and rice sequences as prototypes. The Glycine max ERD15-like subfamily members were clustered in pairs, likely originating from DNA-based gene duplication, as the paralogs display high sequence conservation, similar exon/intron genome organization, and are undergoing purifying selection. Complementation analyses of an aterd15 mutant demonstrated that the plant ERD15-like subfamily members are functionally redundant in response to drought, osmotic stress, and dark-induced senescence. Nevertheless, the soybean members displayed differential expression profiles, biochemical activity, and subcellular localization, consistent with functional diversification. The expression profiles of Glyma04G138600 under salicylic acid (SA) and abscisic acid (ABA) treatments differed oppositely from those of the other GmERD15-like genes. Abiotic stress-induced coexpression analysis with soybean PABPs showed that Glyma04G138600 was clustered separately from other GmERD15s. In contrast to the AtERD15 stress-induced nuclear redistribution, Glyma04G138600 and Glyma02G260800 localized to the cytoplasm, while Glyma03G131900 fractionated between the cytoplasm and nucleus under normal and stress conditions. These data collectively indicate that despite modulating senescence and drought responses, the GmERD15-like subfamily members are differentially induced by multiple stresses and may diverge partially in stress signaling functions.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Drought",
+      "ERD15",
+      "PAMP2 superfamily",
+      "Senescence",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39333439",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39333439/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:10Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39323749",
     "title": "Xiangchun 37, a spring soybean variety with multiplexed traits of medium maturity period, high yield, and high seed oil content",
     "authors": [
@@ -45200,6 +46457,69 @@
     "genes": []
   },
   {
+    "id": "pmid:39216160",
+    "title": "Alleviation of cadmium toxicity in soybean (Glycine max L.): Up-regulating antioxidant capacity and enzyme gene expressions and down-regulating cadmium uptake by organic or inorganic selenium",
+    "authors": [
+      "Amr E M Mahmoud",
+      "Martin L Battaglia",
+      "Mostafa M Rady",
+      "Ibrahim A A Mohamed",
+      "Hesham F Alharby",
+      "Hussein E E Belal",
+      "El-Sayed M Desoky",
+      "Tarek M Galal",
+      "Esmat F Ali"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2024.109068",
+    "pmid": "39216160",
+    "pmcid": null,
+    "abstract": "Although much interest has been focused on the role of selenium (Se) in plant nutrition over the last 20 years, the influences of organic selenium (selenomethionine; Se-Met) and inorganic selenium (potassium selenite; Se-K) on the growth and physiological characters of cadmium (Cd)-stressed Glycine max L.) seedlings have not yet been studied. In this study, the impacts of Se-Met or Se-K on the growth, water physiological parameters (gaseous exchange and leaf water content), photosynthetic and antioxidant capacities, and hormonal balance of G. max seedlings grown under 1.0 mM Cd stress were studied. The results showed that 30 μM Se-K up-regulates water physiological parameters, photosynthetic indices, antioxidant systems, enzymatic gene expression, total antioxidant activity (TAA), and hormonal balance. In addition, it down-regulates levels of reactive oxygen species (ROS; superoxide free radicals and hydrogen peroxide), oxidative damage (malondialdehyde content as an indicator of lipid peroxidation and electrolyte leakage), Cd translocation factor, and Cd content of Cd-stressed G. max seedlings. These positive findings were in favor of seedling growth and development under Cd stress. However, 50 μM Se-Met was more efficient than 30 μM Se-K in promoting the above-mentioned parameters of Cd-stressed G. max seedlings. From the current results, we conclude Se-Met could represent a promising strategy to contribute to the development and sustainability of crop production on soils contaminated with Cd at a concentration of up to 1.0 mM. However, further work is warranted to better understand the precise mechanisms of Se-Met action under Cd stress conditions.",
+    "topics": [
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Antioxidant systems",
+      "Heavy metal stress",
+      "Hormonal balance",
+      "Oxidative stress",
+      "Phytohormones",
+      "Selenomethionine"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39216160",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39216160/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:07Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39214924",
     "title": "ADP-glucose pyrophosphorylase gene family in soybean and implications in drought stress tolerance",
     "authors": [
@@ -45786,6 +47106,69 @@
     "genes": []
   },
   {
+    "id": "pmid:39159465",
+    "title": "Immunolocalization and Ultrastructure Show Ingestion of Cry Protein Expressed in Glycine max by Heterodera glycines and Its Mode of Action",
+    "authors": [
+      "R Howard Berg",
+      "Theodore W Kahn",
+      "Michael T McCarville",
+      "Jayme Williams",
+      "Kirk J Czymmek",
+      "Julia Daum"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Molecular plant-microbe interactions : MPMI",
+    "doi": "10.1094/MPMI-02-24-0021-R",
+    "pmid": "39159465",
+    "pmcid": null,
+    "abstract": "Great interest exists in developing a transgenic trait that controls the economically important soybean (Glycine max) pest, soybean cyst nematode (SCN, Heterodera glycines), due to its adaptation to native resistance. Soybean plants expressing the Bacillus thuringiensis delta-endotoxin, Cry14Ab, were recently demonstrated to control SCN in both growth chamber and field testing. In that communication, ingestion of the Cry14Ab toxin by SCN second stage juveniles (J2s) was demonstrated using fluorescently labeled Cry14Ab in an in vitro assay. Here, we show that consistent with expectations for a Cry toxin, Cry14Ab has a mode of action unique from the native resistance sources Peking and PI 88788. Further, we demonstrate in planta the ingestion and localization of the Cry14Ab toxin in the midgut of nematodes feeding on roots expressing Cry14Ab using immunogold labeling and transmission electron microscopy. We observed immunolocalization of the toxin and resulting intestinal damage primarily in the microvillus-like structure (MvL)-containing region of the midgut intestine but not in nematodes feeding on roots lacking toxin. This demonstrated that Cry14Ab was taken up by the J2 SCN, presumably through the feeding tube within the plant root cell that serves as its feeding site. This suggests that relatively large proteins can be taken up through the feeding tube. Electron microscopy showed that Cry14Ab caused lysis of the midgut MvL membrane and eventual degradation of the MvL and the lysate, forming particulate aggregates. The accumulated electron-dense aggregate in the posterior midgut intestine was not observed in SCN in nonCry14Ab-expressing plants. [Formula: see text] Copyright © 2024 The Author(s). This is an open access article distributed under the CC BY-NC-ND 4.0 International license.",
+    "topics": [
+      "Disease Resistance",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Bacillus thuringiensis proteins",
+      "Cry14Ab",
+      "enteric coated membranes",
+      "immunogold",
+      "intestine",
+      "lysis",
+      "midgut",
+      "plant-parasitic nematode"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39159465",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39159465/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.972,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:08Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39158991",
     "title": "The Soybean Cyst Nematode Effector Cysteine Protease 1 (CPR1) Targets a Mitochondrial Soybean Branched-Chain Amino Acid Aminotransferase (GmBCAT1)",
     "authors": [
@@ -45911,6 +47294,71 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:39142102",
+    "title": "Soil application of graphitic carbon nitride nanosheets alleviate cadmium toxicity by altering subcellular distribution, chemical forms of cadmium and improving nitrogen availability in soybean (Glycine max L.)",
+    "authors": [
+      "Kai Xu",
+      "Lifan Zheng",
+      "Kaifei Chu",
+      "Chenghua Xing",
+      "Jiajing Shu",
+      "Keming Fang",
+      "Shuting Ma",
+      "Yong Fang",
+      "Jianfang Yan",
+      "Miaozhen Cai",
+      "Xi-Lin Wu"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Journal of environmental management",
+    "doi": "10.1016/j.jenvman.2024.122204",
+    "pmid": "39142102",
+    "pmcid": null,
+    "abstract": "Cadmium (Cd)-contamination impairs biological nitrogen fixation in legumes (BNF), threatening global food security. Innovative strategies to enhance BNF and improve plant resistance to Cd are therefore crucial. This study investigates the effects of graphitic carbon nitride nanosheets (g-C3N4 NSs) on soybean (Glycine max L.) in Cd contaminated soil, focusing on Cd distribution, chemical forms and nitrogen (N) fixation. Soybean plants were treated with 100 mg kg-1 g-C3N4 NSs, with or without 10 mg kg-1 Cd for 4 weeks. Soil addition of g-C3N4 NSs alleviated Cd toxicity and promote soybean growth via scavenging Cd-mediated oxidative stress and improving photosynthesis. Compared to Cd treatment, g-C3N4 NSs increased shoot and root dry weights under Cd toxicity by 49.5% and 63.4%, respectively. g-C3N4 NSs lowered Cd content by 35.7%-54.1%, redistributed Cd subcellularly by increasing its proportion in the cell wall and decreasing it in soluble fractions and organelles, and converted Cd from high-toxicity to low-toxicity forms. Additionally, g-C3N4 NSs improved the soil N cycle, stimulated nodulation, and increased the N-fixing capacity of nodules, thus increasing N content in shoots and roots by 12.4% and 43.2%, respectively. Mechanistic analysis revealed that g-C3N4 NSs mitigated Cd-induced loss of endogenous nitric oxide in nodules, restoring nodule development. This study highlights the potential of g-C3N4 NSs for remediating Cd-contaminated soil, reducing Cd accumulation, and enhancing plant growth and N fixation, offering new insights into the use of carbon nanomaterials for soil improvement and legume productivity under metal(loid)s stress.",
+    "topics": [
+      "Abiotic Stress",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Cadmium",
+      "Carbon nanomaterials",
+      "Nitric oxide",
+      "Nodulation and nitrogen fixation",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "39142102",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39142102/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:16Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -46603,6 +48051,62 @@
     "genes": []
   },
   {
+    "id": "pmid:39108068",
+    "title": "Mechanisms of Lanthanum-mediated mitigation of salt stress in soybean (Glycine max L.)",
+    "authors": [
+      "Kaiqing Tong",
+      "Lei Yan",
+      "Muhammad Riaz",
+      "Guang Gao",
+      "Hualong Yu",
+      "Mu Lu",
+      "Yusheng Niu"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Physiologia plantarum",
+    "doi": "10.1111/ppl.14452",
+    "pmid": "39108068",
+    "pmcid": null,
+    "abstract": "Salinity is considered one of the abiotic stresses that have the greatest impact on soybean production worldwide. Lanthanum (La) is a rare earth element that can reduce adverse conditions on plant growth and productivity. However, the regulatory mechanism of La-mediated plant response to salt stress has been poorly studied, particularly in soybeans. Therefore, our study investigated the mechanisms of La-mediated salt stress alleviation from the perspectives of the antioxidant system, subcellular structure, and metabolomics responses. The results indicated that salt stress altered plant morphology and biomass, resulting in an increase in peroxidation, inhibition of photosynthesis, and damage to leaf structure. Exogenous La application effectively promoted the activity of superoxide dismutase (SOD) and peroxidase (POD), as well as the soluble protein content, while decreasing the Na+ content and Na+/K+ ratio in roots and leaves, and reducing oxidative damage. Moreover, transmission electron microscopy (TEM) demonstrated that La prevented the disintegration of chloroplasts. Fourier-transform infrared spectroscopy (FTIR) analysis further confirmed that La addition mitigated the decline in protein, carbohydrates, and pectin levels in the leaves. Lanthanum decreased the leaf flavonoid content and synthesis by inhibiting the content of key substances in the phenylalanine metabolism pathway during NaCl exposure. Collectively, our research indicates that La reduces cell damage by regulating the antioxidant system and secondary metabolite synthesis, which are important mechanisms for the adaptive response of soybean leaves, thereby improving the salt tolerance of soybeans.",
+    "topics": [
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "39108068",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/39108068/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.976,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:24Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:39105709",
     "title": "Joint GWAS and WGCNA Identify Genes Regulating the Isoflavone Content in Soybean Seeds",
     "authors": [
@@ -46989,6 +48493,68 @@
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:38978103",
+    "title": "Analysis of Ion Transport Properties of Glycine max HKT Transporters and Identifying a Regulation of GmHKT1;1 by the Non-Functional GmHKT1;4",
+    "authors": [
+      "Liu Liu",
+      "Sheng Luo",
+      "Longfei Ma",
+      "Yanli Zhang",
+      "Tiantian Wang",
+      "Jicheng Wang",
+      "Xiushuo Liang",
+      "Shaowu Xue"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Plant & cell physiology",
+    "doi": "10.1093/pcp/pcae073",
+    "pmid": "38978103",
+    "pmcid": null,
+    "abstract": "High-affinity potassium transporters (HKTs) play an important role in plants responding to salt stress, but the transport properties of the soybean HKT transporters at the molecular level are still unclear. Here, using Xenopus oocyte as a heterologous expression system and two-electrode voltage-clamp technique, we identified four HKT transporters, GmHKT1;1, GmHKT1;2, GmHKT1;3 and GmHKT1;4, all of which belong to type I subfamily, but have distinct ion transport properties. While GmHKT1;1, GmHKT1;2 and GmHKT1;3 function as Na+ transporters, GmHKT1;1 is less selective against K+ than the two other transporters. Astonishingly, GmHKT1;4, which lacks transmembrane segments and has no ion permeability, is significantly expressed, and its gene expression pattern is different from the other three GmHKTs under salt stress. Interestingly, GmHKT1;4 reduced the Na+/K+ currents mediated by GmHKT1;1. Further study showed that the transport ability of GmHKT1;1 regulated by GmHKT1;4 was related to the structural differences in the first intracellular domain and the fourth repeat domain. Overall, we have identified one unique GmHKT member, GmHKT1;4, which modulates the Na+ and K+ transport ability of GmHKT1;1 via direct interaction. Thus, we have revealed a new type of HKT interaction model for altering their ion transport properties.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Glycine max (soybean)",
+      "Xenopus oocyte",
+      "HKT transporter",
+      "Salt stress",
+      "Two-electrode voltage clamp (TEVC)"
+    ],
+    "source_database": "PubMed",
+    "source_id": "38978103",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38978103/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.986,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:06Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -48641,6 +50207,69 @@
     "genes": []
   },
   {
+    "id": "pmid:38669462",
+    "title": "Genomic blueprints of soybean (Glycine max) pathogen resistance: revealing the key genes for sustainable agriculture",
+    "authors": [
+      "Aiman Hina",
+      "Muhammad Khuram Razzaq",
+      "Asim Abbasi",
+      "Muhamad Basit Shehzad",
+      "Muhammad Arshad",
+      "Tayyaba Sanaullah",
+      "Kamran Arshad",
+      "Ghulam Raza",
+      "Hayssam M Ali",
+      "Faisal Hayat",
+      "Naeem Akhtar",
+      "Nader R Abdelsalam"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Functional plant biology : FPB",
+    "doi": "10.1071/FP23295",
+    "pmid": "38669462",
+    "pmcid": null,
+    "abstract": "Soybean (Glycine max ) is an important oilseed, protein and biodiesel crop. It faces significant threats from bacterial, fungal and viral pathogens, which cause economic losses and jeopardises global food security. In this article, we explore the relationship between soybeans and these pathogens, focusing on the molecular responses that are crucial for soybeans defence mechanisms. Molecular responses involve small RNAs and specific genes, including resistance (R) genes that are pivotal in triggering immune responses. Functional genomics, which makes use of cutting-edge technologies, such as CRISPR Cas9 gene editing, allows us to identify genes that provide insights into the defence mechanisms of soybeans with the focus on using genomics to understand the mechanisms involved in host pathogen interactions and ultimately improve the resilience of soybeans. Genes like GmKR3 and GmVQ58 have demonstrated resistance against soybean mosaic virus and common cutworm, respectively. Genetic studies have identified quantitative trait loci (QTLs) including those linked with soybean cyst nematode, root-knot nematode and Phytophthora root and stem rot resistance. Additionally, resistance against Asian soybean rust and soybean cyst nematode involves specific genes and their variations in terms of different copy numbers. To address the challenges posed by evolving pathogens and meet the demands of a growing population, accelerated soybean breeding efforts leveraging functional genomics are imperative. Targeted breeding strategies based on a deeper understanding of soybean gene function and regulation will enhance disease resistance, ensuring sustainable agriculture and global food security. Collaborative research and continued technological advancements are crucial for securing a resilient and productive agricultural future.",
+    "topics": [
+      "Functional Genomics",
+      "Population Genetics",
+      "Disease Resistance",
+      "Seed Composition",
+      "Molecular Breeding"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "38669462",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38669462/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:50Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:38654195",
     "title": "Identification of QTNs, QTN-by-environment interactions, and their candidate genes for salt tolerance related traits in soybean",
     "authors": [
@@ -48854,6 +50483,125 @@
     "genes": []
   },
   {
+    "id": "pmid:38537381",
+    "title": "Comparative differences in maintaining membrane fluidity and remodeling cell wall between Glycine soja and Glycine max leaves under drought",
+    "authors": [
+      "Shujuan Gao",
+      "Mingxia Li",
+      "Yunan Hu",
+      "Tao Zhang",
+      "Jixun Guo",
+      "Mingzhou Sun",
+      "Lianxuan Shi"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2024.108545",
+    "pmid": "38537381",
+    "pmcid": null,
+    "abstract": "Water shortage is one of the most important environmental factors limiting crop yield. In this study, we used wild soybean (Glycine soja Sieb. et Zucc.) and soybean (Glycinemax (L.) Merr.) seedlings as experimental materials, simulated drought stress using soil gravimetry, measured growth and physiological parameters, and analyzed differentially expressed genes and metabolites in the leaves of seedling by integrated transcriptomics and metabolomics techniques. The results indicate that under water deficit, Glycine soja maintained stable photosynthate by accumulating Mg2+, Fe3+, Mn2+, Zn2+ and B3+, and improved water absorption by increasing root growth. Notably, Glycine soja enhanced linoleic acid metabolism and plasma membrane intrinsic protein (PIP1) gene expression to maintain membrane fluidity, and increased pentose, glucuronate and galactose metabolism and thaumatin protein genes expression to remodel the cell wall, thereby increasing water-absorption to better tolerate to drought stress. In addition, it was found that secondary phenolic metabolism, such as phenylpropane biosynthesis, flavonoid biosynthesis and ascobate and aldarate metabolism were weakened, resulting in the collapse of the antioxidant system, which was the main reason for the sensitivity of Glycine max to drought stress. These results provide new insights into plant adaptation to water deficit and offer a theoretical basis for breeding soybean varieties with drought tolerance.",
+    "topics": [
+      "Population Genetics",
+      "Abiotic Stress",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Breeding"
+    ],
+    "keywords": [
+      "Cell wall",
+      "Glycine max",
+      "Glycine soja",
+      "Integrated omics",
+      "Membrane",
+      "Water deficit"
+    ],
+    "source_database": "PubMed",
+    "source_id": "38537381",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38537381/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:52Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:38522857",
+    "title": "Transcriptomic investigation unveils the role of energy metabolism under low phosphorus and salt combined stress in soybean (Glycine max)",
+    "authors": [
+      "Xiuwen Zhou",
+      "Xingdong Yao",
+      "Dexin He",
+      "Hexiang Sun",
+      "Futi Xie"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Physiologia plantarum",
+    "doi": "10.1111/ppl.14262",
+    "pmid": "38522857",
+    "pmcid": null,
+    "abstract": "Soybean (Glycine max) is economically significant, but the mechanisms underlying its adaptation to simultaneous low phosphorus and salt stresses are unclear. We employed the Shennong 94-1-8 soybean germplasm to conduct a comprehensive analysis, integrating both physiochemical and transcriptomic approaches, to unravel the response mechanisms of soybean when subjected to simultaneous low phosphorus and salt stresses. Remarkably, the combined stress exhibited the most pronounced impact on the soybean root system, which led to a substantial reduction in total soluble sugar (TSS) and total soluble protein (TSP) within the plants under this treatment. A total of 20,953 differentially expressed genes were identified through pairwise comparisons. Heatmap analysis of genes related to energy metabolism pathways demonstrated a significant down-regulation in expression under salt and low phosphorus + salt treatments, while low phosphorus treatment did not exhibit similar expression trends. Furthermore, the weighted gene co-expression network analysis (WGCNA) indicated that the blue module had a strong positive correlation with TSS and TSP. Notably, 2,3-bisphosphoglycerate-dependent phosphoglycerate mutase 1, FCS-Like Zinc finger 8, auxin response factor 18 isoform X2, and NADP-dependent malic enzyme emerged as hub genes associated with energy metabolism. In summary, our findings indicate that soybean roots are more adversely affected by salt and combined stress than by low phosphorus alone due to reduced activity in energy metabolism-related pathways and hub genes. These results offer novel insights into the adaptive mechanisms of soybeans when facing the combined stress of low phosphorus and salinity.",
+    "topics": [
+      "Genetic Diversity",
+      "Abiotic Stress",
+      "Seed Composition"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "38522857",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38522857/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.985,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:59Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:38478699",
     "title": "N6-Methyladenosine (m6A) Sequencing Reveals Heterodera glycines-Induced Dynamic Methylation Promoting Soybean Defense",
     "authors": [
@@ -48920,6 +50668,73 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:38316262",
+    "title": "Genetic analysis and QTL mapping of seed hardness trait in a soybean (Glycine max) recombinant inbred line (RIL) population",
+    "authors": [
+      "Honglei Ren",
+      "Kezhen Zhao",
+      "Chunlei Zhang",
+      "Sobhi F Lamlom",
+      "Xiulin Liu",
+      "Xueyang Wang",
+      "Fengyi Zhang",
+      "Rongqiang Yuan",
+      "Yuan Gao",
+      "Baoxiang Cao",
+      "Bixian Zhang"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Gene",
+    "doi": "10.1016/j.gene.2024.148238",
+    "pmid": "38316262",
+    "pmcid": null,
+    "abstract": "Seed hardness is a critical quality trait impacting both the suitability of soybeans for consumption and their processing. The primary objective of this study was to explore the genetic foundations underlying seed hardness in soybeans. A 234 recombinant inbred line (RIL) population was evaluated for seed hardness across three years (2015 in Gansu, 2016, and 2017 in Hainan). Notably, the parent varieties, Zhonghuang35 and Jindou21, displayed significant differences in seed hardness. Also, the RIL population exhibited a wide range of genetic variation in seed hardness, with coefficients of variation between 70.53 % and 94.94 %. The frequency distribution of this trait conformed to a relatively normal distribution, making it suitable for QTL analysis. Six QTLs associated with seed hardness were identified with three located on chromosome 2 and three on chromosome 16. The major QTL, qHS-2-1, consistently exhibited the highest percentage of PVE and LOD in Gansu 2015, Hainan 2016, and Hainan 2017, suggesting its central role in determining seed hardness. Further investigation revealed four genes within the qHS-2-1 interval potentially related to seed hardness. GO enrichment analysis provided insights into their functions, including factors such as Glyma.02G307000, a pectin lyase-like superfamily protein, which could influence seed hardness through its role in pectin lyase enzyme activity. Expression analysis of these candidate genes demonstrated significant differences between the two parent varieties, further highlighting their potential role in seed coat hardness. This study offers valuable insights into the genetic mechanisms governing soybean seed coat hardness, providing a foundation for future research and crop improvement efforts.",
+    "topics": [
+      "QTL Mapping",
+      "Population Genetics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Calcium-binding",
+      "Candidate genes",
+      "Pectin lyase-like",
+      "QTL mapping",
+      "Seed hardness",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "38316262",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38316262/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:47:46Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -49171,6 +50986,63 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:38228091",
+    "title": "Glycine max acyl-acyl carrier protein thioesterase B gene overexpression alters lipid content and fatty acid profile of Arabidopsis seeds",
+    "authors": [
+      "Shihui Zhao",
+      "Fan Yan",
+      "Yajing Liu",
+      "Monan Sun",
+      "Ying Wang",
+      "Jingwen Li",
+      "Xinsheng Zhang",
+      "Xuguang Yang",
+      "Qingyu Wang"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Functional plant biology : FPB",
+    "doi": "10.1071/FP23001",
+    "pmid": "38228091",
+    "pmcid": null,
+    "abstract": "The fatty acyl-acyl carrier protein thioesterase B (FATB ) gene, involved in the synthesis of saturated fatty acids, plays an important role in the content of fatty acid and composition of seed storage lipids. However, the role of FATB in soybeans (Glycine max ) has been poorly characterised. This paper presents a preliminary bioinformatics and molecular biological investigation of 10 hypothetical FATB members. The results revealed that GmFATB1B , GmFATB2A and GmFATB2B contain many response elements involved in defense and stress responses and meristem tissue expression. Moreover, the coding sequences of GmFATB1A and GmFATB1B were significantly longer than those of the other genes. Their expression varied in different organs of soybean plants during growth, with GmFATB2A and GmFATB2B showing higher relative expression. In addition, subcellular localisation analysis revealed that they were mainly present in chloroplasts. Overexpression of GmFATB1A , GmFATB1B , GmFATB2A and GmFATB2B in transgenic Arabidopsis thaliana plants increased the seed oil content by 10.3%, 12.5%, 7.5% and 8.4%, respectively, compared to that in the wild-type and led to significant increases in palmitic and stearic acid content. Thus, this research has increased our understanding of the FATB family in soybeans and provides a theoretical basis for subsequent improvements in soybean quality.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [],
+    "source_database": "PubMed",
+    "source_id": "38228091",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/38228091/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:48:10Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -50178,6 +52050,61 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:37858972",
+    "title": "Evaluation of Soybean Genotypes (Glycine max and G. soja) for Resistance to the Root-Knot Nematode, Meloidogyne enterolobii",
+    "authors": [
+      "Tanner Schwarz",
+      "Adrienne Gorny"
+    ],
+    "year": 2024,
+    "date_published_online": "2024",
+    "date_issue": "2024",
+    "journal": "Plant disease",
+    "doi": "10.1094/PDIS-02-23-0278-RE",
+    "pmid": "37858972",
+    "pmcid": null,
+    "abstract": "Potential resistance to the root-knot nematode (RKN) Meloidogyne enterolobii in 72 Glycine soja and 44 G. max soybean genotypes was evaluated in greenhouse experiments. Approximately 2,500 eggs of M. enterolobii were inoculated on each soybean genotype grown in a steam sterilized 1:1 sand to soil mixture. Sixty days postinoculation, plants were destructively harvested to determine the host status. The host status of each soybean genotype was determined by assessing root galling severity and calculating the final eggs per root system divided by the initial inoculum, or the reproduction factor (Rf). Five G. soja soybean genotypes were identified as resistant (Rf < 1) to M. enterolobii: '407202', '407239', '424083', '507618', and '639621'. None of the tested G. max soybean genotypes were identified as resistant to M. enterolobii. Some of the G. max genotypes determined to be susceptible to M. enterolobii include 'Hagood', 'Avery', 'Rhodes', 'Santee', and 'Bryan'. The genotype 'Bryan' had the lowest Rf values among the group at 5.06 and 6.67 in two independent trials, respectively, which represents a five- to sixfold increase in reproduction of M. enterolobii. Plant genotypes resistant to RKNs are effective in managing the disease and preserving yield, cost-efficient, and environmentally sustainable, and host resistance is often regarded as the most robust management tactic for controlling plant-parasitic nematodes. Resistance to RKNs in soybean genotypes has been identified for other Meloidogyne species, yet there is currently limited data regarding soybean host status to the highly aggressive nematode M. enterolobii. This study adds to the knowledge of potential native resistance to M. enterolobii in wild and cultivated soybean.",
+    "topics": [
+      "Disease Resistance",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "greenhouse bioassay",
+      "reproductive factor",
+      "root galling",
+      "susceptibility"
+    ],
+    "source_database": "PubMed",
+    "source_id": "37858972",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/37858972/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.952,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:48:02Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -55343,6 +57270,65 @@
     "genes": []
   },
   {
+    "id": "pmid:37561277",
+    "title": "Ecophysiological responses of Glycine max L. under single and combined cadmium and salinity stresses",
+    "authors": [
+      "Houria Tadjouri",
+      "Ouafaa Amiri",
+      "Housna Medjedded",
+      "Saïd Nemmiche",
+      "Fatima Zohra Benati"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Ecotoxicology (London, England)",
+    "doi": "10.1007/s10646-023-02688-x",
+    "pmid": "37561277",
+    "pmcid": null,
+    "abstract": "Soil contamination by cadmium (Cd) and degradation by salinity are likely to become one of the most important problems hindering food production and human health. However, their combined effect on crops is still ambiguous. A hydroponic study was made to investigate the separate and combined exposure of 100 µM Cd and 150 µM NaCl on soybeans (Glycine max L.) growth, photosynthetic pigment, and antioxidant systems for 7 days. Both Cd and NaCl, applied separately decreased the seedlings growth, chlorophyll contents and caused oxidative stress. However, the toxic effects of salinity applied alone were more pronounced. Interestingly, combined exposure of Cd and NaCl induced higher decreases in all growth parameters and lipid peroxidation than single exposure suggesting synergistic effects. The results implicate that the phytotoxicity of both stressors can be associated with redox status imbalance. Our finding may provide insight into the physiological mechanisms of heavy metal exposure and salinity stress tolerance in soybeans and suggest that saline stress changes the effects of Cd toxicity on crops in Cd-salt-polluted soils.",
+    "topics": [
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Antioxidant system",
+      "Cadmium",
+      "Co-exposure",
+      "Glycine max",
+      "Oxidative stress",
+      "Salinity"
+    ],
+    "source_database": "PubMed",
+    "source_id": "37561277",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/37561277/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:48:43Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:37551820",
     "title": "Promoter deletion in the soybean Compact mutant leads to overexpression of a gene with homology to the C20-gibberellin 2-oxidase family",
     "authors": [
@@ -55596,6 +57582,66 @@
       "record_types": null,
       "url": null,
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:37437344",
+    "title": "Exogenous application of stevioside enhances root growth promotion in soybean (Glycine max (L.) Merrill)",
+    "authors": [
+      "Krishnagowdu Saravanan",
+      "Nandakumar Vidya",
+      "Jayachandran Halka",
+      "Ravichandran Priyanka Preethi",
+      "Chinnaswamy Appunu",
+      "Ramalingam Radhakrishnan",
+      "Muthukrishnan Arun"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2023.107881",
+    "pmid": "37437344",
+    "pmcid": null,
+    "abstract": "The present study aims to investigate the impact of externally applied stevioside (a sugar-based glycoside) on soybean root growth by examining morpho-physiological characteristics, biochemical parameters, and gene expression. Soybean seedlings (10-day-old) were treated with stevioside (0, 8.0 μM, 24.5 μM, and 40.5 μM) for four times at six days' intervals by soil drenching. Treatment with 24.5 μM stevioside significantly increased root length (29.18 cm plant-1), root numbers (38.5 plant-1), root biomass (0.95 g plant-1 FW; 0.18 g plant-1 DW), shoot length (30.96 cm plant-1), and shoot biomass (2.14 g plant-1 FW; 0.36 g plant-1 DW) compared to the control. Moreover, 24.5 μM of stevioside was effective in enhancing photosynthetic pigments, leaf relative water content, and antioxidant enzymes compared to control. Conversely, plants exposed to a higher concentration of stevioside (40.5 μM), elevated total polyphenolic content, total flavonoid content, DPPH activity, total soluble sugars, reducing sugars, and proline content. Furthermore, gene expression of root growth development-related genes such as GmYUC2a, GmAUX2, GmPIN1A, GmABI5, GmPIF, GmSLR1, and GmLBD14 in stevioside-treated soybean plants were evaluated. Stevioside (8.0 μM) showed significant expression of GmPIN1A, whereas, 40.5 μM of stevioside enhanced GmABI5 expression. In contrast, most of the root growth development genes such as GmYUC2a, GmAUX2, GmPIF, GmSLR1, and GmLBD14, were highly expressed at 24.5 μM of stevioside treatment. Taken together, our results demonstrate the potential of stevioside in improving morpho-physiological traits, biochemical status, and the expression of root development genes in soybean. Hence, stevioside could be used as a supplement to enhance plant performance.",
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Antioxidant enzymes",
+      "Gene expression",
+      "Root growth development",
+      "Soybean",
+      "Stevioside"
+    ],
+    "source_database": "PubMed",
+    "source_id": "37437344",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/37437344/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:48:46Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
@@ -59629,6 +61675,131 @@
     "genes": []
   },
   {
+    "id": "pmid:36653731",
+    "title": "Genome-wide identification and expression analysis of metal tolerance protein (MTP) gene family in soybean (Glycine max) under heavy metal stress",
+    "authors": [
+      "Ahmed H El-Sappah",
+      "Manzar Abbas",
+      "Shabir A Rather",
+      "Shabir H Wani",
+      "Nourhan Soaud",
+      "Zarqa Noor",
+      "Huang Qiulan",
+      "Ahmed S Eldomiaty",
+      "Reyazul Rouf Mir",
+      "Jia Li"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Molecular biology reports",
+    "doi": "10.1007/s11033-022-08100-x",
+    "pmid": "36653731",
+    "pmcid": null,
+    "abstract": "Plant metal tolerance proteins (MTPs) are plant membrane divalent cation transporters that specifically contribute to heavy metal stress resistance and mineral uptake. However, little is known about this family's molecular behaviors and biological activities in soybean. A total of 20 potential MTP candidate genes were identified and studied in the soybean genome for phylogenetic relationships, chromosomal distributions, gene structures, gene ontology, cis-elements, and previous gene expression. Furthermore, the expression of MTPs has been investigated under different heavy metals treatments. All identified soybean MTPs (GmaMTPs) contain a cation efflux domain or a ZT dimer and are further divided into three primary cation diffusion facilitator (CDF) groups: Mn-CDFs, Zn-CDFs, and Fe/Zn-CDFs. The developmental analysis reveals that segmental duplication contributes to the GmaMTP family's expansion. Tissue-specific expression profiling revealed comparative expression profiling in similar groups, although gene expression differed between groups. GmaMTP genes displayed biased responses in either plant leaves or roots when treated with heavy metal. In the leaves and roots, nine and ten GmaMTPs responded to at least one metal ion treatment. Furthermore, in most heavy metal treatments, GmaMTP1.1, GmaMTP1.2, GmaMTP3.1, GmaMTP3.2, GmaMTP4.1, and GmaMTP4.3 exhibited significant expression responses. Our findings provided insight into the evolution of MTPs in soybean. Overall, our findings shed light on the evolution of the MTP gene family in soybean and pave the path for further functional characterization of this gene family.",
+    "topics": [
+      "Functional Genomics",
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Gene expression",
+      "Glycine max",
+      "Heavy metals",
+      "Metal tolerance protein (MTP)"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36653731",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36653731/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:48:58Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:36639600",
+    "title": "Genome-wide identification, evolution, and expression analysis of carbonic anhydrases genes in soybean (Glycine max)",
+    "authors": [
+      "Li Wang",
+      "Jinyu Zhang",
+      "Ruiyang Wang",
+      "Zhongwen Huang",
+      "Ruifan Cui",
+      "Hongqing Zhu",
+      "Yuming Yang",
+      "Dan Zhang"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Functional & integrative genomics",
+    "doi": "10.1007/s10142-023-00966-9",
+    "pmid": "36639600",
+    "pmcid": null,
+    "abstract": "Carbonic anhydrases (CAs), as zinc metalloenzymes, are ubiquitous in nature and play essential roles in diverse biological processes. Although CAs have been broadly explored and studied, comprehensive characteristics of CA gene family members in the soybean (Glycine max) are still lacking. A total of 35 CA genes (GmCAs) were identified; they distributed on sixteen chromosomes of the soybean genome and can be divided into three subfamilies (α-type, β-type, and γ-type). Bioinformatics analysis showed that the specific GmCA gene subfamily or clade exhibited similar characteristics and that segmental duplications took the major role in generating new GmCAs. Furthermore, the synteny and evolutionary constraints analyses of CAs among soybean and distinct species provided more detailed evidence for GmCA gene family evolution. Cis-element analysis of promoter indicated that GmCAs may be responsive to abiotic stress and regulate photosynthesis. Moreover, the expression patterns of GmCAs varied in different tissues at diverse developmental stages in soybean. Additionally, we found that eight representative GmCAs may be involved in the response of soybean to low phosphorus stress. The systematic investigation of the GmCA gene family in this study will provide a valuable basis for further functional research on soybean CA genes.",
+    "topics": [
+      "Functional Genomics",
+      "Abiotic Stress"
+    ],
+    "keywords": [
+      "Carbonic anhydrase",
+      "Expression patterns",
+      "Low phosphorus stress",
+      "Phylogeny",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36639600",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36639600/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:33Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:36614246",
     "title": "GmWAK1, Novel Wall-Associated Protein Kinase, Positively Regulates Response of Soybean to Phytophthora sojae Infection",
     "authors": [
@@ -59955,6 +62126,258 @@
     "genes": []
   },
   {
+    "id": "pmid:36419232",
+    "title": "GmEIL4 enhances soybean (Glycine max) phosphorus efficiency by improving root system development",
+    "authors": [
+      "Yuming Yang",
+      "Ruiyang Wang",
+      "Li Wang",
+      "Ruifan Cui",
+      "Hengyou Zhang",
+      "Zhijun Che",
+      "Dandan Hu",
+      "Shanshan Chu",
+      "Yongqing Jiao",
+      "Deyue Yu",
+      "Dan Zhang"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Plant, cell & environment",
+    "doi": "10.1111/pce.14497",
+    "pmid": "36419232",
+    "pmcid": null,
+    "abstract": "Phosphorus (P) deficiency seriously affects plant growth and development and ultimately limits the quality and yield of crops. Here, a new P efficiency-related major quantitative trait locus gene, GmEIL4 (encoding an ethylene-insensitive 3-like 1 protein), was cloned at qP2, which was identified by linkage analysis and genome-wide association study across four environments. Overexpressing GmEIL4 significantly improved the P uptake efficiency by increasing the number, length and surface area of lateral roots of hairy roots in transgenic soybeans, while interfering with GmEIL4 resulted in poor root phenotypic characteristics compared with the control plants under low P conditions. Interestingly, we found that GmEIL4 interacted with EIN3-binding F box protein 1 (GmEBF1), which may regulate the root response to low P stress. We conclude that the expression of GmEIL4 was induced by low-P stress and that overexpressing GmEIL4 improved P accumulation by regulating root elongation and architecture. Analysis of allele variation of GmEIL4 in 894 soybean accessions suggested that GmEIL4 is undergoing artificial selection during soybean evolution, which will benefit soybean production. Together, this study further elucidates how plants respond to low P stress by modifying root structure and provides insight into the great potential of GmEIL4 in crop P-efficient breeding.",
+    "topics": [
+      "GWAS",
+      "Seed Composition",
+      "Yield and Agronomic Traits",
+      "Molecular Breeding"
+    ],
+    "keywords": [
+      "GWAS",
+      "GmEIL4",
+      "linkage mapping",
+      "low-phosphorus"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36419232",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36419232/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 0.959,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:30Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:36400144",
+    "title": "Physiological and transcriptomic study reveal SeNPs-mediated AsIII stress detoxification mechanisms involved modulation of antioxidants, metal transporters, and transcription factors in Glycine max L. (Merr.) roots",
+    "authors": [
+      "Muhammad Zeeshan",
+      "Yu Xin Hu",
+      "Xiao Hong Guo",
+      "Chen Yu Sun",
+      "Abdul Salam",
+      "Shakeel Ahmad",
+      "Ihsan Muhammad",
+      "Jamal Nasar",
+      "Mohammad Shah Jahan",
+      "Shah Fahad",
+      "Xun Bo Zhou"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Environmental pollution (Barking, Essex : 1987)",
+    "doi": "10.1016/j.envpol.2022.120637",
+    "pmid": "36400144",
+    "pmcid": null,
+    "abstract": "Physiological changes and genome-wide alteration in gene expression were performed in soybean (Glycine max [L.] Merr.) roots exposed to AsⅢ (25 μmol/L) alone and supplemented with selenium nanoparticles (SeNPs) at the concentration of 10 and 25 μmol/L at the V2 growth stage. Excessive arsenic in the root zone poses a potential threat to soybean yield, particularly to roots, due to the limited translocation of AsIII from root to shoot in the case of soybean. We hypothesized that SeNPs can relieve AsⅢ toxicity to soybean root by reducing the AsⅢ uptake and regulating the internal tolerance mechanism of the plants. Results accomplished that SeNPs had positive impact on soybean dry weight and roots parameters under AsⅢ stress. Then, we further evaluated physiological indexes, whole genome transcriptomic analysis and quantitative real-time PCR to elucidate the underlying mechanism of AsⅢ tolerance under SeNPs supplementation. Under the condition of AsⅢ-stress, SeNPs exposure significantly reduced the electrolyte leakage, O2-•, H2O2 and MDA accumulation while increasing the antioxidants level. The RNA-seq dataset revealed total of 5819 up and 7231 down expressed DEGs across all libraries. The number of exclusively regulated genes were higher under As + SeNP10 (4909) treatment than in the AsⅢ-alone (4830) and As + SeNP25 (3311) treatments. The KEGG and GO analyses revealed that stress responsive DEGs such as glutathione S-transferase, glutathione peroxidase, ascorbate, glutaredoxin, thioredoxin, and phytochelatins synthase are responsible for AsⅢ tolerance under the SeNPs supplementation. Similarly, sulfate transporter, and ABC transporters (ATP-binding cassettes) expression were induced, and aquaporin channels related DEGs expression were reduced under SeNPs application in AsⅢ exposure condition. Furthermore, the expression of molecular chaperones (HSP) and transcription factors (MYB, bZIP, bHLH, and HSFs) were increased in SeNPs treatment groups. These results provide vital information of AsⅢ tolerance mechanism in response to SeNPs in soybean. We suggest that functional characterization of these genes will help us learn more about the SeNPs responsive arsenic tolerance mechanism in soybean.",
+    "topics": [
+      "Functional Genomics",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Arsenite stress",
+      "Genome-wide expression",
+      "Nano-selenium",
+      "RNA-Seq",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36400144",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36400144/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:32Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:36379292",
+    "title": "Efficacy of endophytic SB10 and glycine betaine duo in alleviating phytotoxic impact of combined heat and salinity in Glycine max L. via regulation of redox homeostasis and physiological and molecular responses",
+    "authors": [
+      "Saqib Bilal",
+      "Raheem Shahzad",
+      "Sajjad Asaf",
+      "Muhammad Imran",
+      "Ahmed Al-Harrasi",
+      "In-Jung Lee"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Environmental pollution (Barking, Essex : 1987)",
+    "doi": "10.1016/j.envpol.2022.120658",
+    "pmid": "36379292",
+    "pmcid": null,
+    "abstract": "Adverse environmental stresses occurring simultaneously exhibit a lethal effect on crop productivity at the global level. Here, we investigated the individual and synergistic effects of endophytic T. virens SB10 and glycine betaine (GB) on the physiological and biochemical responses of Glycine max L. to alleviate the devastating effects of combined heat and salinity (HS) stress. Screening against HS stress tolerance showed that SB10 has significant tolerance against heat stress and produces hormones such as gibberellins and indole-3-acetic acid upon GB amendment of the growth medium under HS stress. Moreover, the current findings illustrated that the synergistic application of SB10 and GB was effective in alleviating the negative effects of HS stress on plant growth and physiology. The findings revealed that SB10 + GB led to a reduction in proline accumulation and Na+ uptake. It also maintained a high K+/Na + ratio by regulating GmHKT1 and GmSOS1 expression and enhanced macronutrient uptake (N, Ca, K) in plants. In turn, plants exhibited a higher growth rate and gaseous exchange attributes coupled with the upregulation of APX, SOD, POD, and GSH antioxidant activities and transcript accumulation of GmSOD1 and GmAPX1 to overcome HS-induced oxidative damage. Furthermore, SB10 + GB downregulated DREB2, DREB1B, and GmNCED3 expression and resulted in the reduced accumulation of endogenous ABA while enhancing endogenous SA accumulation via upregulation of PAL genes. In addition, enhanced accumulation of bioactive gibberellins (GA1, GA3, GA4, and GA7) was detected under HS stress in the SB10 + GB treatment group. Moreover, SB10 + GB also significantly regulated GmHsp90A2 and GmHsfA2 expression in tolerance against HS stress. The combination of SB10 and GB was shown to be an effective and alternative approach for growing G. max at high temperature coupled with saline conditions for sustainable agriculture.",
+    "topics": [
+      "Abiotic Stress",
+      "Yield and Agronomic Traits"
+    ],
+    "keywords": [
+      "Abscisic acid",
+      "Endophytic fungi",
+      "Gibberellic acid",
+      "High temperature",
+      "Hormones",
+      "Salicylic acid",
+      "Salinity",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36379292",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36379292/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:39Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:36368221",
+    "title": "Hydrogen sulfide and nitric oxide regulate the adaptation to iron deficiency through affecting Fe homeostasis and thiol redox modification in Glycine max seedlings",
+    "authors": [
+      "Xi-Li He",
+      "Wei-Qin Zhang",
+      "Ni-Na Zhang",
+      "Shi-Ming Wen",
+      "Juan Chen"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Plant physiology and biochemistry : PPB",
+    "doi": "10.1016/j.plaphy.2022.11.003",
+    "pmid": "36368221",
+    "pmcid": null,
+    "abstract": "Iron (Fe) is a vital microelement required for the growth and development of plants. Hydrogen sulfide (H2S) and nitric oxide (NO), as messenger molecules, participated in the regulation of plant physiological processes. Here, we studied the interaction effects of H2S and NO on the adaptation to Fe deficiency in Glycine max L. Physiological, biochemical and molecular approaches were conducted to analyze the role of H2S and NO in regulating the adaptation to Fe deficiency in soybean. We found that H2S and NO had obvious rescuing function on the Fe deficiency-induced the plant growth inhibition, which was significantly correlated with the increase in Fe content in the leaves, stems, and roots of soybean. Meanwhile, H+-flux, ferric chelate reductase (FCR) activity, and root apoplast Fe content were significantly affected by H2S and NO. Under Fe deficiency conditions NO and H2S regulated the expression of genes related to Fe homeostasis. Moreover, photosynthesis (Pn) and photosystem II (PSII) efficiency were enhanced by H2S and NO, and thiol redox modification was important for regulating the adaptation of Fe deficiency. The aforementioned affirmative influences caused by H2S and NO were also totally reversed by cPTIO (a NO scavenger). Our results suggested that H2S might act upstream of NO in response to Fe deficiency by affecting the Fe homeostasis enzyme activities and gene expression, and by promoting Fe accumulation in plant tissues as well as by enhancing thiol redox modification and photosynthesis in soybean plants.",
+    "topics": [
+      "Molecular Biology"
+    ],
+    "keywords": [
+      "Hydrogen sulfide (H(2)S)",
+      "Iron assimilation",
+      "Iron deficiency",
+      "Nitric oxide (NO)",
+      "Soybean (Glycine max)"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36368221",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36368221/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:41Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
+    },
+    "genes": []
+  },
+  {
     "id": "pmid:36349957",
     "title": "GmFtsH25 overexpression increases soybean seed yield by enhancing photosynthesis and photosynthates",
     "authors": [
@@ -60026,6 +62449,61 @@
       "record_types": null,
       "url": "https://lohanilab.github.io/soyQTLdb/publications",
       "checked_at": "2026-12-27"
+    },
+    "genes": []
+  },
+  {
+    "id": "pmid:36271177",
+    "title": "Amino acids induce high seed-specific expression driven by a soybean (Glycine max) glycinin seed storage protein promoter",
+    "authors": [
+      "Eric A Dean",
+      "John J Finer"
+    ],
+    "year": 2023,
+    "date_published_online": "2023",
+    "date_issue": "2023",
+    "journal": "Plant cell reports",
+    "doi": "10.1007/s00299-022-02940-4",
+    "pmid": "36271177",
+    "pmcid": null,
+    "abstract": "We characterize GFP expression driven by a soybean glycinin promoter in transgenic soybean. We demonstrate specific amino acid-mediated induction of this promoter in developing soybean seeds in vitro. In plants, gene expression is primarily regulated by promoter regions which are located upstream of gene coding sequences. Promoters allow transcription in certain tissues and respond to environmental stimuli as well as other inductive phenomena. In soybean, seed storage proteins (SSPs) accumulate during seed development and account for most of the monetary and nutritional value of this crop. To better study the regulatory functions of a SSP promoter, we developed a cotyledon culture system where media and media addenda were evaluated for their effects on cotyledon development and promoter activity. Stably transformed soybean events containing a glycinin SSP promoter regulating the green fluorescent protein (GFP) were generated. Promoter activity, as visualized by GFP expression, was only observed in developing in planta seeds and in vitro-cultured isolated embryos and cotyledons from developing seeds when specific media addenda were included. Asparagine, proline, and especially glutamine induced glycinin promoter activity in cultured cotyledons from developing seeds. Other amino acids did not induce the glycinin promoter. Here, we report, for the first time, induction of a reintroduced glycinin SSP promoter by specific amino acids in cotyledon tissues during seed development.",
+    "topics": [
+      "Seed Composition"
+    ],
+    "keywords": [
+      "Amino acids",
+      "GFP",
+      "Glycinin",
+      "Promoter",
+      "Soybean"
+    ],
+    "source_database": "PubMed",
+    "source_id": "36271177",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/36271177/",
+    "open_access_url": null,
+    "open_access_verified": false,
+    "verification_status": "VERIFIED",
+    "last_verified": "2026-12-28",
+    "evidence": {
+      "pubmed_checked": true,
+      "pubmed_title_match": 1.0,
+      "crossref_checked": true,
+      "crossref_status": "ok",
+      "crossref_title_match": 1.0,
+      "europe_pmc_checked": false,
+      "europe_pmc_id": null,
+      "relevance_passed": true,
+      "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+      "retrieved_at": "2026-12-28T09:49:42Z",
+      "notes": []
+    },
+    "soyqtldb_match": {
+      "indexed": false,
+      "soyqtldb_id": null,
+      "records": 0,
+      "record_types": null,
+      "url": null,
+      "checked_at": "2026-12-28"
     },
     "genes": []
   },
