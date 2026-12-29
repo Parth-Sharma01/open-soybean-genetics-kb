@@ -10,9 +10,9 @@ from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2022"[DP] OR "2021"[DP]) AND ("QTL" OR "GWAS" OR "CRISPR" OR "gene" OR "genome" OR "transcriptome")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2020"[DP] OR "2019"[DP] OR "2018"[DP]) AND ("QTL" OR "GWAS" OR "CRISPR" OR "gene" OR "genome" OR "transcriptome")',
-    '("Glycine soja"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("germplasm" OR "cultivar" OR "SNP" OR "locus" OR "resistance")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2018"[DP] OR "2019"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "stress" OR "seed" OR "nodule" OR "expression")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "stress" OR "seed" OR "nodule" OR "expression")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("microRNA" OR "lncRNA" OR "methylation" OR "chloroplast" OR "photosynthesis" OR "circadian")',
 ]
 
 TOPIC_RULES = [
@@ -103,7 +103,7 @@ def main() -> None:
                 continue
 
             year_str = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or ""
-            m_yr = re.search(r"(201[89]|202[0-6])", year_str)
+            m_yr = re.search(r"(201[5-9]|202[0-6])", year_str)
             if not m_yr:
                 continue
             year = int(m_yr.group(1))
