@@ -430,7 +430,7 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
           </div>
 
           <a
-            href="https://lohanilab.github.io/soyQTLdb/map"
+            href="https://soybeanqtldb.org/map"
             target="_blank"
             rel="noreferrer"
             className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--badge-bg)] px-3 py-2 text-xs font-semibold text-[var(--forest)] transition hover:border-[var(--botanical)] dark:text-[#9de0b5]"

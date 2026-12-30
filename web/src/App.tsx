@@ -128,7 +128,7 @@ function matchesTheme(paper: LiteraturePaper, theme: ResearchThemeKey): boolean 
   return def.pattern.test(hay);
 }
 
-const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
+const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 const LOHANILAB_URL = 'https://lohanilab.com';
 const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffectors/';
 

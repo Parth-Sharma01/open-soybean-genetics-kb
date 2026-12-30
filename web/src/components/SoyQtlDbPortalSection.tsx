@@ -1,6 +1,6 @@
 import { ExternalLink, GitBranch, Layers } from 'lucide-react';
 
-const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
+const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 
 const SOYQTLDB_MODULES = [
   {
@@ -78,7 +78,7 @@ export function SoyQtlDbPortalSection() {
                 <ExternalLink className="h-4 w-4" />
               </a>
               <span className="font-mono text-xs text-[var(--text-muted)]">
-                https://lohanilab.github.io/soyQTLdb/
+                https://soybeanqtldb.org/
               </span>
             </div>
           </div>

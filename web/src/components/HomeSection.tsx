@@ -14,7 +14,7 @@ import {
 import type { LiteraturePaper } from '../types';
 
 const LOHANILAB_URL = 'https://lohanilab.com';
-const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
+const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 
 interface HomeSectionProps {
   papers: LiteraturePaper[];
@@ -223,7 +223,119 @@ export function HomeSection({
         </div>
       </section>
 
-      {/* 2. RECENTLY VERIFIED RESEARCH */}
+      {/* 2. UNDERSTANDING SOYBEAN GENETICS LITERATURE (MOVED UP PER DR. LOHANI'S FEEDBACK) */}
+      <section className="panel-card rounded-2xl p-6">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+              Understanding Soybean Genetics Literature
+            </h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Concise explanations of the major research categories in this knowledge base.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenLiterature()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+          >
+            Explore All {papers.length} Papers
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          {EDU_ITEMS.map((item) => {
+            const open = expandedEdu === item.id;
+            return (
+              <div key={item.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--badge-bg)] text-[var(--forest)]">
+                  <Dna className="h-4 w-4" />
+                </div>
+                <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {item.summary}
+                </p>
+                {open && (
+                  <p className="mt-2 border-t border-[var(--border)] pt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                    {item.detail}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setExpandedEdu(open ? null : item.id)}
+                  className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--forest)] hover:underline cursor-pointer"
+                >
+                  {open ? 'Show Less' : 'Learn More'}
+                  {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 3. CURATION PIPELINE + 4. CONTROLLED TOPICS */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
+          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+            Zero-Hallucination Curation Pipeline
+          </h2>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            No newly discovered record goes live automatically. Every public entry passes validation and provenance checks.
+          </p>
+
+          <div className="mt-5 flex flex-col items-stretch gap-2">
+            {[
+              { title: 'Multi-Source Discovery', sub: 'NCBI PubMed XML + SoyBase datasource DOIs + Google Scholar cross-checks' },
+              { title: 'Independent DOI Cross-Check', sub: 'Crossref metadata & title-similarity matching (Jaccard ≥ 0.72)' },
+              { title: 'Research Theme Organization', sub: 'Grouped into Sequencing & Genomes, Abiotic/Biotic Stress, Validated Genes, QTL & GWAS' },
+              { title: 'Human Review Gate → Public Archive', sub: 'Borderline candidates stay in Pending Review until approved' },
+            ].map((step, i, arr) => (
+              <div key={step.title}>
+                <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">{step.title}</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">{step.sub}</p>
+                  </div>
+                </div>
+                {i < arr.length - 1 && (
+                  <div className="flex justify-center py-0.5 text-[var(--botanical)]">
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
+          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+            Controlled Research Topics
+          </h2>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            All {papers.length} verified papers are mapped to controlled categories. Click any topic to filter the archive.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {popularTopics.map(([topic, count]) => (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => onOpenLiterature(topic)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] cursor-pointer"
+              >
+                <span>{topic}</span>
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">{count}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* 5. RECENTLY VERIFIED RESEARCH (MOVED DOWN PER DR. LOHANI'S FEEDBACK) */}
       <section className="panel-card rounded-2xl p-6 sm:p-7">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -310,108 +422,6 @@ export function HomeSection({
               </div>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* 3. CURATION PIPELINE + 4. CONTROLLED TOPICS */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-            Zero-Hallucination Curation Pipeline
-          </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            No newly discovered record goes live automatically. Every public entry passes validation and provenance checks.
-          </p>
-
-          <div className="mt-5 flex flex-col items-stretch gap-2">
-            {[
-              { title: 'Multi-Source Discovery', sub: 'NCBI PubMed XML + SoyBase datasource DOIs + Google Scholar cross-checks' },
-              { title: 'Independent DOI Cross-Check', sub: 'Crossref metadata & title-similarity matching (Jaccard ≥ 0.72)' },
-              { title: 'Research Theme Organization', sub: 'Grouped into Sequencing & Genomes, Abiotic/Biotic Stress, Validated Genes, QTL & GWAS' },
-              { title: 'Human Review Gate → Public Archive', sub: 'Borderline candidates stay in Pending Review until approved' },
-            ].map((step, i, arr) => (
-              <div key={step.title}>
-                <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[11px] font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">{step.title}</p>
-                    <p className="text-[11px] text-[var(--text-muted)]">{step.sub}</p>
-                  </div>
-                </div>
-                {i < arr.length - 1 && (
-                  <div className="flex justify-center py-0.5 text-[var(--botanical)]">
-                    <ArrowDown className="h-3.5 w-3.5" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-            Controlled Research Topics
-          </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            All {papers.length} verified papers are mapped to controlled categories. Click any topic to filter the archive.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {popularTopics.map(([topic, count]) => (
-              <button
-                key={topic}
-                type="button"
-                onClick={() => onOpenLiterature(topic)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] cursor-pointer"
-              >
-                <span>{topic}</span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">{count}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* 5. UNDERSTANDING SOYBEAN GENETICS */}
-      <section className="panel-card rounded-2xl p-6">
-        <div className="mb-4">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
-            Understanding Soybean Genetics Literature
-          </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Concise explanations of the major research categories in this knowledge base.
-          </p>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {EDU_ITEMS.map((item) => {
-            const open = expandedEdu === item.id;
-            return (
-              <div key={item.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--badge-bg)] text-[var(--forest)]">
-                  <Dna className="h-4 w-4" />
-                </div>
-                <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {item.summary}
-                </p>
-                {open && (
-                  <p className="mt-2 border-t border-[var(--border)] pt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
-                    {item.detail}
-                  </p>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setExpandedEdu(open ? null : item.id)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--forest)] hover:underline cursor-pointer"
-                >
-                  {open ? 'Show Less' : 'Learn More'}
-                  {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                </button>
-              </div>
-            );
-          })}
         </div>
       </section>
 

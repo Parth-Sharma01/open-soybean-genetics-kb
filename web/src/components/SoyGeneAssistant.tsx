@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, Send, Sparkles, X } from 'lucide-react';
 import type { LiteraturePaper } from '../types';
 
-const SOYQTLDB_URL = 'https://lohanilab.github.io/soyQTLdb/';
+const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 
 interface SoyGeneAssistantProps {
   papers: LiteraturePaper[];
