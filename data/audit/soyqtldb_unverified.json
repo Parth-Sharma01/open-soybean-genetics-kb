@@ -1,0 +1,107 @@
+{
+  "count": 5,
+  "records": [
+    {
+      "row": {
+        "id": "P0304",
+        "doi": "https://doi.org/10.2135/cropsci2001.4151589x",
+        "title": "Mapping Resistance to Multiple Races of Heterodera glycines in Soybean PI 89772.",
+        "authors": "Yue et al.",
+        "journal": "",
+        "year": "2001",
+        "type": "research article",
+        "publisher": "",
+        "citations": "",
+        "records": "10",
+        "record_types": "QTL",
+        "species": "Glycine max",
+        "top_trait": "Nematode resistance",
+        "url": "https://doi.org/10.2135/cropsci2001.4151589x"
+      },
+      "doi": "10.2135/cropsci2001.4151589x",
+      "reason": "Crossref and Europe PMC returned no title"
+    },
+    {
+      "row": {
+        "id": "P0454",
+        "doi": "https://doi.org/10.3389/fpls.2017.01222i",
+        "title": "Identification of Major Quantitative Trait Loci for Seed Oil Content in Soybeans by Combining Linkage and Genome-Wide Association Mapping.",
+        "authors": "Cao et al.",
+        "journal": "",
+        "year": "2017",
+        "type": "research article",
+        "publisher": "",
+        "citations": "",
+        "records": "4",
+        "record_types": "GWAS",
+        "species": "Glycine max",
+        "top_trait": "Seed oil and fatty acids",
+        "url": "https://doi.org/10.3389/fpls.2017.01222i"
+      },
+      "doi": "10.3389/fpls.2017.01222i",
+      "reason": "Crossref and Europe PMC returned no title"
+    },
+    {
+      "row": {
+        "id": "P0539",
+        "doi": "https://doi.org/10.2135/cropsci2000.4051445x",
+        "title": "Molecular Markers Useful for Detecting Resistance to Brown Stem Rot in Soybean.",
+        "authors": "Klos et al.",
+        "journal": "",
+        "year": "2000",
+        "type": "research article",
+        "publisher": "",
+        "citations": "",
+        "records": "1",
+        "record_types": "QTL",
+        "species": "Glycine max",
+        "top_trait": "Fungal and oomycete resistance",
+        "url": "https://doi.org/10.2135/cropsci2000.4051445x"
+      },
+      "doi": "10.2135/cropsci2000.4051445x",
+      "reason": "Crossref and Europe PMC returned no title"
+    },
+    {
+      "row": {
+        "id": "P1747",
+        "doi": "https://doi.org/10.1007/s11032-012-9751-6",
+        "title": "Quantitative trait locus analysis of saturated fatty acids in a population of recombinant inbred lines of soybean",
+        "authors": "Jiang GL, Wang X, Green M, Scott R, Hyten D, Cregan P.",
+        "journal": "Molecular breeding : new strategies in plant improvement",
+        "year": "2012",
+        "type": "Journal Article",
+        "publisher": "",
+        "citations": "",
+        "records": "0",
+        "record_types": "",
+        "species": "Glycine max",
+        "top_trait": "",
+        "url": "https://doi.org/10.1007/s11032-012-9751-6"
+      },
+      "doi": "10.1007/s11032-012-9751-6",
+      "api_title": "Improving blast resistance of Jin 23B and its hybrid rice by marker-assisted gene pyramiding",
+      "reason": "Title mismatch (ratio=0.22, overlap=0.00)"
+    },
+    {
+      "row": {
+        "id": "P1880",
+        "doi": "https://doi.org/10.1023/a:1003704116546",
+        "title": "Insect resistance in recombinant inbred soybean lines derived from non-resistant parents",
+        "authors": "Terry LI, Chase K, Orf J, Jarvik T, Mansur L, Lark KG.",
+        "journal": "Entomologia Experimentalis et Applicata.",
+        "year": "1999",
+        "type": "Journal Article",
+        "publisher": "",
+        "citations": "",
+        "records": "0",
+        "record_types": "",
+        "species": "Glycine max",
+        "top_trait": "",
+        "url": "https://doi.org/10.1023/a:1003704116546"
+      },
+      "doi": "10.1023/a:1003704116546",
+      "api_title": "10.1023/A:1003704116546",
+      "reason": "Title mismatch (ratio=0.05, overlap=0.00)"
+    }
+  ]
+}
