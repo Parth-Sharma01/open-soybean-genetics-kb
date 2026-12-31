@@ -5,14 +5,18 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2018"[DP] OR "2019"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "stress" OR "seed" OR "nodule" OR "expression")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP]) AND ("gene" OR "QTL" OR "GWAS" OR "stress" OR "seed" OR "nodule" OR "expression")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("microRNA" OR "lncRNA" OR "methylation" OR "chloroplast" OR "photosynthesis" OR "circadian")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2026"[DP] OR "2025"[DP] OR "2024"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2022"[DP] OR "2021"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2018"[DP] OR "2019"[DP] OR "2020"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP]) AND ("expression" OR "mutant" OR "mapping" OR "nodule" OR "virus" OR "root")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2012"[DP] OR "2013"[DP] OR "2014"[DP]) AND ("expression" OR "mutant" OR "mapping" OR "nodule" OR "virus" OR "root")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2019"[DP] OR "2020"[DP] OR "2021"[DP] OR "2022"[DP] OR "2023"[DP]) AND ("rhizobia" OR "nitrogen fixation" OR "chloroplast" OR "photosynthesis" OR "flowering")',
 ]
 
 TOPIC_RULES = [
@@ -41,7 +45,7 @@ def infer_topics(text: str) -> list[str]:
 
 def crossref_verify(doi: str, title: str) -> tuple[bool, float]:
     url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
-    req = urllib.request.Request(url, headers={"User-Agent": "SoybeanKB/1.0 (mailto:parth@thapar.edu)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "SoybeanKB/2.2 (mailto:parth@thapar.edu)"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             msg = json.loads(r.read()).get("message", {})
@@ -54,11 +58,61 @@ def crossref_verify(doi: str, title: str) -> tuple[bool, float]:
         return False, 0.0
 
 
+def verify_candidate(cand: dict) -> dict | None:
+    ok, cr_ratio = crossref_verify(cand["doi"], cand["title"])
+    if not ok:
+        return None
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return {
+        "id": f"pmid:{cand['pmid']}",
+        "title": cand["title"],
+        "authors": cand["authors"],
+        "year": cand["year"],
+        "date_published_online": str(cand["year"]),
+        "date_issue": str(cand["year"]),
+        "journal": cand["journal"],
+        "doi": cand["doi"],
+        "pmid": cand["pmid"],
+        "pmcid": cand["pmcid"],
+        "abstract": cand["abstract"],
+        "topics": infer_topics(f"{cand['title']} {cand['abstract']}"),
+        "keywords": cand["keywords"][:8],
+        "source_database": "PubMed",
+        "source_id": cand["pmid"],
+        "source_url": f"https://pubmed.ncbi.nlm.nih.gov/{cand['pmid']}/",
+        "open_access_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{cand['pmcid']}/" if cand["pmcid"] else None,
+        "open_access_verified": bool(cand["pmcid"]),
+        "verification_status": "VERIFIED",
+        "last_verified": today_str,
+        "evidence": {
+            "pubmed_checked": True,
+            "pubmed_title_match": 1.0,
+            "crossref_checked": True,
+            "crossref_status": "ok",
+            "crossref_title_match": cr_ratio,
+            "europe_pmc_checked": False,
+            "europe_pmc_id": None,
+            "relevance_passed": True,
+            "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
+            "retrieved_at": now_iso,
+            "notes": [],
+        },
+        "soyqtldb_match": {
+            "indexed": False,
+            "soyqtldb_id": None,
+            "records": 0,
+            "record_types": None,
+            "url": None,
+            "checked_at": today_str,
+        },
+        "genes": [],
+    }
+
+
 def main() -> None:
     with open("data/literature.json", encoding="utf-8") as f:
-        data = json.load(f)
-    is_dict = isinstance(data, dict)
-    recs = data["records"] if is_dict else data
+        recs = json.load(f)
 
     seen_pmids = {str(r.get("pmid") or r.get("source_id") or "") for r in recs}
     seen_dois = {(r.get("doi") or "").lower() for r in recs if r.get("doi")}
@@ -66,7 +120,7 @@ def main() -> None:
 
     candidate_pmids: list[str] = []
     for q in QUERIES:
-        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 180, "sort": "pub date", "retmode": "json"})
+        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 400, "sort": "pub date", "retmode": "json"})
         with urllib.request.urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{params}", timeout=15) as r:
             ids = json.loads(r.read())["esearchresult"]["idlist"]
             for pid in ids:
@@ -75,21 +129,17 @@ def main() -> None:
         time.sleep(0.35)
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
-    added = []
     target_new = 120
+    candidates = []
 
-    for i in range(0, len(candidate_pmids), 40):
-        if len(added) >= target_new:
-            break
-        batch = candidate_pmids[i : i + 40]
+    for i in range(0, len(candidate_pmids), 50):
+        batch = candidate_pmids[i : i + 50]
         params = urllib.parse.urlencode({"db": "pubmed", "id": ",".join(batch), "retmode": "xml"})
         with urllib.request.urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?{params}", timeout=25) as r:
             xml_bytes = r.read()
         root = ET.fromstring(xml_bytes)
 
         for art in root.findall(".//PubmedArticle"):
-            if len(added) >= target_new:
-                break
             pmid = art.findtext(".//MedlineCitation/PMID") or ""
             title = "".join(art.find(".//ArticleTitle").itertext()).strip().rstrip(".") if art.find(".//ArticleTitle") is not None else ""
             if not pmid or not title or norm_title(title) in seen_titles:
@@ -103,7 +153,7 @@ def main() -> None:
                 continue
 
             year_str = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or ""
-            m_yr = re.search(r"(201[5-9]|202[0-6])", year_str)
+            m_yr = re.search(r"(201[2-9]|202[0-6])", year_str)
             if not m_yr:
                 continue
             year = int(m_yr.group(1))
@@ -136,73 +186,41 @@ def main() -> None:
             if not rel_ok:
                 continue
 
-            ok, cr_ratio = crossref_verify(doi, title)
-            time.sleep(0.15)
-            if not ok:
-                continue
-
             keywords = [kw.text.strip() for kw in art.findall(".//KeywordList/Keyword") if kw.text]
-            topics = infer_topics(f"{title} {abstract}")
-            now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-            rec = {
-                "id": f"pmid:{pmid}",
-                "title": title,
-                "authors": authors,
-                "year": year,
-                "date_published_online": f"{year}",
-                "date_issue": f"{year}",
-                "journal": journal,
-                "doi": doi,
-                "pmid": pmid,
-                "pmcid": pmcid,
-                "abstract": abstract,
-                "topics": topics,
-                "keywords": keywords[:8],
-                "source_database": "PubMed",
-                "source_id": pmid,
-                "source_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-                "open_access_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/" if pmcid else None,
-                "open_access_verified": bool(pmcid),
-                "verification_status": "VERIFIED",
-                "last_verified": today_str,
-                "evidence": {
-                    "pubmed_checked": True,
-                    "pubmed_title_match": 1.0,
-                    "crossref_checked": True,
-                    "crossref_status": "ok",
-                    "crossref_title_match": cr_ratio,
-                    "europe_pmc_checked": False,
-                    "europe_pmc_id": None,
-                    "relevance_passed": True,
-                    "relevance_reason": "Confirmed Glycine max / soybean genetics & genomics relevance",
-                    "retrieved_at": now_iso,
-                    "notes": [],
-                },
-                "soyqtldb_match": {
-                    "indexed": False,
-                    "soyqtldb_id": None,
-                    "records": 0,
-                    "record_types": None,
-                    "url": None,
-                    "checked_at": today_str,
-                },
-                "genes": [],
-            }
-            added.append(rec)
             seen_pmids.add(pmid)
             seen_dois.add(doi.lower())
             seen_titles.add(norm_title(title))
-            print(f"  + [{len(added)}] ({year}) {pmid} | {doi} | cr={cr_ratio}")
+            candidates.append({
+                "pmid": pmid,
+                "title": title,
+                "authors": authors,
+                "year": year,
+                "journal": journal,
+                "doi": doi,
+                "pmcid": pmcid,
+                "abstract": abstract,
+                "keywords": keywords,
+            })
 
-    recs.extend(added)
+    print(f"Filtered to {len(candidates)} plant-genetics candidates; verifying against Crossref...")
+    added = []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = [ex.submit(verify_candidate, c) for c in candidates]
+        for fut in as_completed(futs):
+            res = fut.result()
+            if res:
+                added.append(res)
+                if len(added) % 50 == 0:
+                    print(f"  Verified {len(added)}/{target_new}...")
+                if len(added) >= target_new:
+                    break
+
+    recs.extend(added[:target_new])
     recs.sort(key=lambda r: (r.get("year") or 0, r.get("id", "")), reverse=True)
-    out = dict(data, records=recs, count=len(recs)) if is_dict else recs
     with open("data/literature.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2, ensure_ascii=False)
+        json.dump(recs, f, indent=2, ensure_ascii=False)
     shutil.copyfile("data/literature.json", "web/src/data/literature.json")
-    print(f"Added {len(added)} Crossref+PubMed verified 2023-2026 papers. New total: {len(recs)}")
+    print(f"Added {min(len(added), target_new)} Crossref+PubMed verified papers. New total: {len(recs)}")
 
 
 if __name__ == "__main__":
