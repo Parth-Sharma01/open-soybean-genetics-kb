@@ -20,6 +20,7 @@ interface HomeSectionProps {
   papers: LiteraturePaper[];
   pendingCount: number;
   onOpenLiterature: (topic?: string, litTab?: 'verified' | 'pending' | 'rejected') => void;
+  onOpenYear?: (year: string) => void;
   onOpenMethodology: () => void;
   onOpenAbout: () => void;
   onReadPaper: (paper: LiteraturePaper) => void;
@@ -82,6 +83,7 @@ export function HomeSection({
   papers,
   pendingCount,
   onOpenLiterature,
+  onOpenYear,
   onOpenMethodology,
   onOpenAbout,
   onReadPaper,
@@ -119,6 +121,21 @@ export function HomeSection({
     const hi = Math.max(...ys);
     return lo === hi ? String(lo) : `${lo}–${hi}`;
   }, [papers]);
+
+  const yearTrend = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const p of papers) {
+      if (p.year && p.year >= 2012) {
+        counts.set(p.year, (counts.get(p.year) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).sort((a, b) => a[0] - b[0]);
+  }, [papers]);
+
+  const maxYearTrendCount = useMemo(
+    () => Math.max(1, ...yearTrend.map(([, c]) => c)),
+    [yearTrend],
+  );
 
   const oaVerifiedCount = useMemo(
     () => papers.filter((p) => p.open_access_verified).length,
@@ -332,8 +349,85 @@ export function HomeSection({
               </button>
             ))}
           </div>
+
+          {/* INTERACTIVE RESEARCH TRENDS (2012–2026) MINI-CHART */}
+          {yearTrend.length > 0 && (
+            <div className="mt-5 border-t border-[var(--border)] pt-4">
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-semibold text-[var(--text-primary)]">
+                  Research Trends ({yearsPresent})
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  Click any year bar to filter
+                </span>
+              </div>
+              <div className="flex h-24 items-end gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 pt-4 pb-2">
+                {yearTrend.map(([yr, cnt]) => {
+                  const pct = Math.max(12, Math.round((cnt / maxYearTrendCount) * 100));
+                  return (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => (onOpenYear ? onOpenYear(String(yr)) : onOpenLiterature())}
+                      className="group flex flex-1 flex-col items-center gap-1 cursor-pointer"
+                      title={`${yr}: ${cnt} verified papers`}
+                    >
+                      <div className="flex h-14 w-full items-end justify-center">
+                        <div
+                          className="w-full max-w-[18px] rounded-t bg-[var(--botanical)] transition-colors group-hover:bg-[var(--forest)]"
+                          style={{ height: `${pct}%` }}
+                        />
+                      </div>
+                      <span className="font-mono text-[9px] text-[var(--text-muted)] group-hover:text-[var(--forest)]">
+                        {String(yr).slice(2)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </section>
       </div>
+
+      {/* HOW TO USE THIS KNOWLEDGE BASE — 3-STEP VISUAL CHEAT-SHEET */}
+      <section className="panel-card rounded-2xl p-6">
+        <div className="mb-4">
+          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+            How to Use This Knowledge Base
+          </h2>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            A quick 3-step workflow for students and researchers exploring soybean genetics.
+          </p>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {[
+            {
+              step: '01',
+              title: 'Pick a Theme, Trait, or Gene',
+              desc: 'Use the 10 research theme tabs, Quick-Jump trait/gene pills, or the Easy to Understand visual guide.',
+            },
+            {
+              step: '02',
+              title: 'Read & Cross-Verify',
+              desc: 'Inspect the Objective & Key Finding breakdown, then verify directly via PubMed, DOI, Google Scholar, or SoybeanQTLdb.',
+            },
+            {
+              step: '03',
+              title: 'Export Citations & Data',
+              desc: 'Copy BibTeX, RIS, or APA citations in one click, or export filtered sets to CSV for lab review.',
+            },
+          ].map((item) => (
+            <div key={item.step} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+              <span className="inline-block rounded-md bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--forest)] dark:text-[#9de0b5]">
+                Step {item.step}
+              </span>
+              <h3 className="mt-2 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* 5. RECENTLY VERIFIED RESEARCH (MOVED DOWN PER DR. LOHANI'S FEEDBACK) */}
       <section className="panel-card rounded-2xl p-6 sm:p-7">

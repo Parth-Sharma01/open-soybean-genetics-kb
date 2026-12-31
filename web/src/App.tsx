@@ -38,6 +38,12 @@ import { HomeSection } from './components/HomeSection';
 import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { EasyToUnderstandGuide } from './components/EasyToUnderstandGuide';
 import { extractGeneMentions, toAPA } from './utils/citations';
+import {
+  GLOSSARY_DEFINITIONS,
+  detectGlossaryTerms,
+  extractObjectiveAndFinding,
+  getRelatedPapers,
+} from './utils/abstractHighlights';
 import { SoyGeneAssistant } from './components/SoyGeneAssistant';
 import { GENETICS_GLOSSARY } from './utils/genetics';
 import type {
@@ -707,6 +713,13 @@ export function App() {
               papers={papers}
               pendingCount={pendingPapers.length}
               onOpenLiterature={openLiteratureWithTopic}
+              onOpenYear={(yr) => {
+                setSelectedYear(yr);
+                setActiveNav('literature');
+                setLitTab('verified');
+                setPage(1);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onOpenMethodology={() => {
                 setActiveNav('methodology');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -842,6 +855,43 @@ export function App() {
                           >
                             {themeCounts[th.key]}
                           </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* TOP TRAITS & LANDMARK GENES QUICK-JUMP STRIP */}
+                  <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                      Quick Jump:
+                    </span>
+                    {[
+                      'Seed protein',
+                      'Oil content',
+                      'Drought',
+                      'Salinity',
+                      'Cyst nematode',
+                      'Flowering',
+                      'Rhg1',
+                      'GmFT2a',
+                      'GmFAD2',
+                    ].map((kw) => {
+                      const active = searchQuery.toLowerCase() === kw.toLowerCase();
+                      return (
+                        <button
+                          key={kw}
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery(active ? '' : kw);
+                            setPage(1);
+                          }}
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                            active
+                              ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)]'
+                          }`}
+                        >
+                          {kw}
                         </button>
                       );
                     })}
@@ -1736,9 +1786,58 @@ export function App() {
                 </div>
               </div>
 
+              {(() => {
+                const { objective, finding } = extractObjectiveAndFinding(activePaper.abstract);
+                if (!objective && !finding) return null;
+                return (
+                  <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    {objective && (
+                      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--forest)] dark:text-[#9de0b5]">
+                          Objective (From Verified Abstract)
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">{objective}</p>
+                      </div>
+                    )}
+                    {finding && (
+                      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--botanical)]">
+                          Key Finding (From Verified Abstract)
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">{finding}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
               <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {activePaper.abstract || 'Abstract not reported.'}
               </p>
+
+              {(() => {
+                const terms = detectGlossaryTerms(`${activePaper.title} ${activePaper.abstract || ''}`);
+                if (terms.length === 0) return null;
+                return (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
+                      Key Terms:
+                    </span>
+                    {terms.map((t) => {
+                      const info = GLOSSARY_DEFINITIONS[t];
+                      return (
+                        <span
+                          key={t}
+                          title={`${info.full}: ${info.desc}`}
+                          className="cursor-help rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
+                        >
+                          {t} <span className="text-[var(--text-muted)]">ⓘ</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
               {(() => {
                 const genes = extractGeneMentions(activePaper.title, activePaper.abstract);
@@ -1844,6 +1943,35 @@ export function App() {
                   </a>
                 )}
               </div>
+
+              {(() => {
+                const related = getRelatedPapers(activePaper, papers, 3);
+                if (related.length === 0) return null;
+                return (
+                  <div className="mt-5 border-t border-[var(--border)] pt-4">
+                    <div className="mb-2 text-xs font-bold text-[var(--text-primary)]">
+                      Related Verified Papers
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      {related.map((rp) => (
+                        <button
+                          key={rp.id}
+                          type="button"
+                          onClick={() => setActivePaper(rp)}
+                          className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-2.5 text-left transition hover:border-[var(--botanical)] cursor-pointer"
+                        >
+                          <div className="text-[10px] font-semibold text-[var(--botanical)]">
+                            {rp.year} · {rp.journal}
+                          </div>
+                          <div className="mt-1 line-clamp-2 text-xs font-semibold text-[var(--text-primary)]">
+                            {rp.title}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
