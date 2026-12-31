@@ -11,12 +11,11 @@ from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2026"[DP] OR "2025"[DP] OR "2024"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2022"[DP] OR "2021"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2018"[DP] OR "2019"[DP] OR "2020"[DP]) AND ("transcription factor" OR "overexpression" OR "promoter" OR "mutant" OR "haplotype" OR "hormone")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP]) AND ("expression" OR "mutant" OR "mapping" OR "nodule" OR "virus" OR "root")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2012"[DP] OR "2013"[DP] OR "2014"[DP]) AND ("expression" OR "mutant" OR "mapping" OR "nodule" OR "virus" OR "root")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2019"[DP] OR "2020"[DP] OR "2021"[DP] OR "2022"[DP] OR "2023"[DP]) AND ("rhizobia" OR "nitrogen fixation" OR "chloroplast" OR "photosynthesis" OR "flowering")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("cadmium" OR "aluminum" OR "iron" OR "alkali" OR "waterlogging" OR "chilling" OR "senescence")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2020"[DP] OR "2021"[DP] OR "2022"[DP]) AND ("cadmium" OR "aluminum" OR "iron" OR "alkali" OR "waterlogging" OR "chilling" OR "senescence" OR "shattering")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2016"[DP] OR "2017"[DP] OR "2018"[DP] OR "2019"[DP]) AND ("transcriptome" OR "RNA-seq" OR "proteome" OR "metabolome" OR "CRISPR" OR "haplotype")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2012"[DP] OR "2013"[DP] OR "2014"[DP] OR "2015"[DP]) AND ("transcriptome" OR "RNA-seq" OR "microRNA" OR "nodule" OR "seed" OR "drought" OR "salt")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP] OR "2018"[DP] OR "2019"[DP] OR "2020"[DP]) AND ("isoflavone" OR "saponin" OR "tocopherol" OR "fatty acid" OR "pod" OR "branching")',
 ]
 
 TOPIC_RULES = [
@@ -129,7 +128,7 @@ def main() -> None:
         time.sleep(0.35)
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
-    target_new = 120
+    target_new = 225
     candidates = []
 
     for i in range(0, len(candidate_pmids), 50):
