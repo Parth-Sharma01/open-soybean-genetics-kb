@@ -11,11 +11,11 @@ from difflib import SequenceMatcher
 from clean_non_genetics import is_soybean_genetics_paper
 
 QUERIES = [
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP]) AND ("cadmium" OR "aluminum" OR "iron" OR "alkali" OR "waterlogging" OR "chilling" OR "senescence")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2020"[DP] OR "2021"[DP] OR "2022"[DP]) AND ("cadmium" OR "aluminum" OR "iron" OR "alkali" OR "waterlogging" OR "chilling" OR "senescence" OR "shattering")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2016"[DP] OR "2017"[DP] OR "2018"[DP] OR "2019"[DP]) AND ("transcriptome" OR "RNA-seq" OR "proteome" OR "metabolome" OR "CRISPR" OR "haplotype")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2012"[DP] OR "2013"[DP] OR "2014"[DP] OR "2015"[DP]) AND ("transcriptome" OR "RNA-seq" OR "microRNA" OR "nodule" OR "seed" OR "drought" OR "salt")',
-    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP] OR "2018"[DP] OR "2019"[DP] OR "2020"[DP]) AND ("isoflavone" OR "saponin" OR "tocopherol" OR "fatty acid" OR "pod" OR "branching")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2023"[DP] OR "2024"[DP] OR "2025"[DP] OR "2026"[DP] OR "2027"[DP]) AND ("seedling" OR "germination" OR "shoot" OR "stomata" OR "trichome" OR "lignin" OR "flavonoid" OR "anthocyanin")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2019"[DP] OR "2020"[DP] OR "2021"[DP] OR "2022"[DP]) AND ("seedling" OR "germination" OR "shoot" OR "stomata" OR "trichome" OR "lignin" OR "flavonoid" OR "anthocyanin")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2015"[DP] OR "2016"[DP] OR "2017"[DP] OR "2018"[DP]) AND ("seedling" OR "germination" OR "shoot" OR "stomata" OR "trichome" OR "lignin" OR "flavonoid" OR "anthocyanin")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2012"[DP] OR "2013"[DP] OR "2014"[DP]) AND ("seedling" OR "germination" OR "shoot" OR "stomata" OR "lignin" OR "flavonoid" OR "root" OR "leaf")',
+    '("Glycine max"[Title] OR "soybean"[Title]) AND ("2014"[DP] OR "2015"[DP] OR "2016"[DP] OR "2017"[DP] OR "2018"[DP] OR "2019"[DP] OR "2020"[DP]) AND ("tolerance" OR "resistance" OR "accumulation" OR "signaling" OR "pathway")',
 ]
 
 TOPIC_RULES = [
@@ -45,16 +45,20 @@ def infer_topics(text: str) -> list[str]:
 def crossref_verify(doi: str, title: str) -> tuple[bool, float]:
     url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
     req = urllib.request.Request(url, headers={"User-Agent": "SoybeanKB/2.2 (mailto:parth@thapar.edu)"})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            msg = json.loads(r.read()).get("message", {})
-            cr_titles = msg.get("title") or []
-            if not cr_titles:
-                return False, 0.0
-            ratio = SequenceMatcher(None, norm_title(title), norm_title(cr_titles[0])).ratio()
-            return ratio >= 0.85, round(ratio, 3)
-    except Exception:
-        return False, 0.0
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=12) as r:
+                msg = json.loads(r.read()).get("message", {})
+                cr_titles = msg.get("title") or []
+                if not cr_titles:
+                    return False, 0.0
+                clean_cr = re.sub(r"<[^>]+>", "", cr_titles[0])
+                ratio = SequenceMatcher(None, norm_title(title), norm_title(clean_cr)).ratio()
+                return ratio >= 0.85, round(ratio, 3)
+        except Exception:
+            if attempt == 0:
+                time.sleep(0.5)
+    return False, 0.0
 
 
 def verify_candidate(cand: dict) -> dict | None:
@@ -119,7 +123,7 @@ def main() -> None:
 
     candidate_pmids: list[str] = []
     for q in QUERIES:
-        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 400, "sort": "pub date", "retmode": "json"})
+        params = urllib.parse.urlencode({"db": "pubmed", "term": q, "retmax": 500, "sort": "pub date", "retmode": "json"})
         with urllib.request.urlopen(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{params}", timeout=15) as r:
             ids = json.loads(r.read())["esearchresult"]["idlist"]
             for pid in ids:
@@ -128,7 +132,7 @@ def main() -> None:
         time.sleep(0.35)
 
     print(f"Found {len(candidate_pmids)} candidate PMIDs not yet in archive")
-    target_new = 225
+    target_new = 160
     candidates = []
 
     for i in range(0, len(candidate_pmids), 50):
@@ -152,7 +156,7 @@ def main() -> None:
                 continue
 
             year_str = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or ""
-            m_yr = re.search(r"(201[2-9]|202[0-6])", year_str)
+            m_yr = re.search(r"(201[2-9]|202[0-7])", year_str)
             if not m_yr:
                 continue
             year = int(m_yr.group(1))
