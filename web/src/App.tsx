@@ -1680,7 +1680,7 @@ export function App() {
                     Intern / Project Developer
                   </p>
                   <a
-                    href="https://www.linkedin.com/"
+                    href="https://www.linkedin.com/in/parth-sharma-688170372"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--forest)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] dark:text-[#9de0b5]"
