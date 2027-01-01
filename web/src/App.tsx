@@ -1679,6 +1679,14 @@ export function App() {
                   <p className="text-xs font-semibold text-[var(--botanical)]">
                     Intern / Project Developer
                   </p>
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--forest)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] dark:text-[#9de0b5]"
+                  >
+                    LinkedIn ↗
+                  </a>
                 </div>
                 <div className="space-y-3 md:col-span-8">
                   <h2 className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">
