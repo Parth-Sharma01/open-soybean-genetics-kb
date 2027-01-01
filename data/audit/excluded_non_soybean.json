@@ -1,0 +1,183 @@
+{
+  "reason": "Excluded non-soybean/animal/other-crop records found during full-dataset audit",
+  "count": 3,
+  "records": [
+    {
+      "id": "pmid:42706873",
+      "title": "Identifying Co‐Expressed lncRNAs Correlated With Traits of Interest in an Animal Model for Metabolic Diseases in Humans",
+      "authors": [
+        "Lucas Echevarria Nascimento",
+        "Bruna Pereira Martins da Silva",
+        "Camila Sabino de Oliveira",
+        "Mariah Castro Durval",
+        "Felipe André Oliveira Freitas",
+        "Fernanda Nery Ciconello",
+        "Izally Carvalho Gervásio",
+        "Simara Larissa Fanalli",
+        "Pablo Augusto de Souza Fonseca",
+        "Beatriz Gutiérrez‐Gil",
+        "Vivian Vezzoni de Almeida",
+        "Aline Silva Mello Cesar"
+      ],
+      "year": 2026,
+      "date_published_online": "2026",
+      "date_issue": "2026",
+      "journal": "Animal Genetics",
+      "doi": "10.1002/age.70201",
+      "pmid": "42706873",
+      "pmcid": "PMC13551055",
+      "abstract": "Nutrigenomics investigates how nutrients modulate gene expression. Among them, fatty acids (FA) play important roles in regulating gene transcription, while long non-coding RNAs (lncRNAs) may be associated with gene regulation and metabolic diseases. This study aimed to analyze the hepatic transcriptome of pigs, a species frequently used as a model for nutrigenomic studies, to identify novel lncRNAs and their potential target genes in response to diets containing different sources of FA. Seventy-two pigs were fed four diets supplemented with 1.5% soybean oil (control), 3% canola oil, 3% fish oil, and 3% soybean oil. RNA sequencing of liver samples was performed to identify novel lncRNAs. Weighted Gene Co-expression Network Analysis (WGCNA) was used to identify modules associated with phenotypic traits related to lipid metabolism and inflammation. Functional enrichment analyses were then conducted to annotate genes within these modules using Gene Ontology (GO) terms and to assess overlap with Quantitative Trait Loci (QTL). The results revealed 106 novel lncRNAs potentially regulating genes associated with lipid metabolism and immune responses in pigs fed diets with different FA sources. These findings enhance understanding of the regulatory role of lncRNAs in pigs and reinforce their relevance as models for human metabolic diseases.",
+      "topics": [
+        "QTL Mapping",
+        "Functional Genomics",
+        "Seed Composition",
+        "Genomics and Bioinformatics"
+      ],
+      "keywords": [],
+      "source_database": "PubMed",
+      "source_id": "42706873",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42706873/",
+      "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13551055/",
+      "open_access_verified": true,
+      "verification_status": "VERIFIED",
+      "last_verified": "2026-12-30",
+      "evidence": {
+        "pubmed_checked": true,
+        "pubmed_title_match": 1.0,
+        "crossref_checked": true,
+        "crossref_status": "ok",
+        "crossref_title_match": 0.967,
+        "europe_pmc_checked": true,
+        "europe_pmc_id": "PMC13551055",
+        "relevance_passed": true,
+        "relevance_reason": "Indexed in SoybeanQTLdb (P0645) and verified via Crossref/Europe PMC",
+        "retrieved_at": "2026-12-30T06:09:24Z",
+        "notes": []
+      },
+      "soyqtldb_match": {
+        "indexed": true,
+        "soyqtldb_id": "P0645",
+        "records": 0,
+        "record_types": null,
+        "url": "https://soybeanqtldb.org/search?q=P0645",
+        "checked_at": "2026-12-30"
+      },
+      "genes": [],
+      "exclusion_reason": "Non-soybean/animal record (Animal Genetics)"
+    },
+    {
+      "id": "doi:10.1007/s10681-016-1675-5",
+      "title": "Identification of QTLs for seed quality traits in rapeseed (Brassica napus L.) using recombinant inbred lines (RILs)",
+      "authors": [
+        "Xian-Qun Huang",
+        "Tuan Huang",
+        "Guo-Zuo Hou",
+        "Li Li",
+        "Yan Hou",
+        "Yun-Hai Lu"
+      ],
+      "year": 2016,
+      "date_published_online": "2016",
+      "date_issue": "2016",
+      "journal": "Euphytica",
+      "doi": "10.1007/s10681-016-1675-5",
+      "pmid": null,
+      "pmcid": null,
+      "abstract": null,
+      "topics": [
+        "Seed Composition"
+      ],
+      "keywords": [],
+      "source_database": "Crossref",
+      "source_id": "10.1007/s10681-016-1675-5",
+      "source_url": "https://doi.org/10.1007/s10681-016-1675-5",
+      "open_access_url": null,
+      "open_access_verified": false,
+      "verification_status": "VERIFIED",
+      "last_verified": "2026-12-30",
+      "evidence": {
+        "pubmed_checked": false,
+        "pubmed_title_match": null,
+        "crossref_checked": true,
+        "crossref_status": "ok",
+        "crossref_title_match": 1.0,
+        "europe_pmc_checked": false,
+        "europe_pmc_id": null,
+        "relevance_passed": true,
+        "relevance_reason": "Indexed in SoybeanQTLdb (P1568) and verified via Crossref/Europe PMC",
+        "retrieved_at": "2026-12-30T06:14:33Z",
+        "notes": []
+      },
+      "soyqtldb_match": {
+        "indexed": true,
+        "soyqtldb_id": "P1568",
+        "records": 0,
+        "record_types": null,
+        "url": "https://soybeanqtldb.org/search?q=P1568",
+        "checked_at": "2026-12-30"
+      },
+      "genes": [],
+      "exclusion_reason": "No soybean/Glycine max signal in title, abstract, or keywords (Euphytica)"
+    },
+    {
+      "id": "pmid:25213593",
+      "title": "Identification of loci governing eight agronomic traits using a GBS-GWAS approach and validation by QTL mapping in soya bean",
+      "authors": [
+        "Sonah H",
+        "O'Donoughue L",
+        "Cober E",
+        "Rajcan I",
+        "Belzile F."
+      ],
+      "year": 2015,
+      "date_published_online": "2015",
+      "date_issue": "2015",
+      "journal": "Journal not reported",
+      "doi": "10.1111/pbi.12249",
+      "pmid": "25213593",
+      "pmcid": null,
+      "abstract": "Soya bean is a major source of edible oil and protein for human consumption as well as animal feed. Understanding the genetic basis of different traits in soya bean will provide important insights for improving breeding strategies for this crop. A genome-wide association study (GWAS) was conducted to accelerate molecular breeding for the improvement of agronomic traits in soya bean. A genotyping-by-sequencing (GBS) approach was used to provide dense genome-wide marker coverage (>47,000 SNPs) for a panel of 304 short-season soya bean lines. A subset of 139 lines, representative of the diversity among these, was characterized phenotypically for eight traits under six environments (3 sites × 2 years). Marker coverage proved sufficient to ensure highly significant associations between the genes known to control simple traits (flower, hilum and pubescence colour) and flanking SNPs. Between one and eight genomic loci associated with more complex traits (maturity, plant height, seed weight, seed oil and protein) were also identified. Importantly, most of these GWAS loci were located within genomic regions identified by previously reported quantitative trait locus (QTL) for these traits. In some cases, the reported QTLs were also successfully validated by additional QTL mapping in a biparental population. This study demonstrates that integrating GBS and GWAS can be used as a powerful complementary approach to classical biparental mapping for dissecting complex traits in soya bean.",
+      "topics": [
+        "QTL Mapping",
+        "GWAS",
+        "Population Genetics",
+        "Genetic Diversity",
+        "Seed Composition",
+        "Yield and Agronomic Traits"
+      ],
+      "keywords": [
+        "Seed protein and amino acids"
+      ],
+      "source_database": "PubMed",
+      "source_id": "25213593",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/25213593/",
+      "open_access_url": null,
+      "open_access_verified": false,
+      "verification_status": "VERIFIED",
+      "last_verified": "2026-12-30",
+      "evidence": {
+        "pubmed_checked": true,
+        "pubmed_title_match": 1.0,
+        "crossref_checked": false,
+        "crossref_status": "missing",
+        "crossref_title_match": 1.0,
+        "europe_pmc_checked": true,
+        "europe_pmc_id": "25213593",
+        "relevance_passed": true,
+        "relevance_reason": "Indexed in SoybeanQTLdb (P0174) and verified via Crossref/Europe PMC",
+        "retrieved_at": "2026-12-30T06:06:18Z",
+        "notes": []
+      },
+      "soyqtldb_match": {
+        "indexed": true,
+        "soyqtldb_id": "P0174",
+        "records": 20,
+        "record_types": "GWAS",
+        "url": "https://soybeanqtldb.org/search?q=P0174",
+        "checked_at": "2026-12-30"
+      },
+      "genes": [],
+      "exclusion_reason": "No soybean/Glycine max signal in title, abstract, or keywords (Journal not reported)"
+    }
+  ]
+}
