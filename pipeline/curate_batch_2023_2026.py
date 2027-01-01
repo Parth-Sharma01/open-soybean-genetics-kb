@@ -72,8 +72,8 @@ def verify_candidate(cand: dict) -> dict | None:
         "title": cand["title"],
         "authors": cand["authors"],
         "year": cand["year"],
-        "date_published_online": str(cand["year"]),
-        "date_issue": str(cand["year"]),
+        "date_published_online": cand["date_published_online"],
+        "date_issue": cand["date_issue"],
         "journal": cand["journal"],
         "doi": cand["doi"],
         "pmid": cand["pmid"],
@@ -159,7 +159,19 @@ def main() -> None:
             m_yr = re.search(r"(201[2-9]|202[0-7])", year_str)
             if not m_yr:
                 continue
-            year = int(m_yr.group(1))
+            issue_year = int(m_yr.group(1))
+            issue_month = art.findtext(".//JournalIssue/PubDate/Month") or ""
+            date_issue = f"{issue_year}-{issue_month}" if issue_month else str(issue_year)
+
+            edate = art.find(".//ArticleDate[@DateType='Electronic']")
+            date_published_online = str(issue_year)
+            year = issue_year
+            if edate is not None and (edate.findtext("Year") or "").isdigit():
+                ey = edate.findtext("Year")
+                em = (edate.findtext("Month") or "01").zfill(2)
+                ed = (edate.findtext("Day") or "01").zfill(2)
+                date_published_online = f"{ey}-{em}-{ed}"
+                year = int(ey)
 
             doi = None
             pmcid = None
@@ -198,6 +210,8 @@ def main() -> None:
                 "title": title,
                 "authors": authors,
                 "year": year,
+                "date_published_online": date_published_online,
+                "date_issue": date_issue,
                 "journal": journal,
                 "doi": doi,
                 "pmcid": pmcid,
