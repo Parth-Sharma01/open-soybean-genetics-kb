@@ -2,16 +2,15 @@ import { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Dna,
   ExternalLink,
   Link2,
-  ShieldCheck,
 } from 'lucide-react';
 import type { LiteraturePaper } from '../types';
+import { AtlasHero } from './AtlasHero';
 
 const LOHANILAB_URL = 'https://lohanilab.com';
 const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
@@ -20,6 +19,8 @@ interface HomeSectionProps {
   papers: LiteraturePaper[];
   pendingCount: number;
   onOpenLiterature: (topic?: string, litTab?: 'verified' | 'pending' | 'rejected') => void;
+  onSearch?: (query: string) => void;
+  onOpenDatasets?: () => void;
   onOpenYear?: (year: string) => void;
   onOpenMethodology: () => void;
   onOpenAbout: () => void;
@@ -81,8 +82,9 @@ function formatPubYear(p: LiteraturePaper): string {
 
 export function HomeSection({
   papers,
-  pendingCount,
   onOpenLiterature,
+  onSearch,
+  onOpenDatasets,
   onOpenYear,
   onOpenMethodology,
   onOpenAbout,
@@ -137,111 +139,30 @@ export function HomeSection({
     [yearTrend],
   );
 
-  const oaVerifiedCount = useMemo(
-    () => papers.filter((p) => p.open_access_verified).length,
-    [papers],
-  );
-  const newForSoyQtlDbCount = useMemo(
-    () => papers.filter((p) => p.soyqtldb_match && !p.soyqtldb_match.indexed).length,
-    [papers],
-  );
-
   return (
     <div className="space-y-5">
-      {/* 1. HERO SECTION — LITERATURE KNOWLEDGE BASE */}
-      <section className="panel-card botanical-bg overflow-hidden rounded-2xl px-6 py-8 sm:px-9 sm:py-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <em>Glycine max</em> · Open Literature Knowledge Base
-            </p>
-            <h2 className="font-serif-heading mt-2.5 text-3xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-[2.65rem]">
-              Open Soybean Genetics Knowledge Base
-            </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              A curated, searchable archive of <em>Glycine max</em> sequencing resources, abiotic &amp; biotic stress studies, validated genes, CRISPR editing, QTL mapping, and GWAS — verified against NCBI PubMed and Crossref.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={() => onOpenLiterature()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--forest)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--forest-hover)] cursor-pointer"
-              >
-                <BookOpen className="h-4 w-4" />
-                Browse Literature ({papers.length})
-              </button>
-              <button
-                type="button"
-                onClick={onOpenMethodology}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] cursor-pointer"
-              >
-                <ShieldCheck className="h-4 w-4 text-[var(--botanical)]" />
-                Curation Methodology
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div
-              className="rounded-xl border border-[var(--border)] p-4 backdrop-blur-md"
-              style={{ backgroundColor: 'var(--stat-glass)' }}
-            >
-              <div className="mb-3 flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    PubMed + Crossref Verified
-                  </p>
-                  <p className="text-xs font-semibold text-[var(--text-primary)]">
-                    Literature Coverage ({yearsPresent})
-                  </p>
-                </div>
-                <svg width="112" height="36" viewBox="0 0 112 36" fill="none" aria-hidden="true">
-                  <path d="M4 18 C16 4, 28 32, 40 18 C52 4, 64 32, 76 18" stroke="#17452B" strokeWidth="1.6" />
-                  <path d="M4 18 C16 32, 28 4, 40 18 C52 32, 64 4, 76 18" stroke="#2E7D4F" strokeWidth="1.6" strokeDasharray="3 2" />
-                  <line x1="82" y1="18" x2="90" y2="18" stroke="#617767" strokeWidth="1" />
-                  <rect x="93" y="4" width="6" height="28" rx="3" fill="#dceadd" stroke="#17452B" strokeWidth="1" />
-                  <rect x="93" y="10" width="6" height="6" fill="#2E7D4F" />
-                  <rect x="93" y="21" width="6" height="2.5" fill="#8a6a28" />
-                  <rect x="103" y="6" width="6" height="24" rx="3" fill="#dceadd" stroke="#17452B" strokeWidth="1" />
-                  <rect x="103" y="14" width="6" height="5" fill="#2E7D4F" />
-                </svg>
-              </div>
-
-              <div className="grid grid-cols-2 divide-x divide-y divide-[var(--border)] sm:grid-cols-4 sm:divide-y-0">
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{papers.length}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Verified Papers</div>
-                </div>
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{oaVerifiedCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Open Access</div>
-                </div>
-                <div className="px-2 py-2 text-center">
-                  <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">{newForSoyQtlDbCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">New Studies</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenLiterature(undefined, 'pending')}
-                  className="px-2 py-2 text-center transition-colors hover:bg-[var(--surface-soft)] cursor-pointer"
-                  title="Inspect papers held for supervisor cross-check"
-                >
-                  <div className="font-serif-heading text-2xl font-bold text-[#9a6700] dark:text-[#f0cb78]">{pendingCount}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Pending Review</div>
-                </button>
-              </div>
-              <p className="mt-2.5 text-[10px] text-[var(--text-muted)]">
-                Organized by research theme with direct PubMed, DOI, and Google Scholar cross-validation links.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. LIVING ATLAS HERO + 5 SIGNATURE ANIMATED CARDS */}
+      <AtlasHero
+        totalPapers={papers.length}
+        onSearch={(q) => {
+          if (onSearch) onSearch(q);
+          else onOpenLiterature();
+        }}
+        onOpenGenes={() => onOpenLiterature('Functional Genomics')}
+        onOpenPathways={() => onOpenLiterature('Molecular Biology')}
+        onOpenDatasets={() => {
+          if (onOpenDatasets) onOpenDatasets();
+          else onOpenMethodology();
+        }}
+        onOpenLiterature={onOpenLiterature}
+        onOpenAbout={onOpenAbout}
+        onScrollExplore={() => {
+          document.getElementById('atlas-explore-start')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
 
       {/* 2. UNDERSTANDING SOYBEAN GENETICS LITERATURE (MOVED UP PER DR. LOHANI'S FEEDBACK) */}
-      <section className="panel-card rounded-2xl p-6">
+      <section id="atlas-explore-start" className="panel-card rounded-2xl p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">

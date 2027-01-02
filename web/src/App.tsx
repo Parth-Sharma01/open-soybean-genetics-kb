@@ -828,6 +828,21 @@ export function App() {
               papers={papers}
               pendingCount={pendingPapers.length}
               onOpenLiterature={openLiteratureWithTopic}
+              onSearch={(q) => {
+                setSearchQuery(q);
+                setSelectedTheme('all');
+                setSelectedTopic('all');
+                setSelectedYear('all');
+                setSelectedJournal('all');
+                setActiveNav('literature');
+                setLitTab('verified');
+                setPage(1);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenDatasets={() => {
+                setActiveNav('soyqtldb');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onOpenYear={(yr) => {
                 setSelectedYear(yr);
                 setActiveNav('literature');
