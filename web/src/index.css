@@ -66,7 +66,7 @@ body {
 }
 
 .font-serif-heading {
-  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", "Lora", Georgia, "Times New Roman", serif;
 }
 
 .panel-card {
@@ -229,6 +229,93 @@ html.dark .botanical-bg {
   .atlas-pulse-node,
   .atlas-dna-track,
   .atlas-card:hover .atlas-page-flutter {
+    animation: none !important;
+  }
+}
+
+/* Independent layered botanical leaf-breeze animations (zero JS overhead) */
+@keyframes leaf-breeze-ul {
+  0%, 100% { transform: rotate(0deg) translateX(0px); }
+  50% { transform: rotate(-2.2deg) translateX(-3px) translateY(-2px); }
+}
+
+@keyframes leaf-breeze-ll {
+  0%, 100% { transform: rotate(0deg) translateX(0px); }
+  45% { transform: rotate(1.9deg) translateX(-4px) translateY(2px); }
+  75% { transform: rotate(-0.8deg) translateX(1px); }
+}
+
+@keyframes leaf-breeze-ur {
+  0%, 100% { transform: rotate(0deg) translateX(0px); }
+  55% { transform: rotate(2.4deg) translateX(3px) translateY(-2px); }
+}
+
+@keyframes leaf-breeze-lr {
+  0%, 100% { transform: rotate(0deg) translateX(0px); }
+  40% { transform: rotate(-1.7deg) translateX(4px) translateY(1px); }
+  70% { transform: rotate(0.9deg) translateX(-1px); }
+}
+
+@keyframes stem-living-sway {
+  0%, 100% { transform: rotate(-0.35deg); }
+  50% { transform: rotate(0.45deg); }
+}
+
+@keyframes roots-emerge {
+  0% { opacity: 0.45; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes hero-fade-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+.plant-layer-stem {
+  transform-origin: 50% 72%;
+  animation: stem-living-sway 12s ease-in-out infinite;
+}
+
+.plant-layer-ul {
+  transform-origin: 46% 26%;
+  animation: leaf-breeze-ul 9.5s ease-in-out infinite;
+}
+
+.plant-layer-ll {
+  transform-origin: 42% 48%;
+  animation: leaf-breeze-ll 13.2s ease-in-out infinite;
+}
+
+.plant-layer-ur {
+  transform-origin: 54% 24%;
+  animation: leaf-breeze-ur 11s ease-in-out infinite;
+}
+
+.plant-layer-lr {
+  transform-origin: 56% 44%;
+  animation: leaf-breeze-lr 14.6s ease-in-out infinite;
+}
+
+.plant-layer-roots {
+  animation: roots-emerge 1.4s ease-out both;
+}
+
+.hero-enter-1 { animation: hero-fade-up 0.65s ease-out 0.05s both; }
+.hero-enter-2 { animation: hero-fade-up 0.65s ease-out 0.16s both; }
+.hero-enter-3 { animation: hero-fade-up 0.65s ease-out 0.28s both; }
+.hero-enter-4 { animation: hero-fade-up 0.7s ease-out 0.4s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plant-layer-stem,
+  .plant-layer-ul,
+  .plant-layer-ll,
+  .plant-layer-ur,
+  .plant-layer-lr,
+  .plant-layer-roots,
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4 {
     animation: none !important;
   }
 }
