@@ -764,34 +764,25 @@ export function App() {
                 {[
                   { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
                   {
-                    id: 'genes',
-                    label: 'Genes & Traits',
-                    active: activeNav === 'literature' && selectedTopic === 'Functional Genomics',
-                    action: () => openLiteratureWithTopic('Functional Genomics'),
-                  },
-                  {
-                    id: 'pathways',
-                    label: 'Pathways',
-                    active: activeNav === 'literature' && selectedTopic === 'Molecular Biology',
-                    action: () => openLiteratureWithTopic('Molecular Biology'),
-                  },
-                  {
-                    id: 'datasets',
-                    label: 'Datasets',
-                    active: activeNav === 'soyqtldb',
-                    action: () => setActiveNav('soyqtldb'),
-                  },
-                  {
                     id: 'literature',
                     label: 'Literature',
-                    active:
-                      activeNav === 'literature' &&
-                      selectedTopic !== 'Functional Genomics' &&
-                      selectedTopic !== 'Molecular Biology',
+                    active: activeNav === 'literature',
                     action: () => {
                       setSelectedTopic('all');
                       setActiveNav('literature');
                     },
+                  },
+                  {
+                    id: 'soyqtldb',
+                    label: 'QTL & GWAS (soyQTLdb)',
+                    active: activeNav === 'soyqtldb',
+                    action: () => setActiveNav('soyqtldb'),
+                  },
+                  {
+                    id: 'methodology',
+                    label: 'Methodology',
+                    active: activeNav === 'methodology',
+                    action: () => setActiveNav('methodology'),
                   },
                   { id: 'about', label: 'About', active: activeNav === 'about', action: () => setActiveNav('about') },
                 ].map((item) => (
