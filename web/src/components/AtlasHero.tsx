@@ -91,9 +91,9 @@ export function AtlasHero({
           <path d="M50 8C24 22 14 52 24 84c30-8 52-28 54-56-6-8-16-16-28-20Z" />
         </svg>
 
-        <div className="relative z-10 grid items-center gap-6 px-6 pt-8 pb-16 sm:px-10 sm:pt-10 lg:grid-cols-12 lg:pb-14">
+        <div className="relative z-10 grid min-h-[470px] items-center gap-6 px-6 pt-10 pb-20 sm:px-12 lg:grid-cols-12 lg:min-h-[520px] lg:pb-16">
           {/* LEFT COLUMN — Exact typography, search pill & 4 shortcuts */}
-          <div className="lg:col-span-6">
+          <div className="relative z-20 lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#617767] dark:text-[#9cb8a6]">
               GLYCINE MAX
             </p>
@@ -171,23 +171,23 @@ export function AtlasHero({
             </div>
           </div>
 
-          {/* RIGHT COLUMN — Continuously Animated & Interactive Soybean Plant */}
-          <div className="relative flex items-center justify-center lg:col-span-6">
+          {/* RIGHT COLUMN — Large Editorial Soybean Plant rising from the wave */}
+          <div className="relative flex min-h-[340px] items-end justify-center lg:col-span-6 lg:min-h-[450px]">
             {/* Rotating subtle orbital ring */}
             <svg
-              className="atlas-orbit-spin pointer-events-none h-[300px] w-[300px] sm:h-[360px] sm:w-[360px]"
+              className="atlas-orbit-spin pointer-events-none h-[340px] w-[340px] sm:h-[440px] sm:w-[440px]"
               viewBox="0 0 360 360"
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="180" cy="180" r="158" stroke="#2E7D4F" strokeOpacity="0.24" strokeWidth="1.2" />
-              <circle cx="22" cy="180" r="4.5" fill="#4f9366" />
-              <circle cx="338" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
+              <circle cx="180" cy="180" r="162" stroke="#2E7D4F" strokeOpacity="0.22" strokeWidth="1.2" />
+              <circle cx="18" cy="180" r="4.5" fill="#4f9366" />
+              <circle cx="342" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
             </svg>
 
-            {/* Continuously gently swaying soybean plant + interactive hotspots */}
-            <div className="atlas-plant-sway absolute inset-0 flex items-end justify-center pb-0">
-              <div className="relative h-[320px] w-[320px] sm:h-[395px] sm:w-[395px]">
+            {/* Large continuously swaying soybean plant overlapping into bottom wave */}
+            <div className="atlas-plant-sway pointer-events-none absolute -bottom-16 left-1/2 flex -translate-x-1/2 items-end justify-center sm:-bottom-20 lg:-bottom-14">
+              <div className="pointer-events-auto relative h-[380px] w-[380px] sm:h-[500px] sm:w-[500px] lg:h-[540px] lg:w-[540px]">
                 <img
                   src="/images/atlas_hero_plant.jpg"
                   alt="Interactive Glycine max soybean plant with flowers, leaves, pods, and nodulated roots"

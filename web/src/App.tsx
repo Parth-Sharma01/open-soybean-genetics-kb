@@ -813,20 +813,6 @@ export function App() {
                 >
                   {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOaOnly(true);
-                    setActiveNav('literature');
-                    setLitTab('verified');
-                    setPage(1);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#e5eee1] px-3 py-1 text-[11.5px] font-semibold text-[#17452B] transition-colors hover:bg-[#d6e5cf] dark:bg-[#1e422e] dark:text-[#a5e6bc] cursor-pointer"
-                  title="Filter to Open Access verified papers"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#2E7D4F]" />
-                  Open Access
-                </button>
               </div>
             </header>
           </section>
