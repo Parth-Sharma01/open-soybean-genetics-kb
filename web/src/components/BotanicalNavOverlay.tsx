@@ -46,13 +46,6 @@ export function BotanicalNavOverlay({ variant }: BotanicalNavOverlayProps) {
             className="plant-single-living h-full w-full object-contain object-top"
           />
         </div>
-
-        {/* Soft secondary blurred foliage behind right edge for atmospheric depth */}
-        <img
-          src="/images/atlas_hero_plant.png"
-          alt=""
-          className="nav-leaf-ambient-right absolute -right-14 top-10 hidden h-[280px] w-[175px] object-contain object-top opacity-20 blur-[1.5px] lg:block"
-        />
       </div>
     );
   }

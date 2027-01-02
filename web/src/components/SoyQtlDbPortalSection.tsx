@@ -77,9 +77,14 @@ export function SoyQtlDbPortalSection() {
                 Open SoybeanQTLdb v1.0
                 <ExternalLink className="h-4 w-4" />
               </a>
-              <span className="font-mono text-xs text-[var(--text-muted)]">
-                https://soybeanqtldb.org/
-              </span>
+              <a
+                href={SOYQTLDB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs text-[var(--botanical)] hover:underline"
+              >
+                soybeanqtldb.org ↗
+              </a>
             </div>
           </div>
 
@@ -89,19 +94,19 @@ export function SoyQtlDbPortalSection() {
               style={{ backgroundColor: 'var(--stat-glass)' }}
             >
               <div className="px-3 py-3.5 text-center">
-                <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">16,661</div>
+                <div className="font-serif-heading lining-tabular text-2xl font-bold text-[#17452B] dark:text-[#7ed4a0]">16,661</div>
                 <div className="text-[11px] text-[var(--text-secondary)]">QTL &amp; GWAS Loci</div>
               </div>
               <div className="px-3 py-3.5 text-center">
-                <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">457</div>
+                <div className="font-serif-heading lining-tabular text-2xl font-bold text-[#17452B] dark:text-[#7ed4a0]">457</div>
                 <div className="text-[11px] text-[var(--text-secondary)]">Meta-QTL</div>
               </div>
               <div className="px-3 py-3.5 text-center">
-                <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">269</div>
+                <div className="font-serif-heading lining-tabular text-2xl font-bold text-[#17452B] dark:text-[#7ed4a0]">269</div>
                 <div className="text-[11px] text-[var(--text-secondary)]">Cloned Genes</div>
               </div>
               <div className="px-3 py-3.5 text-center">
-                <div className="font-serif-heading text-2xl font-bold text-[var(--forest)]">1,888</div>
+                <div className="font-serif-heading lining-tabular text-2xl font-bold text-[#17452B] dark:text-[#7ed4a0]">1,888</div>
                 <div className="text-[11px] text-[var(--text-secondary)]">Linked Studies</div>
               </div>
             </div>

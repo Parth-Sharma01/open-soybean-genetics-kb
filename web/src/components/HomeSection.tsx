@@ -2,18 +2,17 @@ import { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
+  BarChart3,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Dna,
-  ExternalLink,
+  GitBranch,
   Link2,
 } from 'lucide-react';
 import type { LiteraturePaper } from '../types';
 import { AtlasHero } from './AtlasHero';
-
-const LOHANILAB_URL = 'https://lohanilab.com';
-const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 
 interface HomeSectionProps {
   papers: LiteraturePaper[];
@@ -177,7 +176,7 @@ export function HomeSection({
             onClick={() => onOpenLiterature()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
           >
-            Explore All {papers.length} Papers
+            Explore All {papers.length.toLocaleString()} Papers
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -185,10 +184,18 @@ export function HomeSection({
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           {EDU_ITEMS.map((item) => {
             const open = expandedEdu === item.id;
+            const Icon =
+              item.id === 'sequencing'
+                ? BookOpen
+                : item.id === 'validated'
+                  ? Dna
+                  : item.id === 'qtl'
+                    ? GitBranch
+                    : BarChart3;
             return (
-              <div key={item.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--badge-bg)] text-[var(--forest)]">
-                  <Dna className="h-4 w-4" />
+              <div key={item.id} className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]">
+                  <Icon className="h-4 w-4" />
                 </div>
                 <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -202,7 +209,7 @@ export function HomeSection({
                 <button
                   type="button"
                   onClick={() => setExpandedEdu(open ? null : item.id)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--forest)] hover:underline cursor-pointer"
+                  className="mt-auto inline-flex w-fit items-center gap-1 pt-3 text-[11px] font-semibold text-[var(--forest)] hover:underline dark:text-[#7ed4a0] cursor-pointer"
                 >
                   {open ? 'Show Less' : 'Learn More'}
                   {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -255,7 +262,7 @@ export function HomeSection({
             Controlled Research Topics
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            All {papers.length} verified papers are mapped to controlled categories. Click any topic to filter the archive.
+            All {papers.length.toLocaleString()} verified papers are mapped to controlled categories. Click any topic to filter the archive.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {popularTopics.map(([topic, count]) => (
@@ -266,7 +273,7 @@ export function HomeSection({
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] cursor-pointer"
               >
                 <span>{topic}</span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">{count}</span>
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">{count.toLocaleString()}</span>
               </button>
             ))}
           </div>
@@ -276,10 +283,10 @@ export function HomeSection({
             <div className="mt-5 border-t border-[var(--border)] pt-4">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-semibold text-[var(--text-primary)]">
-                  Research Trends ({yearsPresent})
+                  Research Trends (2012–2026)
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Click any year bar to filter
+                  Archive spans {yearsPresent} · Click bar to filter
                 </span>
               </div>
               <div className="flex h-24 items-end gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 pt-4 pb-2">
@@ -326,7 +333,7 @@ export function HomeSection({
             {
               step: '01',
               title: 'Pick a Theme, Trait, or Gene',
-              desc: 'Use the 10 research theme tabs, Quick-Jump trait/gene pills, or the Easy to Understand visual guide.',
+              desc: 'Use the 14 research theme tabs, Quick-Jump trait/gene pills, or the Easy to Understand visual guide.',
             },
             {
               step: '02',
@@ -366,7 +373,7 @@ export function HomeSection({
             onClick={() => onOpenLiterature()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
           >
-            View All {papers.length} Verified Papers
+            View All {papers.length.toLocaleString()} Verified Papers
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -388,9 +395,26 @@ export function HomeSection({
                 {p.title}
               </h3>
               <p className="mt-1 text-xs text-[var(--text-muted)]">{shortAuthors(p.authors)}</p>
-              <p className="mt-2 flex-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                {p.abstract || 'Abstract not reported.'}
-              </p>
+              {p.abstract ? (
+                <p className="mt-2 flex-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {p.abstract}
+                </p>
+              ) : (
+                <div className="mt-2 flex-1 text-[11px] text-[var(--text-muted)]">
+                  {p.genes && p.genes.length > 0 ? (
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="font-semibold text-[var(--text-secondary)]">Genes:</span>
+                      {p.genes.slice(0, 4).map((g) => (
+                        <span key={g} className="rounded bg-[var(--surface-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--forest)] dark:text-[#9de0b5]">
+                          {g}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span>Full abstract &amp; provenance available inside the record modal.</span>
+                  )}
+                </div>
+              )}
               <div className="mt-3 flex flex-wrap gap-1">
                 {p.topics.slice(0, 3).map((t) => (
                   <button
@@ -465,20 +489,6 @@ export function HomeSection({
           >
             View About &amp; Credits →
           </button>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--text-muted)]">
-          <span>
-            For other resources from <strong>Lohani Lab</strong> (QTL/GWAS, Differential Expression &amp; Variant databases), see:
-          </span>
-          <div className="flex flex-wrap items-center gap-3 font-medium">
-            <a href={LOHANILAB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--forest)] hover:underline">
-              Lohani Lab Hub <ExternalLink className="h-3 w-3" />
-            </a>
-            <a href={SOYQTLDB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--forest)] hover:underline">
-              SoybeanQTLdb v1.0 <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
         </div>
       </section>
     </div>

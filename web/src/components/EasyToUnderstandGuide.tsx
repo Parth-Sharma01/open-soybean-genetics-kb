@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 interface EasyToUnderstandGuideProps {
   themeCounts: Record<string, number>;
+  totalPapers?: number;
   onSelectTheme: (themeId: string) => void;
 }
 
@@ -205,6 +206,7 @@ const GLOSSARY_TERMS = [
 
 export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
   themeCounts,
+  totalPapers,
   onSelectTheme,
 }) => {
   const [selectedPart, setSelectedPart] = useState<(typeof PLANT_PARTS)[number]['id']>('pods');
@@ -324,7 +326,7 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
         {/* LIVE RESEARCH FOCUS BAR CHART */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
           <h4 className="text-sm font-bold text-[var(--forest)] dark:text-[var(--text-primary)]">
-            2. Research Focus Across 738 Verified Papers
+            2. Research Focus Across {(totalPapers ?? Object.values(themeCounts).reduce((a, b) => a + b, 0)).toLocaleString()} Verified Papers
           </h4>
           <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Click any bar to jump straight to those verified papers.
@@ -340,7 +342,7 @@ export const EasyToUnderstandGuide: React.FC<EasyToUnderstandGuideProps> = ({
                   onClick={() => onSelectTheme(c.id)}
                   className="group flex w-full items-center gap-2 text-left cursor-pointer"
                 >
-                  <span className="w-40 shrink-0 truncate text-[11px] font-medium text-[var(--text-primary)] group-hover:text-[var(--forest)]">
+                  <span className="w-52 shrink-0 truncate text-[11px] font-medium text-[var(--text-primary)] group-hover:text-[var(--forest)]">
                     {c.title}
                   </span>
                   <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">

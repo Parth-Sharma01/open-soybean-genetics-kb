@@ -178,7 +178,6 @@ const SOYQTLDB_URL = 'https://soybeanqtldb.org/';
 const LOHANILAB_URL = 'https://lohanilab.com';
 const OPENTALEFFECTORS_URL = 'https://kamounlab.dreamhosters.com/openTALeffectors/';
 
-const PAPERS_PER_PAGE = 6;
 
 type ActiveView = 'home' | 'literature' | 'soyqtldb' | 'methodology' | 'about';
 type LitTab = 'verified' | 'pending' | 'rejected' | 'easy_guide';
@@ -288,10 +287,15 @@ function humanizeReason(raw: string): string {
     .map((p) => {
       const m = p.match(/^(Off-target\/non-primary|Editorial or tangential) topic pattern in title:\s*(.+)$/);
       if (m) {
-        const term = m[2].replace(/\\b/g, '').replace(/[\^$]/g, '').trim().replace(/:$/, '');
+        const term = m[2]
+          .replace(/\\b/g, '')
+          .replace(/\\(.)/g, '$1')
+          .replace(/[\^$]/g, '')
+          .trim()
+          .replace(/:$/, '');
         return `${m[1]}: "${term}"`;
       }
-      return p.replace(/\\b/g, '').replace(/\^/g, '');
+      return p.replace(/\\b/g, '').replace(/\\(.)/g, '$1').replace(/\^/g, '');
     })
     .join(' · ');
 }
@@ -412,6 +416,7 @@ export function App() {
   const [oaOnly, setOaOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem('soybean_bookmarks') || '[]');
@@ -423,6 +428,17 @@ export function App() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [showSuggestModal, setShowSuggestModal] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (activePaper) setActivePaper(null);
+        if (showSuggestModal) setShowSuggestModal(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePaper, showSuggestModal]);
   const [suggestText, setSuggestText] = useState('');
   const [suggestCopied, setSuggestCopied] = useState(false);
 
@@ -716,11 +732,11 @@ export function App() {
     });
   }, [papers, searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPapers.length / PAPERS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(filteredPapers.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const pagePapers = filteredPapers.slice(
-    (safePage - 1) * PAPERS_PER_PAGE,
-    safePage * PAPERS_PER_PAGE,
+    (safePage - 1) * pageSize,
+    safePage * pageSize,
   );
 
   const pageNumbers = useMemo(() => {
@@ -743,8 +759,8 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-[var(--page-bg)] p-2.5 text-[var(--text-primary)] sm:p-4">
-        <div className="relative mx-auto max-w-[1440px] space-y-4">
+      <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--page-bg)] p-2.5 text-[var(--text-primary)] sm:p-4">
+        <div className="relative mx-auto w-full max-w-[1440px] flex-1 space-y-4">
           {/* REUSABLE FOREGROUND BOTANICAL OVERLAY — grows ABOVE the ivory nav bar */}
           {(activeNav === 'home' || activeNav === 'methodology') && (
             <BotanicalNavOverlay variant={activeNav} />
@@ -995,7 +1011,7 @@ export function App() {
                     className={`inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 px-4 py-2 text-xs font-semibold cursor-pointer ${
                       litTab === 'easy_guide'
                         ? 'border-[var(--botanical)] bg-[var(--botanical)] text-white'
-                        : 'border-[var(--border)] bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     Easy to Understand
@@ -1008,6 +1024,7 @@ export function App() {
                 <div className="px-5 pt-5 pb-5 sm:px-7">
                   <EasyToUnderstandGuide
                     themeCounts={themeCounts}
+                    totalPapers={papers.length}
                     onSelectTheme={(themeId) => {
                       setSelectedTheme(themeId as ResearchThemeKey);
                       setLitTab('verified');
@@ -1417,7 +1434,7 @@ export function App() {
                       </thead>
                       <tbody className="divide-y divide-[var(--border)]">
                         {pagePapers.map((paper, idx) => {
-                          const rowNum = (safePage - 1) * PAPERS_PER_PAGE + idx + 1;
+                          const rowNum = (safePage - 1) * pageSize + idx + 1;
                           const isSaved = bookmarks.includes(paper.id);
                           const dateInfo = formatDateBadge(paper);
                           const crScore = paper.evidence?.crossref_title_match;
@@ -1635,15 +1652,32 @@ export function App() {
                     </table>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                    <p>
-                      {filteredPapers.length === 0
-                        ? 'Showing 0 papers'
-                        : `Showing ${(safePage - 1) * PAPERS_PER_PAGE + 1}–${Math.min(
-                            safePage * PAPERS_PER_PAGE,
-                            filteredPapers.length,
-                          )} of ${filteredPapers.length} verified papers`}
-                    </p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <p>
+                        {filteredPapers.length === 0
+                          ? 'Showing 0 papers'
+                          : `Showing ${(safePage - 1) * pageSize + 1}–${Math.min(
+                              safePage * pageSize,
+                              filteredPapers.length,
+                            )} of ${filteredPapers.length.toLocaleString()} verified papers`}
+                      </p>
+                      <label className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                        <span>Rows:</span>
+                        <select
+                          value={pageSize}
+                          onChange={(e) => {
+                            setPageSize(Number(e.target.value));
+                            setPage(1);
+                          }}
+                          className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] cursor-pointer"
+                        >
+                          <option value={12}>12</option>
+                          <option value={25}>25</option>
+                          <option value={50}>50</option>
+                        </select>
+                      </label>
+                    </div>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -1820,7 +1854,7 @@ export function App() {
                                 {p.journal} {p.year ? `(${p.year})` : ''}
                               </div>
                             </td>
-                            <td className="px-3 py-3 text-[11px] text-[var(--text-secondary)]">{p.reason}</td>
+                            <td className="px-3 py-3 text-[11px] text-[var(--text-secondary)]">{humanizeReason(p.reason || '')}</td>
                             <td className="px-3 py-3 whitespace-nowrap">
                               {p.source_url && (
                                 <a
@@ -1896,7 +1930,7 @@ export function App() {
                     About This Knowledge Base
                   </h2>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    The <strong>Open Soybean Genetics Knowledge Base</strong> hosts <strong>{papers.length} independently verified</strong> <em>Glycine max</em> papers (plus <strong>{pendingPapers.length} pending cross-check</strong> in a dedicated review tab), organized by research themes and linked directly to Lohani Lab&apos;s <strong>SoybeanQTLdb v1.0</strong> for QTL and GWAS data.
+                    The <strong>Open Soybean Genetics Knowledge Base</strong> hosts <strong>{papers.length.toLocaleString()} independently verified</strong> <em>Glycine max</em> papers (plus <strong>{pendingPapers.length.toLocaleString()} pending cross-check</strong> in a dedicated review tab), organized by research themes and linked directly to Lohani Lab&apos;s <strong>SoybeanQTLdb v1.0</strong> for QTL and GWAS data.
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     Developed under the academic guidance of <strong>Dr. Neeta Lohani</strong>, Department of Biotechnology, Thapar Institute of Engineering &amp; Technology, Patiala, Punjab, India.
@@ -1914,6 +1948,33 @@ export function App() {
                   </div>
                 </div>
               </div>
+
+              <div className="mt-7 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--botanical)]">
+                    Data Update Cadence
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Automated weekly discovery runs every Monday (02:00 UTC) via PubMed &amp; Crossref into the Pending Review queue. No record goes live without human verification.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--botanical)]">
+                    How to Cite
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Sharma, P., &amp; Lohani, N. (2026). <em>Open Soybean Genetics Knowledge Base</em>. Lohani Lab, Thapar Institute of Engineering &amp; Technology.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--botanical)]">
+                    Open Science &amp; Sources
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Built strictly from public bibliographic APIs (NCBI PubMed, Europe PMC, Crossref) and linked read-only to SoybeanQTLdb v1.0. Zero invented metadata.
+                  </p>
+                </div>
+              </div>
             </section>
           )}
         </div>
@@ -1928,17 +1989,23 @@ export function App() {
               role="dialog"
               aria-modal="true"
               aria-label="Paper abstract and provenance"
-              className="panel-card relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6"
+              className="panel-card relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl px-6 pb-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setActivePaper(null)}
-                className="absolute top-4 right-4 rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--surface-soft)] cursor-pointer"
-                aria-label="Close abstract"
-              >
-                <X className="h-4.5 w-4.5" />
-              </button>
+              <div className="sticky top-0 z-10 -mx-6 mb-3 flex items-center justify-between border-b border-[var(--border)] bg-[var(--panel-bg)]/95 px-6 py-3 backdrop-blur-xs">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  Abstract &amp; Provenance
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActivePaper(null)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--text-primary)] cursor-pointer"
+                  aria-label="Close abstract"
+                >
+                  <span>Close</span>
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 {activePaper.verification_status === 'VERIFIED' ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[var(--oa-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
@@ -2299,7 +2366,7 @@ export function App() {
         )}
 
         {/* SUBTLE LOHANI LAB RESOURCES FOOTER */}
-        <footer className="mx-auto mt-4 flex max-w-[1440px] flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel-bg)] px-5 py-3 text-[11px] text-[var(--text-muted)] sm:pr-14">
+        <footer className="mx-auto mt-6 flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel-bg)] px-5 py-3 text-[11px] text-[var(--text-muted)] sm:pr-14">
           <span>
             Part of <strong>Lohani Lab</strong> (Thapar Institute of Engineering &amp; Technology) · Dedicated Literature Knowledge Base
           </span>
