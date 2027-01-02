@@ -27,28 +27,28 @@ const PLANT_HOTSPOTS = [
     label: 'Flowers',
     detail: 'Photoperiod & flowering genes (E1–E4, GmFT2a, Tof11/Tof12)',
     query: 'flowering',
-    pos: 'top-[22%] left-[47%]',
+    pos: 'top-[19%] left-[49%]',
   },
   {
     id: 'leaves',
     label: 'Leaves',
     detail: 'Photosynthesis, SMV & rust disease resistance pathways',
     query: 'disease resistance',
-    pos: 'top-[33%] left-[25%]',
+    pos: 'top-[32%] left-[24%]',
   },
   {
     id: 'pods',
     label: 'Pods & Seeds',
     detail: 'Seed protein, oil (GmFAD2), vitamin E & 100-seed weight',
     query: 'seed protein',
-    pos: 'top-[52%] left-[37%]',
+    pos: 'top-[47%] left-[56%]',
   },
   {
     id: 'roots',
     label: 'Roots & Nodules',
     detail: 'Nitrogen fixation, drought/salt tolerance & SCN (Rhg1)',
     query: 'nodulation',
-    pos: 'top-[83%] left-[51%]',
+    pos: 'top-[84%] left-[50%]',
   },
 ] as const;
 
@@ -76,9 +76,9 @@ export function AtlasHero({
     <div className="space-y-5">
       {/* MAIN HERO — "A living atlas of soybean genetics" */}
       <section className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[#FAF9F3] shadow-[0_12px_40px_-18px_rgba(18,55,34,0.18)] dark:bg-[#11241a]">
-        {/* Ambient right-side 3D DNA helix continuously turning */}
-        <div className="pointer-events-none absolute right-[-20px] top-[8%] hidden lg:block">
-          <AtlasDNA3D width={180} height={300} tiltDeg={24} speed={0.014} opacity={0.34} />
+        {/* Ambient right-side 3D DNA helix continuously turning (fully inside card) */}
+        <div className="pointer-events-none absolute right-5 top-[4%] hidden lg:block">
+          <AtlasDNA3D width={150} height={260} tiltDeg={22} speed={0.014} opacity={0.34} />
         </div>
 
         {/* Soft drifting botanical leaf silhouette */}
@@ -91,7 +91,7 @@ export function AtlasHero({
           <path d="M50 8C24 22 14 52 24 84c30-8 52-28 54-56-6-8-16-16-28-20Z" />
         </svg>
 
-        <div className="relative z-10 grid min-h-[470px] items-center gap-6 px-6 pt-10 pb-20 sm:px-12 lg:grid-cols-12 lg:min-h-[520px] lg:pb-16">
+        <div className="relative z-10 grid min-h-[380px] items-center gap-6 px-6 pt-7 pb-16 sm:px-12 lg:grid-cols-12 lg:min-h-[415px] lg:pb-14">
           {/* LEFT COLUMN — Exact typography, search pill & 4 shortcuts */}
           <div className="relative z-20 lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#617767] dark:text-[#9cb8a6]">
@@ -171,27 +171,27 @@ export function AtlasHero({
             </div>
           </div>
 
-          {/* RIGHT COLUMN — Large Editorial Soybean Plant rising from the wave */}
-          <div className="relative flex min-h-[340px] items-end justify-center lg:col-span-6 lg:min-h-[450px]">
-            {/* Rotating subtle orbital ring */}
+          {/* RIGHT COLUMN — Large Transparent-Cutout Soybean Plant rising from wave */}
+          <div className="relative flex min-h-[300px] items-end justify-center lg:col-span-6 lg:min-h-[365px]">
+            {/* Rotating subtle orbital ring shining cleanly behind transparent plant */}
             <svg
-              className="atlas-orbit-spin pointer-events-none h-[340px] w-[340px] sm:h-[440px] sm:w-[440px]"
+              className="atlas-orbit-spin pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 sm:h-[370px] sm:w-[370px]"
               viewBox="0 0 360 360"
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="180" cy="180" r="162" stroke="#2E7D4F" strokeOpacity="0.22" strokeWidth="1.2" />
+              <circle cx="180" cy="180" r="162" stroke="#2E7D4F" strokeOpacity="0.24" strokeWidth="1.2" />
               <circle cx="18" cy="180" r="4.5" fill="#4f9366" />
               <circle cx="342" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
             </svg>
 
-            {/* Large continuously swaying soybean plant overlapping into bottom wave */}
-            <div className="atlas-plant-sway pointer-events-none absolute -bottom-16 left-1/2 flex -translate-x-1/2 items-end justify-center sm:-bottom-20 lg:-bottom-14">
-              <div className="pointer-events-auto relative h-[380px] w-[380px] sm:h-[500px] sm:w-[500px] lg:h-[540px] lg:w-[540px]">
+            {/* Large continuously swaying transparent PNG soybean plant grounded on wave */}
+            <div className="atlas-plant-sway pointer-events-none relative z-10 -mb-14 flex items-end justify-center sm:-mb-16">
+              <div className="pointer-events-auto relative h-[360px] w-[260px] sm:h-[430px] sm:w-[300px]">
                 <img
-                  src="/images/atlas_hero_plant.jpg"
+                  src="/images/atlas_hero_plant.png"
                   alt="Interactive Glycine max soybean plant with flowers, leaves, pods, and nodulated roots"
-                  className="h-full w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
+                  className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(18,55,34,0.12)]"
                 />
 
                 {PLANT_HOTSPOTS.map((spot) => {
@@ -237,7 +237,7 @@ export function AtlasHero({
         </div>
 
         {/* Flowing Botanical Wave Bottom Edge + Scroll to explore */}
-        <div className="relative h-12 w-full overflow-hidden">
+        <div className="relative z-20 h-14 w-full overflow-hidden">
           <svg
             viewBox="0 0 1440 120"
             preserveAspectRatio="none"
@@ -245,19 +245,19 @@ export function AtlasHero({
             aria-hidden="true"
           >
             <path
-              d="M0,45 C260,115 480,10 760,65 C1040,120 1240,35 1440,55 L1440,120 L0,120 Z"
+              d="M0,42 C260,110 480,10 760,55 C1040,105 1240,30 1440,52 L1440,120 L0,120 Z"
               fill="#7ba882"
               opacity="0.35"
             />
             <path
-              d="M0,65 C220,120 500,18 760,72 C1020,125 1260,48 1440,78 L1440,120 L0,120 Z"
+              d="M0,62 C240,108 500,12 720,42 C960,76 1240,42 1440,68 L1440,120 L0,120 Z"
               fill="#17452B"
             />
           </svg>
           <button
             type="button"
             onClick={onScrollExplore}
-            className="absolute bottom-1.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#17452B]/90 px-3.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm transition hover:bg-[#0f321e] cursor-pointer"
+            className="absolute bottom-2 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#17452B]/85 px-3.5 py-1 text-[11px] font-medium text-white transition hover:bg-[#0f321e] cursor-pointer"
           >
             <MousePointerClick className="h-3.5 w-3.5" />
             Scroll to explore
@@ -316,7 +316,7 @@ export function AtlasHero({
                 Pathways
               </h3>
               <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-secondary)]">
-                Discover biological pathways and gene networks.
+                Discover biological pathways and networks.
               </p>
               <button
                 type="button"

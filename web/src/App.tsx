@@ -757,7 +757,6 @@ export function App() {
                     Knowledge Base
                   </div>
                 </button>
-                <span className="hidden h-7 w-px bg-[var(--border-strong)] lg:inline-block" aria-hidden="true" />
               </div>
 
               <nav className="flex flex-wrap items-center gap-6 text-[13.5px]" aria-label="Primary navigation">
