@@ -618,7 +618,7 @@ export function App() {
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([j, c]) => ({ value: j, label: `${j} (${c})` }));
-  }, [searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
+  }, [papers, searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, [papers]);
 
   const themeCounts = useMemo(() => {
@@ -683,7 +683,7 @@ export function App() {
       }
       return a.title.localeCompare(b.title);
     });
-  }, [searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
+  }, [papers, searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, selectedJournal, soyMatchFilter, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPapers.length / PAPERS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
