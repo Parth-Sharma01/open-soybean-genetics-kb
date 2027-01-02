@@ -769,7 +769,7 @@ export function App() {
                 </div>
               </button>
 
-              <nav className="hidden items-center gap-5 text-[13.5px] md:flex lg:gap-5" aria-label="Primary navigation">
+              <nav className="relative z-40 hidden items-center gap-5 text-[13.5px] md:flex lg:gap-5" aria-label="Primary navigation">
                 {[
                   { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
                   {
@@ -813,7 +813,7 @@ export function App() {
                 ))}
               </nav>
 
-              <div className="flex items-center gap-1.5 sm:gap-3">
+              <div className="relative z-40 flex items-center gap-1.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setDark((d) => !d)}
@@ -2315,26 +2315,28 @@ export function App() {
           </div>
         </footer>
 
-        <SoyGeneAssistant
-          papers={papers}
-          onNavigateLiterature={(q) => {
-            if (q) {
-              setSearchInput(q);
-              setSearchQuery(q);
-              setPage(1);
-            }
-            setLitTab('verified');
-            setActiveNav('literature');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          onNavigateSoyQtlDb={() => {
-            window.open(SOYQTLDB_URL, '_blank', 'noopener,noreferrer');
-          }}
-          onNavigateMethodology={() => {
-            setActiveNav('methodology');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        />
+        {activeNav === 'literature' && (
+          <SoyGeneAssistant
+            papers={papers}
+            onNavigateLiterature={(q) => {
+              if (q) {
+                setSearchInput(q);
+                setSearchQuery(q);
+                setPage(1);
+              }
+              setLitTab('verified');
+              setActiveNav('literature');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onNavigateSoyQtlDb={() => {
+              window.open(SOYQTLDB_URL, '_blank', 'noopener,noreferrer');
+            }}
+            onNavigateMethodology={() => {
+              setActiveNav('methodology');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
       </div>
     </MotionConfig>
   );
