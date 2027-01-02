@@ -76,10 +76,10 @@ export function AtlasHero({
       <section className="relative rounded-3xl border border-[var(--border)] bg-[#FAF9F3] shadow-[0_10px_34px_-18px_rgba(18,55,34,0.16)] dark:bg-[#11241a]">
         {/* Ambient right-side 3D DNA helix (clipped safely inside its own box) */}
         <div className="pointer-events-none absolute right-5 top-5 hidden overflow-hidden lg:block">
-          <AtlasDNA3D width={140} height={240} tiltDeg={22} speed={0.012} opacity={0.28} />
+          <AtlasDNA3D width={140} height={240} tiltDeg={22} speed={0.012} opacity={0.34} />
         </div>
 
-        <div className="relative z-10 grid min-h-[390px] items-center gap-6 px-6 pt-8 pb-16 sm:px-12 lg:grid-cols-12 lg:min-h-[430px] lg:pb-14">
+        <div className="relative z-10 grid min-h-[390px] items-center gap-6 px-6 pt-8 pb-16 sm:px-12 lg:grid-cols-12 lg:min-h-[450px] lg:pb-14">
           {/* LEFT COLUMN — Exact editorial typography & minimal search bar */}
           <div className="relative z-20 lg:col-span-6">
             <p className="hero-enter-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#617767] dark:text-[#9cb8a6]">
@@ -107,8 +107,8 @@ export function AtlasHero({
                 type="text"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search papers, genes, DOIs, or traits..."
-                className="w-full bg-transparent text-sm text-[#123722] placeholder:text-[#6d8274] focus:outline-none dark:text-[#eef5ef] dark:placeholder:text-[#86a392]"
+                placeholder="Search papers, genes, or DOIs..."
+                className="w-full min-w-0 bg-transparent text-sm text-[#123722] placeholder:text-[#6d8274] focus:outline-none dark:text-[#eef5ef] dark:placeholder:text-[#86a392]"
               />
               <button
                 type="submit"
@@ -164,9 +164,9 @@ export function AtlasHero({
               <circle cx="342" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
             </svg>
 
-            {/* Layered plant — allowed to extend gracefully upward beyond hero boundary */}
-            <div className="pointer-events-none relative z-30 -mb-16 flex items-end justify-center sm:-mb-20">
-              <div className="pointer-events-auto relative h-[390px] w-[240px] sm:h-[490px] sm:w-[295px] lg:h-[520px] lg:w-[310px]">
+            {/* Layered plant — statuesque scale, extending gently upward without clipping */}
+            <div className="pointer-events-none relative z-30 -mb-[72px] flex items-end justify-center sm:-mb-[82px] lg:-mt-10 lg:-mb-[84px]">
+              <div className="pointer-events-auto relative h-[390px] w-[240px] sm:h-[495px] sm:w-[300px] lg:h-[555px] lg:w-[335px]">
                 <img
                   src="/images/plant_layers/roots.png"
                   alt=""
@@ -248,23 +248,29 @@ export function AtlasHero({
           <svg
             viewBox="0 0 1440 120"
             preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full"
+            className="atlas-wave-drift absolute -left-[3%] inset-y-0 h-full w-[106%]"
             aria-hidden="true"
           >
             <path
               d="M0,42 C260,110 480,10 760,55 C1040,105 1240,30 1440,52 L1440,120 L0,120 Z"
-              fill="#7ba882"
-              opacity="0.35"
+              className="fill-[#7ba882]/40 dark:fill-[#4d9c6d]/35"
             />
+          </svg>
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full"
+            aria-hidden="true"
+          >
             <path
               d="M0,62 C240,108 500,12 720,42 C960,76 1240,42 1440,68 L1440,120 L0,120 Z"
-              fill="#17452B"
+              className="fill-[#17452B] dark:fill-[#1d5133]"
             />
           </svg>
           <button
             type="button"
             onClick={onScrollExplore}
-            className="absolute bottom-2 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#17452B]/85 px-3.5 py-1 text-[11px] font-medium text-white transition hover:bg-[#0f321e] cursor-pointer"
+            className="absolute bottom-2 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#17452B]/85 px-3.5 py-1 text-[11px] font-medium text-white transition hover:bg-[#0f321e] dark:bg-[#102e1d]/85 cursor-pointer"
           >
             <MousePointerClick className="h-3.5 w-3.5" />
             Scroll to explore
@@ -272,68 +278,68 @@ export function AtlasHero({
         </div>
       </section>
 
-      {/* CLEAN LOWER PREVIEW STRIP (No duplicate Genes & Pathways promotional sections) */}
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="atlas-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[#FAF9F3] p-5 dark:bg-[#12261b]">
+      {/* EDITORIAL LOWER PREVIEW BAND — calm spacing, subtle hairline dividers */}
+      <section className="grid divide-y divide-[var(--border)] border-y border-[var(--border)] bg-[#FAF9F3]/60 px-2 md:grid-cols-3 md:divide-x md:divide-y-0 dark:bg-[#102218]/60">
+        <div className="flex flex-col justify-between px-6 py-7 transition-colors hover:bg-[#FAF9F3] dark:hover:bg-[#13291d]">
           <div>
             <div className="flex items-center gap-2 text-[#17452B] dark:text-[#7ed4a0]">
-              <BookOpen className="h-4 w-4" />
-              <h3 className="font-serif-heading text-lg font-bold text-[var(--text-primary)]">
+              <BookOpen className="h-4 w-4 shrink-0" />
+              <h3 className="font-serif-heading text-[1.25rem] font-semibold tracking-tight text-[var(--text-primary)]">
                 Literature Archive
               </h3>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--text-secondary)]">
               Search {totalPapers > 0 ? totalPapers.toLocaleString() : '4,000'} verified soybean genetics papers across PubMed, Crossref, and Europe PMC.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenLiterature()}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#17452B] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0f321e] cursor-pointer"
+            className="editorial-link mt-5 inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wide text-[#17452B] dark:text-[#7ed4a0] cursor-pointer"
           >
-            Search Papers <ArrowRight className="h-3 w-3" />
+            Search Papers <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="atlas-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[#FAF9F3] p-5 dark:bg-[#12261b]">
+        <div className="flex flex-col justify-between px-6 py-7 transition-colors hover:bg-[#FAF9F3] dark:hover:bg-[#13291d]">
           <div>
             <div className="flex items-center gap-2 text-[#17452B] dark:text-[#7ed4a0]">
-              <Database className="h-4 w-4" />
-              <h3 className="font-serif-heading text-lg font-bold text-[var(--text-primary)]">
+              <Database className="h-4 w-4 shrink-0" />
+              <h3 className="font-serif-heading text-[1.25rem] font-semibold tracking-tight text-[var(--text-primary)]">
                 QTL &amp; GWAS (soyQTLdb)
               </h3>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--text-secondary)]">
               Direct portal to Lohani Lab&apos;s SoybeanQTLdb v1.0 for mapped QTLs, GWAS loci, Meta-QTL, and cloned genes.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenDatasets}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#17452B] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0f321e] cursor-pointer"
+            className="editorial-link mt-5 inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wide text-[#17452B] dark:text-[#7ed4a0] cursor-pointer"
           >
-            Open Portal <ArrowRight className="h-3 w-3" />
+            Open Portal <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="atlas-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[#FAF9F3] p-5 dark:bg-[#12261b]">
+        <div className="flex flex-col justify-between px-6 py-7 transition-colors hover:bg-[#FAF9F3] dark:hover:bg-[#13291d]">
           <div>
             <div className="flex items-center gap-2 text-[#17452B] dark:text-[#7ed4a0]">
-              <ShieldCheck className="h-4 w-4" />
-              <h3 className="font-serif-heading text-lg font-bold text-[var(--text-primary)]">
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <h3 className="font-serif-heading text-[1.25rem] font-semibold tracking-tight text-[var(--text-primary)]">
                 About &amp; Provenance
               </h3>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--text-secondary)]">
               Open, zero-hallucination academic resource developed under Dr. Neeta Lohani, Thapar Institute of Engineering &amp; Technology.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAbout}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#17452B] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0f321e] cursor-pointer"
+            className="editorial-link mt-5 inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wide text-[#17452B] dark:text-[#7ed4a0] cursor-pointer"
           >
-            Know More <ArrowRight className="h-3 w-3" />
+            Know More <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </section>

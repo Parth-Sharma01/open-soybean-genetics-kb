@@ -15,6 +15,7 @@ import {
   Landmark,
   Link2,
   Lock,
+  Menu,
   Moon,
   Search,
   Share2,
@@ -351,6 +352,7 @@ function readInitialParams(): {
 export function App() {
   const init = useMemo(() => readInitialParams(), []);
   const [dark, setDark] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<ActiveView>(init.view);
 
   // Literature state
@@ -743,23 +745,24 @@ export function App() {
         <div className="mx-auto max-w-[1440px] space-y-4">
           {/* TOP HEADER — Exact Living Atlas navigation style */}
           <section className="panel-card overflow-hidden rounded-2xl">
-            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] bg-[#FAF9F3] px-6 py-3.5 dark:bg-[#102319]">
-              <div className="flex items-center gap-5">
-                <button
-                  type="button"
-                  onClick={() => setActiveNav('home')}
-                  className="flex items-center gap-3 text-left cursor-pointer"
-                >
-                  <SoybeanLeafLogo />
-                  <div className="font-serif-heading text-[15px] font-bold leading-[1.15] text-[#17452B] dark:text-[#edf5ef]">
-                    Open Soybean Genetics
-                    <br />
-                    Knowledge Base
-                  </div>
-                </button>
-              </div>
+            <header className="flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[#FAF9F3] px-4 py-3 sm:px-6 sm:py-3.5 dark:bg-[#102319]">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveNav('home');
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center gap-3 text-left cursor-pointer"
+              >
+                <SoybeanLeafLogo />
+                <div className="font-serif-heading text-[15px] font-bold leading-[1.15] text-[#17452B] dark:text-[#edf5ef]">
+                  Open Soybean Genetics
+                  <br />
+                  Knowledge Base
+                </div>
+              </button>
 
-              <nav className="flex flex-wrap items-center gap-6 text-[13.5px]" aria-label="Primary navigation">
+              <nav className="hidden items-center gap-6 text-[13.5px] md:flex" aria-label="Primary navigation">
                 {[
                   { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
                   {
@@ -803,7 +806,7 @@ export function App() {
                 ))}
               </nav>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setDark((d) => !d)}
@@ -812,8 +815,66 @@ export function App() {
                 >
                   {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen((v) => !v)}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#2c4936] transition-colors hover:bg-[var(--badge-bg)] dark:text-[#c7dfd0] md:hidden cursor-pointer"
+                  aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                  aria-expanded={mobileMenuOpen}
+                >
+                  {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                </button>
               </div>
             </header>
+
+            {mobileMenuOpen && (
+              <nav
+                className="flex flex-col divide-y divide-[var(--border)] border-b border-[var(--border)] bg-[#FAF9F3] px-4 py-1 text-sm md:hidden dark:bg-[#102319]"
+                aria-label="Mobile navigation"
+              >
+                {[
+                  { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
+                  {
+                    id: 'literature',
+                    label: 'Literature',
+                    active: activeNav === 'literature',
+                    action: () => {
+                      setSelectedTopic('all');
+                      setActiveNav('literature');
+                    },
+                  },
+                  {
+                    id: 'soyqtldb',
+                    label: 'QTL & GWAS (soyQTLdb)',
+                    active: activeNav === 'soyqtldb',
+                    action: () => setActiveNav('soyqtldb'),
+                  },
+                  {
+                    id: 'methodology',
+                    label: 'Methodology',
+                    active: activeNav === 'methodology',
+                    action: () => setActiveNav('methodology'),
+                  },
+                  { id: 'about', label: 'About', active: activeNav === 'about', action: () => setActiveNav('about') },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      item.action();
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`py-2.5 text-left font-medium transition-colors cursor-pointer ${
+                      item.active
+                        ? 'font-semibold text-[#17452B] dark:text-[#7ed4a0]'
+                        : 'text-[#395543] dark:text-[#b9cfc0]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+            )}
           </section>
 
           {/* HOME VIEW */}

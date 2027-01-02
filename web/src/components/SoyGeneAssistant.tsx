@@ -290,11 +290,11 @@ export function SoyGeneAssistant({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--forest)] text-white shadow-lg hover:bg-[var(--forest-hover)] cursor-pointer"
-        title="SoyGene Assistant"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--panel-bg)]/90 text-[var(--forest)] opacity-80 shadow-sm backdrop-blur-xs transition-all hover:opacity-100 hover:bg-[var(--forest)] hover:text-white dark:text-[#9de0b5] cursor-pointer"
+        title="SoyGene Assistant (local search)"
         aria-label="Toggle SoyGene Assistant"
       >
-        <Sparkles className="h-4 w-4" />
+        <Sparkles className="h-3.5 w-3.5" />
       </button>
     </div>
   );
