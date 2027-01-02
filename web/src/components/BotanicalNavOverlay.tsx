@@ -79,39 +79,6 @@ export function BotanicalNavOverlay({ variant }: BotanicalNavOverlayProps) {
     );
   }
 
-  /* HOME variant — synchronized foreground leaves arching over top-right nav bar */
-  return (
-    <div
-      className="pointer-events-none absolute inset-x-0 top-0 z-30 select-none overflow-visible"
-      aria-hidden="true"
-    >
-      {/* Mobile-only subtle corner leaf accent (keeps header controls readable) */}
-      <img
-        src="/images/plant_layers/leaf_ur.png"
-        alt=""
-        className="nav-leaf-ambient-right absolute -right-6 -top-6 h-24 w-20 object-contain opacity-45 md:hidden"
-      />
-
-      {/* Top-right foreground soybean leaves genuinely overlapping the ivory header (tablet/desktop) */}
-      <div className="absolute -top-7 right-12 hidden h-[200px] w-[175px] md:block md:right-[8%] md:h-[235px] md:w-[205px] lg:-top-9 lg:right-[11.5%] lg:h-[265px] lg:w-[225px]">
-        <img
-          src="/images/plant_layers/leaf_ul.png"
-          alt=""
-          className="nav-leaf-overlap-ul absolute inset-0 h-full w-full origin-bottom-right -rotate-12 object-contain object-top opacity-95"
-        />
-        <img
-          src="/images/plant_layers/leaf_ur.png"
-          alt=""
-          className="nav-leaf-overlap-ur absolute inset-0 h-full w-full origin-bottom-left rotate-6 object-contain object-top opacity-90"
-        />
-      </div>
-
-      {/* Subtle corner accent leaf on far right edge (desktop only) */}
-      <img
-        src="/images/plant_layers/leaf_lr.png"
-        alt=""
-        className="nav-leaf-ambient-right absolute -right-8 -top-4 hidden h-[210px] w-[145px] rotate-[-18deg] object-contain opacity-55 lg:block"
-      />
-    </div>
-  );
+  /* HOME variant — handled directly by the continuous AtlasHero plant growing over the nav bar */
+  return null;
 }

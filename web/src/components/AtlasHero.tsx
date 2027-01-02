@@ -72,11 +72,11 @@ export function AtlasHero({
 
   return (
     <div className="space-y-6">
-      {/* MAIN HERO — No overflow clipping so oversized leaves extend organically */}
-      <section className="relative rounded-3xl border border-[var(--border)] bg-[#FAF9F3] shadow-[0_10px_34px_-18px_rgba(18,55,34,0.16)] dark:bg-[#11241a]">
-        {/* Ambient right-side 3D DNA helix (clipped safely inside its own box) */}
-        <div className="pointer-events-none absolute right-5 top-5 hidden overflow-hidden lg:block">
-          <AtlasDNA3D width={140} height={240} tiltDeg={22} speed={0.012} opacity={0.34} />
+      {/* MAIN HERO — z-30 so the real soybean plant grows continuously ABOVE the ivory nav bar */}
+      <section className="relative z-30 rounded-3xl border border-[var(--border)] bg-[#FAF9F3] shadow-[0_10px_34px_-18px_rgba(18,55,34,0.16)] dark:bg-[#11241a]">
+        {/* Ambient right-side 3D DNA helix placed harmoniously left of the plant */}
+        <div className="pointer-events-none absolute right-[370px] top-12 hidden overflow-hidden lg:block xl:right-[430px]">
+          <AtlasDNA3D width={135} height={230} tiltDeg={22} speed={0.012} opacity={0.32} />
         </div>
 
         <div className="relative z-10 grid min-h-[390px] items-center gap-6 px-6 pt-8 pb-16 sm:px-12 lg:grid-cols-12 lg:min-h-[450px] lg:pb-14">
@@ -152,9 +152,9 @@ export function AtlasHero({
 
           {/* RIGHT COLUMN — Layered, Independently Animated Soybean Plant */}
           <div className="hero-enter-4 relative flex min-h-[330px] items-end justify-center lg:col-span-6 lg:min-h-[385px]">
-            {/* Rotating subtle orbital ring shining cleanly behind transparent layers */}
+            {/* Rotating subtle orbital ring aligned with the shifted plant */}
             <svg
-              className="atlas-orbit-spin pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 sm:h-[370px] sm:w-[370px]"
+              className="atlas-orbit-spin pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 sm:h-[370px] sm:w-[370px] lg:left-auto lg:right-[0%] lg:translate-x-0"
               viewBox="0 0 360 360"
               fill="none"
               aria-hidden="true"
@@ -164,43 +164,43 @@ export function AtlasHero({
               <circle cx="342" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
             </svg>
 
-            {/* Layered plant — statuesque scale, extending gently upward without clipping */}
-            <div className="pointer-events-none relative z-30 -mb-[72px] flex items-end justify-center sm:-mb-[82px] lg:-mt-10 lg:-mb-[84px]">
-              <div className="pointer-events-auto relative h-[390px] w-[240px] sm:h-[495px] sm:w-[300px] lg:h-[555px] lg:w-[335px]">
+            {/* Continuous layered plant — roots in the wave, real upper canopy rising cleanly between About & theme toggle */}
+            <div className="pointer-events-none relative z-30 -mb-[72px] flex items-end justify-center sm:-mb-[82px] lg:-mt-[135px] lg:-mb-[86px] lg:w-full lg:justify-end lg:pr-[0%]">
+              <div className="pointer-events-none relative h-[390px] w-[240px] sm:h-[495px] sm:w-[300px] lg:h-[605px] lg:w-[340px]">
                 <img
                   src="/images/plant_layers/roots.png"
                   alt=""
                   aria-hidden="true"
-                  className="plant-layer-roots pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-roots pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
                 <img
                   src="/images/plant_layers/core.png"
                   alt="Glycine max soybean plant stem, pods, and flowers"
-                  className="plant-layer-stem pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-stem pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
                 <img
                   src="/images/plant_layers/leaf_ul.png"
                   alt=""
                   aria-hidden="true"
-                  className="plant-layer-ul pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-ul pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
                 <img
                   src="/images/plant_layers/leaf_ll.png"
                   alt=""
                   aria-hidden="true"
-                  className="plant-layer-ll pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-ll pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
                 <img
                   src="/images/plant_layers/leaf_ur.png"
                   alt=""
                   aria-hidden="true"
-                  className="plant-layer-ur pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-ur pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
                 <img
                   src="/images/plant_layers/leaf_lr.png"
                   alt=""
                   aria-hidden="true"
-                  className="plant-layer-lr pointer-events-none absolute inset-0 h-full w-full object-contain"
+                  className="plant-layer-lr pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
                 />
 
                 {PLANT_HOTSPOTS.map((spot) => {
@@ -213,7 +213,7 @@ export function AtlasHero({
                       onMouseLeave={() => setActiveHotspot(null)}
                       onClick={() => onSearch(spot.query)}
                       aria-label={`Explore ${spot.label}`}
-                      className={`atlas-hotspot absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 border-white shadow-md ${spot.pos} ${
+                      className={`atlas-hotspot pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 border-white shadow-md ${spot.pos} ${
                         isActive
                           ? 'h-5 w-5 bg-[#17452B] ring-4 ring-[#2E7D4F]/35'
                           : 'h-3.5 w-3.5 bg-[#2E7D4F]/90'
@@ -235,7 +235,7 @@ export function AtlasHero({
               </div>
             )}
 
-            <p className="font-serif-heading pointer-events-none absolute right-2 bottom-10 hidden text-right text-sm italic leading-snug text-[#274c34]/85 xl:block dark:text-[#9dd2b0]">
+            <p className="font-serif-heading pointer-events-none absolute left-0 bottom-12 hidden text-left text-sm italic leading-snug text-[#274c34]/85 xl:block dark:text-[#9dd2b0]">
               From genes
               <br />
               to greener fields

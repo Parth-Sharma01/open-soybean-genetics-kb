@@ -769,7 +769,7 @@ export function App() {
                 </div>
               </button>
 
-              <nav className="hidden items-center gap-6 text-[13.5px] md:flex" aria-label="Primary navigation">
+              <nav className="hidden items-center gap-5 text-[13.5px] md:flex lg:gap-5" aria-label="Primary navigation">
                 {[
                   { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
                   {
