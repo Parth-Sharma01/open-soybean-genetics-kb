@@ -90,6 +90,7 @@ def main() -> None:
     with open("data/literature.json", "w", encoding="utf-8") as f:
         json.dump(kept, f, indent=2, ensure_ascii=False)
     shutil.copyfile("data/literature.json", "web/src/data/literature.json")
+    shutil.copyfile("data/literature.json", "web/public/data/literature.json")
 
     print(f"Audited {len(recs)} records -> Kept {len(kept)} verified soybean records, Excluded {len(excluded)} non-soybean records.")
     print("Fixes applied:", dict(fixes))

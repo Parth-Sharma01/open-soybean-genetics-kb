@@ -250,6 +250,7 @@ def main() -> None:
     with open("data/literature.json", "w", encoding="utf-8") as f:
         json.dump(lit, f, indent=2, ensure_ascii=False)
     shutil.copyfile("data/literature.json", "web/src/data/literature.json")
+    shutil.copyfile("data/literature.json", "web/public/data/literature.json")
 
     os.makedirs("data/audit", exist_ok=True)
     with open("data/audit/soyqtldb_unverified.json", "w", encoding="utf-8") as f:

@@ -237,6 +237,7 @@ def main() -> None:
     with open("data/literature.json", "w", encoding="utf-8") as f:
         json.dump(recs, f, indent=2, ensure_ascii=False)
     shutil.copyfile("data/literature.json", "web/src/data/literature.json")
+    shutil.copyfile("data/literature.json", "web/public/data/literature.json")
     print(f"Added {min(len(added), target_new)} Crossref+PubMed verified papers. New total: {len(recs)}")
 
 
