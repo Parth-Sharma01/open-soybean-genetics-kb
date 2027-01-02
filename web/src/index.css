@@ -307,8 +307,54 @@ html.dark .plant-layer-ul,
 html.dark .plant-layer-ll,
 html.dark .plant-layer-ur,
 html.dark .plant-layer-lr,
-html.dark .plant-layer-roots {
-  filter: brightness(0.96) contrast(1.04);
+html.dark .plant-layer-roots,
+html.dark .nav-leaf-overlap-ul,
+html.dark .nav-leaf-overlap-ur,
+html.dark .nav-leaf-ambient-left,
+html.dark .nav-leaf-ambient-left-low,
+html.dark .nav-leaf-ambient-right {
+  filter: brightness(0.95) contrast(1.05);
+}
+
+/* Foreground navigation-overlapping botanical breeze keyframes */
+@keyframes nav-leaf-sway-ul {
+  0%, 100% { transform: rotate(0deg) translate(0px, 0px); }
+  50% { transform: rotate(-2.4deg) translate(-4px, -2px); }
+}
+
+@keyframes nav-leaf-sway-ur {
+  0%, 100% { transform: rotate(0deg) translate(0px, 0px); }
+  55% { transform: rotate(2.6deg) translate(4px, -2px); }
+}
+
+@keyframes nav-leaf-ambient-drift {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50% { transform: rotate(2deg) translateY(5px); }
+}
+
+.nav-leaf-overlap-ul {
+  transform-origin: 48% 58%;
+  animation: nav-leaf-sway-ul 11.8s ease-in-out infinite;
+}
+
+.nav-leaf-overlap-ur {
+  transform-origin: 52% 58%;
+  animation: nav-leaf-sway-ur 14.2s ease-in-out infinite;
+}
+
+.nav-leaf-ambient-left {
+  transform-origin: left center;
+  animation: nav-leaf-ambient-drift 15.5s ease-in-out infinite;
+}
+
+.nav-leaf-ambient-left-low {
+  transform-origin: left center;
+  animation: nav-leaf-ambient-drift 18s ease-in-out infinite reverse;
+}
+
+.nav-leaf-ambient-right {
+  transform-origin: right center;
+  animation: nav-leaf-ambient-drift 16.5s ease-in-out infinite;
 }
 
 .plant-layer-stem {
@@ -352,6 +398,11 @@ html.dark .plant-layer-roots {
   .plant-layer-ur,
   .plant-layer-lr,
   .plant-layer-roots,
+  .nav-leaf-overlap-ul,
+  .nav-leaf-overlap-ur,
+  .nav-leaf-ambient-left,
+  .nav-leaf-ambient-left-low,
+  .nav-leaf-ambient-right,
   .atlas-wave-drift,
   .hero-enter-1,
   .hero-enter-2,

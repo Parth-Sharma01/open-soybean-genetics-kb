@@ -31,6 +31,8 @@ import reviewQueueData from './data/review_queue.json';
 import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
 import { HomeSection } from './components/HomeSection';
+import { BotanicalNavOverlay } from './components/BotanicalNavOverlay';
+import { MethodologySection } from './components/MethodologySection';
 import { SoyQtlDbPortalSection } from './components/SoyQtlDbPortalSection';
 import { EasyToUnderstandGuide } from './components/EasyToUnderstandGuide';
 import { extractGeneMentions, toAPA } from './utils/citations';
@@ -741,11 +743,16 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--page-bg)] p-2.5 text-[var(--text-primary)] sm:p-4">
-        <div className="mx-auto max-w-[1440px] space-y-4">
+      <div className="min-h-screen overflow-x-clip bg-[var(--page-bg)] p-2.5 text-[var(--text-primary)] sm:p-4">
+        <div className="relative mx-auto max-w-[1440px] space-y-4">
+          {/* REUSABLE FOREGROUND BOTANICAL OVERLAY — grows ABOVE the ivory nav bar */}
+          {(activeNav === 'home' || activeNav === 'methodology') && (
+            <BotanicalNavOverlay variant={activeNav} />
+          )}
+
           {/* TOP HEADER — Exact Living Atlas navigation style */}
-          <section className="panel-card overflow-hidden rounded-2xl">
-            <header className="flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[#FAF9F3] px-4 py-3 sm:px-6 sm:py-3.5 dark:bg-[#102319]">
+          <section className="panel-card relative z-20 rounded-2xl">
+            <header className="flex items-center justify-between gap-4 rounded-2xl border-b border-[var(--border)] bg-[#FAF9F3] px-4 py-3 sm:px-6 sm:py-3.5 dark:bg-[#102319]">
               <button
                 type="button"
                 onClick={() => {
@@ -1841,46 +1848,22 @@ export function App() {
 
           {/* METHODOLOGY & TRANSPARENCY VIEW */}
           {activeNav === 'methodology' && (
-            <section className="panel-card space-y-6 rounded-2xl p-6 sm:p-8">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--botanical)]">
-                  Scientific Transparency
-                </p>
-                <h2 className="font-serif-heading mt-1 text-3xl font-bold text-[var(--text-primary)]">
-                  Curation Methodology &amp; Verification Policy
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Every public entry in this database is traceable to an authentic publication or authoritative scientific database. Validation incorporates data-hygiene checks adapted from Lohani Lab&apos;s <em>SoybeanQTLdb v1.0</em>.
-                </p>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-2">
-                <MethodCard
-                  title="1. Official Data Sources"
-                  body="Literature is retrieved via documented APIs: NCBI PubMed E-utilities (esearch + efetch XML), Europe PMC REST API, and Crossref REST API for independent DOI metadata verification."
-                />
-                <MethodCard
-                  title="2. Visible Four-Tier Verification Status"
-                  body="Every record is classified as VERIFIED, PARTIALLY VERIFIED, REQUIRES REVIEW, or REJECTED. Only VERIFIED records appear in the default archive; Pending Cross-Check and Rejected records live in separate transparent tabs."
-                />
-                <MethodCard
-                  title="3. Strict Null Rule & Placeholder Blacklist"
-                  body="Missing values are stored as null and shown as 'Not reported' — never inferred. Automated checks reject placeholder strings ('-', 'n/a', 'nil', 'none', 'nan', '–') and implausible values (LOD > 200, PVE > 100, coordinates outside Wm82.a4 chromosome bounds)."
-                />
-                <MethodCard
-                  title="4. Online vs. Issue Publication Dates"
-                  body="Online-ahead-of-print papers published in late 2026 may carry a 2027 print issue year. Both dates are preserved separately (date_published_online and date_issue) and labeled 'Ahead of Print'."
-                />
-                <MethodCard
-                  title="5. Bidirectional soyQTLdb Cross-Matching"
-                  body="Every paper DOI is matched read-only against SoybeanQTLdb v1.0's 1,888 publications, flagging which 2026 studies are already indexed (with locus counts) vs. newly discovered candidates for future curation."
-                />
-                <MethodCard
-                  title="6. Audit Trail & Human Review Gate"
-                  body="A weekly GitHub Actions workflow runs pipeline/ingest_literature.py --mode discover into data/review_queue.json. Nothing is auto-published. All approvals and rejections are logged in data/audit/audit_log.json."
-                />
-              </div>
-            </section>
+            <MethodologySection
+              onOpenVerified={() => {
+                setLitTab('verified');
+                setActiveNav('literature');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenPending={() => {
+                setLitTab('pending');
+                setActiveNav('literature');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenSoyQtlDb={() => {
+                setActiveNav('soyqtldb');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           )}
 
           {/* ABOUT VIEW */}
@@ -2316,7 +2299,7 @@ export function App() {
         )}
 
         {/* SUBTLE LOHANI LAB RESOURCES FOOTER */}
-        <footer className="mx-auto mt-4 flex max-w-[1440px] flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel-bg)] px-5 py-3 text-[11px] text-[var(--text-muted)]">
+        <footer className="mx-auto mt-4 flex max-w-[1440px] flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel-bg)] px-5 py-3 text-[11px] text-[var(--text-muted)] sm:pr-14">
           <span>
             Part of <strong>Lohani Lab</strong> (Thapar Institute of Engineering &amp; Technology) · Dedicated Literature Knowledge Base
           </span>
@@ -2363,15 +2346,6 @@ function StatCell({ icon, value, label }: { icon: React.ReactNode; value: number
       <div className="mb-1">{icon}</div>
       <div className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">{value}</div>
       <div className="mt-0.5 text-[10px] leading-tight text-[var(--text-secondary)]">{label}</div>
-    </div>
-  );
-}
-
-function MethodCard({ title, body }: { title: string; body: string }) {
-  return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4.5">
-      <h3 className="text-sm font-bold text-[var(--text-primary)]">{title}</h3>
-      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{body}</p>
     </div>
   );
 }
