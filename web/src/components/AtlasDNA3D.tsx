@@ -34,13 +34,28 @@ export function AtlasDNA3D({
 
     let rafId = 0;
     let phase = 0;
+    let visible = true;
+    let lastFrame = 0;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const basePairs = 14;
+    const basePairs = 12;
     const amp = width * 0.28;
     const cyStart = height * 0.08;
     const cyEnd = height * 0.92;
 
-    const draw = () => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(canvas);
+
+    const draw = (now = 0) => {
+      if (!reduced) {
+        rafId = requestAnimationFrame(draw);
+      }
+      if (!visible || (!reduced && now - lastFrame < 33)) return; // cap at ~30fps
+      lastFrame = now;
       ctx.clearRect(0, 0, width, height);
       ctx.save();
       ctx.globalAlpha = opacity;
@@ -119,12 +134,14 @@ export function AtlasDNA3D({
       ctx.restore();
       if (!reduced) {
         phase += hoveredRef.current ? speed * 2.2 : speed;
-        rafId = requestAnimationFrame(draw);
       }
     };
 
     draw();
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
   }, [width, height, tiltDeg, speed, opacity]);
 
   return (
