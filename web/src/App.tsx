@@ -434,11 +434,18 @@ export function App() {
       if (e.key === 'Escape') {
         if (activePaper) setActivePaper(null);
         if (showSuggestModal) setShowSuggestModal(false);
+      } else if (
+        e.key === '/' &&
+        activeNav === 'literature' &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)
+      ) {
+        e.preventDefault();
+        searchRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePaper, showSuggestModal]);
+  }, [activePaper, showSuggestModal, activeNav]);
   const [suggestText, setSuggestText] = useState('');
   const [suggestCopied, setSuggestCopied] = useState(false);
 
@@ -656,9 +663,18 @@ export function App() {
       ) {
         continue;
       }
-      counts.set(p.journal, (counts.get(p.journal) ?? 0) + 1);
+      const key = p.journal.trim().toLowerCase();
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    // Map lowercase key -> cleanest observed journal display label
+    const labelMap = new Map<string, string>();
+    for (const p of papers) {
+      if (!p.journal) continue;
+      const key = p.journal.trim().toLowerCase();
+      if (!labelMap.has(key)) labelMap.set(key, p.journal.trim());
     }
     return Array.from(counts.entries())
+      .map(([k, c]) => [labelMap.get(k) || k, c] as [string, number])
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([j, c]) => ({ value: j, label: `${j} (${c})` }));
   }, [papers, searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
@@ -702,7 +718,12 @@ export function App() {
       if (oaOnly && !p.open_access_verified) return false;
       if (selectedYear !== 'all' && String(p.year) !== selectedYear) return false;
       if (selectedTopic !== 'all' && !p.topics.includes(selectedTopic)) return false;
-      if (selectedJournal !== 'all' && p.journal !== selectedJournal) return false;
+      if (
+        selectedJournal !== 'all' &&
+        (p.journal || '').trim().toLowerCase() !== selectedJournal.trim().toLowerCase()
+      ) {
+        return false;
+      }
       if (soyMatchFilter === 'indexed' && !p.soyqtldb_match?.indexed) return false;
       if (soyMatchFilter === 'new' && p.soyqtldb_match?.indexed) return false;
       if (!q) return true;
@@ -1169,14 +1190,14 @@ export function App() {
                         <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           soyQTLdb Cross-Match Coverage
                         </p>
-                        <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--border)]/60">
+                        <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--border)]/60">
                           <div
-                            className="h-full bg-[#17452B]"
-                            style={{ width: `${(auditSummary.verified_indexed_in_soyqtldb / Math.max(1, papers.length)) * 100}%` }}
+                            className="h-full bg-[#17452B] transition-all"
+                            style={{ width: `${(soyIndexedCount / Math.max(1, papers.length)) * 100}%` }}
                           />
                           <div
-                            className="h-full bg-[#8aa892]"
-                            style={{ width: `${(auditSummary.verified_new_not_in_soyqtldb / Math.max(1, papers.length)) * 100}%` }}
+                            className="h-full bg-[#8aa892] transition-all"
+                            style={{ width: `${((papers.length - soyIndexedCount) / Math.max(1, papers.length)) * 100}%` }}
                           />
                         </div>
                         <div className="mt-2.5 flex items-center justify-between text-[11px]">
@@ -1189,7 +1210,7 @@ export function App() {
                             className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:underline cursor-pointer"
                           >
                             <span className="h-2 w-2 rounded-full bg-[#17452B]" />
-                            In soyQTLdb ({soyIndexedCount})
+                            In soyQTLdb ({soyIndexedCount.toLocaleString()})
                           </button>
                           <button
                             type="button"
@@ -1200,13 +1221,16 @@ export function App() {
                             className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:underline cursor-pointer"
                           >
                             <span className="h-2 w-2 rounded-full bg-[#8aa892]" />
-                            New ({auditSummary.verified_new_not_in_soyqtldb})
+                            New ({Math.max(0, papers.length - soyIndexedCount).toLocaleString()})
                           </button>
                         </div>
                       </div>
-                      <p className="mt-2 text-[10px] text-[var(--text-muted)]">
-                        Click any bar above to filter the table instantly.
-                      </p>
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[10.5px]">
+                        <span className="lining-tabular font-semibold text-[#17452B] dark:text-[#7ed4a0]">
+                          {papers.length > 0 ? Math.round((soyIndexedCount / papers.length) * 100) : 0}% indexed
+                        </span>
+                        <span className="text-[var(--text-muted)]">Click any chart bar to filter</span>
+                      </div>
                     </div>
                   </div>
 
@@ -1339,80 +1363,92 @@ export function App() {
                         {copiedShare ? <Check className="h-3.5 w-3.5 text-[var(--botanical)]" /> : <Share2 className="h-3.5 w-3.5" />}
                         {copiedShare ? 'Copied' : 'Share'}
                       </button>
-                      {(selectedTheme !== 'all' ||
-                        selectedYear !== 'all' ||
-                        selectedTopic !== 'all' ||
-                        selectedJournal !== 'all' ||
-                        oaOnly ||
-                        savedOnly ||
-                        soyMatchFilter !== 'all' ||
-                        searchQuery.trim() !== '') && (
+                    </div>
+
+                    {/* CALM SECONDARY UTILITY ROW — separates Export & Actions from Filters */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="lining-tabular text-[11px] font-medium text-[var(--text-muted)]">
+                          {filteredPapers.length.toLocaleString()} matching {filteredPapers.length === 1 ? 'paper' : 'papers'} · Press <kbd className="rounded border border-[var(--border)] bg-[var(--surface)] px-1 py-0.5 font-mono text-[10px]">/</kbd> to search
+                        </span>
+                        {(selectedTheme !== 'all' ||
+                          selectedYear !== 'all' ||
+                          selectedTopic !== 'all' ||
+                          selectedJournal !== 'all' ||
+                          oaOnly ||
+                          savedOnly ||
+                          soyMatchFilter !== 'all' ||
+                          searchQuery.trim() !== '') && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedTheme('all');
+                              setSelectedYear('all');
+                              setSelectedTopic('all');
+                              setSelectedJournal('all');
+                              setOaOnly(false);
+                              setSavedOnly(false);
+                              setSoyMatchFilter('all');
+                              setSearchInput('');
+                              setSearchQuery('');
+                              setPage(1);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md border border-[#9A6B2F] bg-[#9A6B2F]/10 px-2 py-0.5 text-[11px] font-semibold text-[#7A521E] hover:bg-[#9A6B2F]/20 dark:text-[#e6be84] cursor-pointer"
+                          >
+                            <X className="h-3 w-3" />
+                            Reset Filters
+                          </button>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => {
-                            setSelectedTheme('all');
-                            setSelectedYear('all');
-                            setSelectedTopic('all');
-                            setSelectedJournal('all');
-                            setOaOnly(false);
-                            setSavedOnly(false);
-                            setSoyMatchFilter('all');
-                            setSearchQuery('');
-                            setPage(1);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#9A6B2F] bg-[#9A6B2F]/10 px-2.5 py-1.5 text-xs font-semibold text-[#7A521E] hover:bg-[#9A6B2F]/20 dark:text-[#e6be84] cursor-pointer"
+                          onClick={() => exportCrossCheckCsv('verified')}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--forest)] hover:border-[var(--botanical)] dark:text-[#9de0b5] cursor-pointer"
                         >
-                          <X className="h-3.5 w-3.5" />
-                          Reset Filters
+                          <Download className="h-3 w-3" />
+                          Cross-Check CSV
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => exportCrossCheckCsv('verified')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--forest)] hover:border-[var(--botanical)] cursor-pointer"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        Cross-Check CSV
-                      </button>
-                      <button
-                        type="button"
-                        onClick={exportAllBibtex}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        BibTeX
-                      </button>
-                      <button
-                        type="button"
-                        disabled={bookmarks.length === 0}
-                        onClick={exportSavedList}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] disabled:opacity-40 cursor-pointer"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        Export Saved
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => importSavedRef.current?.click()}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
-                      >
-                        <Upload className="h-3.5 w-3.5" />
-                        Import Saved
-                      </button>
-                      <input
-                        ref={importSavedRef}
-                        type="file"
-                        accept=".json,application/json"
-                        onChange={importSavedList}
-                        className="hidden"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowSuggestModal(true)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--forest)] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
-                      >
-                        + Suggest Record
-                      </button>
+                        <button
+                          type="button"
+                          onClick={exportAllBibtex}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                        >
+                          <Download className="h-3 w-3" />
+                          BibTeX
+                        </button>
+                        <button
+                          type="button"
+                          disabled={bookmarks.length === 0}
+                          onClick={exportSavedList}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] disabled:opacity-40 cursor-pointer"
+                        >
+                          <Download className="h-3 w-3" />
+                          Export Saved
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => importSavedRef.current?.click()}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                        >
+                          <Upload className="h-3 w-3" />
+                          Import Saved
+                        </button>
+                        <input
+                          ref={importSavedRef}
+                          type="file"
+                          accept=".json,application/json"
+                          onChange={importSavedList}
+                          className="hidden"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowSuggestModal(true)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--forest)] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[var(--forest-hover)] cursor-pointer"
+                        >
+                          + Suggest Record
+                        </button>
+                      </div>
                     </div>
                   </div>
 

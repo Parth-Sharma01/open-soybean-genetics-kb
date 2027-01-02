@@ -160,28 +160,31 @@ export function HomeSection({
         }}
       />
 
-      {/* 2. UNDERSTANDING SOYBEAN GENETICS LITERATURE (MOVED UP PER DR. LOHANI'S FEEDBACK) */}
-      <section id="atlas-explore-start" className="panel-card rounded-2xl p-6">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      {/* 2. UNDERSTANDING SOYBEAN GENETICS LITERATURE — calm borderless editorial section */}
+      <section id="atlas-explore-start" className="border-t border-[var(--border)] px-2 pt-10 pb-4 sm:px-4">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--botanical)]">
+              Field Guide
+            </p>
+            <h2 className="font-serif-heading mt-1 text-[1.85rem] font-semibold leading-tight text-[var(--text-primary)]">
               Understanding Soybean Genetics Literature
             </h2>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            <p className="mt-1.5 max-w-2xl text-[13.5px] text-[var(--text-secondary)]">
               Concise explanations of the major research categories in this knowledge base.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenLiterature()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+            className="editorial-link inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#17452B] dark:text-[#7ed4a0] cursor-pointer"
           >
             Explore All {papers.length.toLocaleString()} Papers
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid divide-y divide-[var(--border)] md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
           {EDU_ITEMS.map((item) => {
             const open = expandedEdu === item.id;
             const Icon =
@@ -193,26 +196,28 @@ export function HomeSection({
                     ? GitBranch
                     : BarChart3;
             return (
-              <div key={item.id} className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]">
+              <div key={item.id} className="flex flex-col px-1 py-5 md:px-5 lg:first:pl-0 lg:last:pr-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <h3 className="font-serif-heading mt-3.5 text-[1.2rem] font-bold leading-snug text-[var(--text-primary)]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--text-secondary)]">
                   {item.summary}
                 </p>
                 {open && (
-                  <p className="mt-2 border-t border-[var(--border)] pt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-2.5 border-t border-[var(--border)] pt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
                     {item.detail}
                   </p>
                 )}
                 <button
                   type="button"
                   onClick={() => setExpandedEdu(open ? null : item.id)}
-                  className="mt-auto inline-flex w-fit items-center gap-1 pt-3 text-[11px] font-semibold text-[var(--forest)] hover:underline dark:text-[#7ed4a0] cursor-pointer"
+                  className="mt-auto inline-flex w-fit items-center gap-1 pt-4 text-[11.5px] font-semibold text-[#17452B] hover:underline dark:text-[#7ed4a0] cursor-pointer"
                 >
                   {open ? 'Show Less' : 'Learn More'}
-                  {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                  {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 </button>
               </div>
             );
@@ -221,16 +226,19 @@ export function HomeSection({
       </section>
 
       {/* 3. CURATION PIPELINE + 4. CONTROLLED TOPICS */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+      <div className="grid gap-10 border-t border-[var(--border)] px-2 pt-10 pb-4 sm:px-4 lg:grid-cols-12">
+        <section className="lg:col-span-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--botanical)]">
+            Quality Assurance
+          </p>
+          <h2 className="font-serif-heading mt-1 text-[1.75rem] font-semibold text-[var(--text-primary)]">
             Zero-Hallucination Curation Pipeline
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-[13px] text-[var(--text-secondary)]">
             No newly discovered record goes live automatically. Every public entry passes validation and provenance checks.
           </p>
 
-          <div className="mt-5 flex flex-col items-stretch gap-2">
+          <div className="mt-6 flex flex-col items-stretch gap-2">
             {[
               { title: 'Multi-Source Discovery', sub: 'NCBI PubMed XML + SoyBase datasource DOIs + Google Scholar cross-checks' },
               { title: 'Independent DOI Cross-Check', sub: 'Crossref metadata & title-similarity matching (Jaccard ≥ 0.72)' },
@@ -238,18 +246,18 @@ export function HomeSection({
               { title: 'Human Review Gate → Public Archive', sub: 'Borderline candidates stay in Pending Review until approved' },
             ].map((step, i, arr) => (
               <div key={step.title}>
-                <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[11px] font-bold text-white">
+                <div className="flex items-start gap-3.5 border-l-2 border-[var(--botanical)]/45 py-1.5 pl-4">
+                  <span className="lining-tabular mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[10px] font-bold text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">{step.title}</p>
-                    <p className="text-[11px] text-[var(--text-muted)]">{step.sub}</p>
+                    <p className="text-[13.5px] font-semibold text-[var(--text-primary)]">{step.title}</p>
+                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">{step.sub}</p>
                   </div>
                 </div>
                 {i < arr.length - 1 && (
-                  <div className="flex justify-center py-0.5 text-[var(--botanical)]">
-                    <ArrowDown className="h-3.5 w-3.5" />
+                  <div className="pl-[23px] py-0.5 text-[var(--botanical)]/60">
+                    <ArrowDown className="h-3 w-3" />
                   </div>
                 )}
               </div>
@@ -257,31 +265,34 @@ export function HomeSection({
           </div>
         </section>
 
-        <section className="panel-card rounded-2xl p-6 lg:col-span-6">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+        <section className="lg:col-span-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--botanical)]">
+            Taxonomy
+          </p>
+          <h2 className="font-serif-heading mt-1 text-[1.75rem] font-semibold text-[var(--text-primary)]">
             Controlled Research Topics
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-[13px] text-[var(--text-secondary)]">
             All {papers.length.toLocaleString()} verified papers are mapped to controlled categories. Click any topic to filter the archive.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             {popularTopics.map(([topic, count]) => (
               <button
                 key={topic}
                 type="button"
                 onClick={() => onOpenLiterature(topic)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[#FAF9F3] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--botanical)] hover:bg-[var(--badge-bg)] dark:bg-[#12261b] cursor-pointer"
               >
                 <span>{topic}</span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">{count.toLocaleString()}</span>
+                <span className="lining-tabular font-mono text-[10px] text-[var(--text-muted)]">{count.toLocaleString()}</span>
               </button>
             ))}
           </div>
 
           {/* INTERACTIVE RESEARCH TRENDS (2012–2026) MINI-CHART */}
           {yearTrend.length > 0 && (
-            <div className="mt-5 border-t border-[var(--border)] pt-4">
-              <div className="mb-2 flex items-center justify-between text-xs">
+            <div className="mt-6 border-t border-[var(--border)] pt-5">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[var(--text-primary)]">
                   Research Trends (2012–2026)
                 </span>
@@ -289,7 +300,7 @@ export function HomeSection({
                   Archive spans {yearsPresent} · Click bar to filter
                 </span>
               </div>
-              <div className="flex h-24 items-end gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 pt-4 pb-2">
+              <div className="flex h-24 items-end gap-1.5 px-1 pt-3 pb-1">
                 {yearTrend.map(([yr, cnt]) => {
                   const pct = Math.max(12, Math.round((cnt / maxYearTrendCount) * 100));
                   return (
@@ -302,11 +313,11 @@ export function HomeSection({
                     >
                       <div className="flex h-14 w-full items-end justify-center">
                         <div
-                          className="w-full max-w-[18px] rounded-t bg-[var(--botanical)] transition-colors group-hover:bg-[var(--forest)]"
+                          className="w-full max-w-[18px] rounded-t bg-[var(--botanical)]/85 transition-colors group-hover:bg-[var(--forest)]"
                           style={{ height: `${pct}%` }}
                         />
                       </div>
-                      <span className="font-mono text-[9px] text-[var(--text-muted)] group-hover:text-[var(--forest)]">
+                      <span className="lining-tabular font-mono text-[9px] text-[var(--text-muted)] group-hover:text-[var(--forest)]">
                         {String(yr).slice(2)}
                       </span>
                     </button>
@@ -318,17 +329,20 @@ export function HomeSection({
         </section>
       </div>
 
-      {/* HOW TO USE THIS KNOWLEDGE BASE — 3-STEP VISUAL CHEAT-SHEET */}
-      <section className="panel-card rounded-2xl p-6">
-        <div className="mb-4">
-          <h2 className="font-serif-heading text-xl font-bold text-[var(--text-primary)]">
+      {/* HOW TO USE THIS KNOWLEDGE BASE — calm editorial 3-column guide */}
+      <section className="border-t border-[var(--border)] px-2 pt-10 pb-4 sm:px-4">
+        <div className="mb-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--botanical)]">
+            Getting Started
+          </p>
+          <h2 className="font-serif-heading mt-1 text-[1.75rem] font-semibold text-[var(--text-primary)]">
             How to Use This Knowledge Base
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
             A quick 3-step workflow for students and researchers exploring soybean genetics.
           </p>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid divide-y divide-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             {
               step: '01',
@@ -346,41 +360,44 @@ export function HomeSection({
               desc: 'Copy BibTeX, RIS, or APA citations in one click, or export filtered sets to CSV for lab review.',
             },
           ].map((item) => (
-            <div key={item.step} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-              <span className="inline-block rounded-md bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--forest)] dark:text-[#9de0b5]">
-                Step {item.step}
+            <div key={item.step} className="px-1 py-4 md:px-6 md:first:pl-0 md:last:pr-0">
+              <span className="lining-tabular font-serif-heading text-2xl font-bold text-[var(--botanical)]">
+                {item.step}
               </span>
-              <h3 className="mt-2 text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{item.desc}</p>
+              <h3 className="mt-2 text-[14px] font-bold text-[var(--text-primary)]">{item.title}</h3>
+              <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--text-secondary)]">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 5. RECENTLY VERIFIED RESEARCH (MOVED DOWN PER DR. LOHANI'S FEEDBACK) */}
-      <section className="panel-card rounded-2xl p-6 sm:p-7">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      {/* 5. RECENTLY VERIFIED RESEARCH — clean publication list */}
+      <section className="border-t border-[var(--border)] px-2 pt-10 pb-4 sm:px-4">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif-heading text-2xl font-bold text-[var(--text-primary)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--botanical)]">
+              Latest Additions
+            </p>
+            <h2 className="font-serif-heading mt-1 text-[1.85rem] font-semibold text-[var(--text-primary)]">
               Recently Verified Research
             </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               Latest <em>Glycine max</em> publications sorted by online publication date.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenLiterature()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+            className="editorial-link inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#17452B] dark:text-[#7ed4a0] cursor-pointer"
           >
             View All {papers.length.toLocaleString()} Verified Papers
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {recentPapers.map((p) => (
-            <article key={p.id} className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4.5">
+            <article key={p.id} className="flex flex-col rounded-2xl border border-[var(--border)] bg-[#FAF9F3]/80 p-5 transition-colors hover:border-[var(--botanical)] dark:bg-[#12261b]/80">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1 rounded bg-[var(--oa-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--oa-text)]">
                   <CheckCircle2 className="h-2.5 w-2.5" />
