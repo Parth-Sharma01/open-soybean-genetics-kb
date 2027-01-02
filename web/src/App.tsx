@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion';
 import {
   AlertCircle,
   Bookmark,
-  BookOpen,
   Calendar,
   Check,
   CheckCircle2,
@@ -13,15 +12,12 @@ import {
   Copy,
   Download,
   GitBranch,
-  Home,
-  Info,
   Landmark,
   Link2,
   Lock,
   Moon,
   Search,
   Share2,
-  ShieldCheck,
   SlidersHorizontal,
   Sun,
   Tag,
@@ -745,78 +741,100 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--page-bg)] p-2.5 text-[var(--text-primary)] sm:p-4">
         <div className="mx-auto max-w-[1440px] space-y-4">
-          {/* TOP HEADER */}
+          {/* TOP HEADER — Exact Living Atlas navigation style */}
           <section className="panel-card overflow-hidden rounded-2xl">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--nav-bg)] px-5 py-3">
-              <button
-                type="button"
-                onClick={() => setActiveNav('home')}
-                className="flex items-center gap-3 text-left cursor-pointer"
-              >
-                <SoybeanLeafLogo />
-                <div className="leading-tight">
-                  <h1 className="font-serif-heading text-[17px] font-bold text-[var(--text-primary)]">
-                    Open Soybean Genetics Knowledge Base
-                  </h1>
-                  <p className="text-[11px] italic text-[var(--text-muted)]">
-                    Glycine max Curated Literature Knowledge Base · Lohani Lab
-                  </p>
-                </div>
-              </button>
-
-              <nav className="flex flex-wrap items-center gap-1.5" aria-label="Primary navigation">
-                <NavButton
-                  active={activeNav === 'home'}
-                  onClick={() => setActiveNav('home')}
-                  icon={<Home className="h-3.5 w-3.5" />}
-                  label="Home"
-                />
-                <NavButton
-                  active={activeNav === 'literature'}
-                  onClick={() => setActiveNav('literature')}
-                  icon={<BookOpen className="h-3.5 w-3.5" />}
-                  label={`Literature (${papers.length})`}
-                />
-                <NavButton
-                  active={activeNav === 'soyqtldb'}
-                  onClick={() => setActiveNav('soyqtldb')}
-                  icon={<GitBranch className="h-3.5 w-3.5" />}
-                  label="QTL & GWAS (soyQTLdb)"
-                />
-                <NavButton
-                  active={activeNav === 'methodology'}
-                  onClick={() => setActiveNav('methodology')}
-                  icon={<ShieldCheck className="h-3.5 w-3.5" />}
-                  label="Methodology"
-                />
-                <NavButton
-                  active={activeNav === 'about'}
-                  onClick={() => setActiveNav('about')}
-                  icon={<Info className="h-3.5 w-3.5" />}
-                  label="About"
-                />
-              </nav>
-
-              <div className="flex items-center gap-2">
+            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] bg-[#FAF9F3] px-6 py-3.5 dark:bg-[#102319]">
+              <div className="flex items-center gap-5">
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveNav('literature');
-                    setLitTab('verified');
-                    setTimeout(() => searchRef.current?.focus(), 60);
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
-                  aria-label="Focus literature search"
+                  onClick={() => setActiveNav('home')}
+                  className="flex items-center gap-3 text-left cursor-pointer"
                 >
-                  <Search className="h-4 w-4" />
+                  <SoybeanLeafLogo />
+                  <div className="font-serif-heading text-[15px] font-bold leading-[1.15] text-[#17452B] dark:text-[#edf5ef]">
+                    Open Soybean Genetics
+                    <br />
+                    Knowledge Base
+                  </div>
                 </button>
+                <span className="hidden h-7 w-px bg-[var(--border-strong)] lg:inline-block" aria-hidden="true" />
+              </div>
+
+              <nav className="flex flex-wrap items-center gap-6 text-[13.5px]" aria-label="Primary navigation">
+                {[
+                  { id: 'home', label: 'Explore', active: activeNav === 'home', action: () => setActiveNav('home') },
+                  {
+                    id: 'genes',
+                    label: 'Genes & Traits',
+                    active: activeNav === 'literature' && selectedTopic === 'Functional Genomics',
+                    action: () => openLiteratureWithTopic('Functional Genomics'),
+                  },
+                  {
+                    id: 'pathways',
+                    label: 'Pathways',
+                    active: activeNav === 'literature' && selectedTopic === 'Molecular Biology',
+                    action: () => openLiteratureWithTopic('Molecular Biology'),
+                  },
+                  {
+                    id: 'datasets',
+                    label: 'Datasets',
+                    active: activeNav === 'soyqtldb',
+                    action: () => setActiveNav('soyqtldb'),
+                  },
+                  {
+                    id: 'literature',
+                    label: 'Literature',
+                    active:
+                      activeNav === 'literature' &&
+                      selectedTopic !== 'Functional Genomics' &&
+                      selectedTopic !== 'Molecular Biology',
+                    action: () => {
+                      setSelectedTopic('all');
+                      setActiveNav('literature');
+                    },
+                  },
+                  { id: 'about', label: 'About', active: activeNav === 'about', action: () => setActiveNav('about') },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={item.action}
+                    className={`relative pb-1 font-medium transition-colors cursor-pointer ${
+                      item.active
+                        ? 'font-semibold text-[#17452B] dark:text-[#7ed4a0]'
+                        : 'text-[#395543] hover:text-[#17452B] dark:text-[#b9cfc0] dark:hover:text-[#edf5ef]'
+                    }`}
+                  >
+                    {item.label}
+                    {item.active && (
+                      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#17452B] dark:bg-[#7ed4a0]" />
+                    )}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setDark((d) => !d)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--forest)] text-white hover:bg-[var(--forest-hover)] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#2c4936] transition-colors hover:bg-[var(--badge-bg)] dark:text-[#c7dfd0] cursor-pointer"
                   aria-label="Toggle theme"
                 >
                   {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOaOnly(true);
+                    setActiveNav('literature');
+                    setLitTab('verified');
+                    setPage(1);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#e5eee1] px-3 py-1 text-[11.5px] font-semibold text-[#17452B] transition-colors hover:bg-[#d6e5cf] dark:bg-[#1e422e] dark:text-[#a5e6bc] cursor-pointer"
+                  title="Filter to Open Access verified papers"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#2E7D4F]" />
+                  Open Access
                 </button>
               </div>
             </header>
@@ -2299,33 +2317,6 @@ export function App() {
         />
       </div>
     </MotionConfig>
-  );
-}
-
-function NavButton({
-  active,
-  onClick,
-  icon,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  icon: React.ReactNode;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-        active
-          ? 'bg-[var(--forest)] text-white'
-          : 'text-[var(--text-primary)] hover:bg-[var(--surface-soft)]'
-      }`}
-    >
-      {icon}
-      {label}
-    </button>
   );
 }
 

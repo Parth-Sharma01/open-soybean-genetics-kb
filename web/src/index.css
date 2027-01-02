@@ -3,11 +3,11 @@
 
 :root {
   color-scheme: light;
-  --page-bg: #eef2e8;
-  --panel-bg: #faf9f4;
+  --page-bg: #f4f3ec;
+  --panel-bg: #faf9f3;
   --surface: #ffffff;
-  --surface-soft: #f3f6ee;
-  --nav-bg: #fbfaf5;
+  --surface-soft: #f2f5ec;
+  --nav-bg: #faf9f3;
   --text-primary: #123722;
   --text-secondary: #395543;
   --text-muted: #617767;

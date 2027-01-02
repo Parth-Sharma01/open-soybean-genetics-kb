@@ -186,12 +186,12 @@ export function AtlasHero({
             </svg>
 
             {/* Continuously gently swaying soybean plant + interactive hotspots */}
-            <div className="atlas-plant-sway absolute inset-0 flex items-center justify-center">
-              <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px]">
+            <div className="atlas-plant-sway absolute inset-0 flex items-end justify-center pb-0">
+              <div className="relative h-[320px] w-[320px] sm:h-[395px] sm:w-[395px]">
                 <img
                   src="/images/atlas_hero_plant.jpg"
                   alt="Interactive Glycine max soybean plant with flowers, leaves, pods, and nodulated roots"
-                  className="h-full w-full rounded-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
+                  className="h-full w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
                 />
 
                 {PLANT_HOTSPOTS.map((spot) => {
