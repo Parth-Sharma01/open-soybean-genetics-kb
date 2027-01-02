@@ -175,7 +175,7 @@ def main() -> None:
 
             doi = None
             pmcid = None
-            for aid in art.findall(".//ArticleIdList/ArticleId"):
+            for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
                 if aid.attrib.get("IdType") == "doi" and aid.text:
                     doi = aid.text.strip()
                 elif aid.attrib.get("IdType") == "pmc" and aid.text:

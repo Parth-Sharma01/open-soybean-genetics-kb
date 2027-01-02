@@ -620,6 +620,10 @@ export function App() {
       .map(([j, c]) => ({ value: j, label: `${j} (${c})` }));
   }, [papers, searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
   const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, [papers]);
+  const soyIndexedCount = useMemo(
+    () => papers.filter((p) => p.soyqtldb_match?.indexed).length,
+    [papers],
+  );
 
   const themeCounts = useMemo(() => {
     const out: Record<ResearchThemeKey, number> = {
@@ -838,7 +842,7 @@ export function App() {
                       <StatCell icon={<CheckCircle2 className="h-4 w-4 text-[var(--forest)]" />} value={papers.length} label="Verified Papers" />
                       <StatCell icon={<Clock className="h-4 w-4 text-[#9a6700] dark:text-[#f0cb78]" />} value={pendingPapers.length} label="Pending Review" />
                       <StatCell icon={<XCircle className="h-4 w-4 text-[#9b3d3d] dark:text-[#e99696]" />} value={rejectedPapers.length} label="Rejected Log" />
-                      <StatCell icon={<GitBranch className="h-4 w-4 text-[var(--botanical)]" />} value={auditSummary.verified_indexed_in_soyqtldb} label="In soyQTLdb" />
+                      <StatCell icon={<GitBranch className="h-4 w-4 text-[var(--botanical)]" />} value={soyIndexedCount} label="In soyQTLdb" />
                     </div>
                   </div>
                 </div>
@@ -1064,7 +1068,7 @@ export function App() {
                             className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:underline cursor-pointer"
                           >
                             <span className="h-2 w-2 rounded-full bg-[#17452B]" />
-                            In soyQTLdb ({auditSummary.verified_indexed_in_soyqtldb})
+                            In soyQTLdb ({soyIndexedCount})
                           </button>
                           <button
                             type="button"
@@ -1159,7 +1163,7 @@ export function App() {
                         includeDefault={false}
                         options={[
                           { value: 'all', label: 'soyQTLdb: All' },
-                          { value: 'indexed', label: `In soyQTLdb (${auditSummary.verified_indexed_in_soyqtldb})` },
+                          { value: 'indexed', label: `In soyQTLdb (${soyIndexedCount})` },
                           { value: 'new', label: `New (${auditSummary.verified_new_not_in_soyqtldb})` },
                         ]}
                       />
@@ -1328,8 +1332,41 @@ export function App() {
                                 <div className="font-semibold leading-snug text-[var(--text-primary)]">
                                   {stripHtml(paper.title)}
                                 </div>
-                                <div className="mt-1 text-[11px] text-[var(--text-muted)]">
-                                  {shortAuthors(paper.authors)}
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                                  <span>{shortAuthors(paper.authors)}</span>
+                                  {paper.record_type && paper.record_type !== 'research-article' && (
+                                    <span
+                                      className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide ${
+                                        paper.record_type === 'retracted'
+                                          ? 'bg-[#fce8e6] text-[#8c1d18] dark:bg-[#4a1c19] dark:text-[#f2b8b5]'
+                                          : paper.record_type === 'erratum'
+                                          ? 'bg-[#fef3c7] text-[#8a5b00] dark:bg-[#42320e] dark:text-[#f0cb78]'
+                                          : paper.record_type === 'preprint'
+                                          ? 'bg-[#e6ece8] text-[#3c4f44] dark:bg-[#233229] dark:text-[#b7c9be]'
+                                          : 'bg-[var(--badge-bg)] text-[var(--forest)] dark:text-[#9de0b5]'
+                                      }`}
+                                    >
+                                      {paper.record_type}
+                                    </span>
+                                  )}
+                                  {paper.genes && paper.genes.length > 0 && (
+                                    <span className="inline-flex flex-wrap items-center gap-1">
+                                      {paper.genes.slice(0, 3).map((g) => (
+                                        <button
+                                          key={g}
+                                          type="button"
+                                          onClick={() => {
+                                            setSearchQuery(g);
+                                            setPage(1);
+                                          }}
+                                          className="rounded border border-[var(--border)] bg-[var(--surface-soft)] px-1 py-0.5 font-mono text-[9.5px] text-[var(--forest)] hover:border-[var(--botanical)] dark:text-[#9de0b5] cursor-pointer"
+                                          title={`Filter by gene ${g}`}
+                                        >
+                                          {g}
+                                        </button>
+                                      ))}
+                                    </span>
+                                  )}
                                 </div>
                               </td>
                               <td className="px-3 py-3 italic text-[var(--text-secondary)]">

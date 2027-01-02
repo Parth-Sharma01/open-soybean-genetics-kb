@@ -66,6 +66,7 @@ export interface LiteraturePaper {
   abstract: string | null;
   topics: string[];
   keywords?: string[];
+  record_type?: 'research-article' | 'review' | 'preprint' | 'erratum' | 'retracted';
   source_database?: string;
   source_id?: string;
   source_url?: string;

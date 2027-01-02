@@ -241,33 +241,6 @@
     "checked_at": "2026-12-27"
   },
   {
-    "id": "pmid:42517969",
-    "title": "Hyperspectral phenotyping and GWAS identify novel QTLs for soybean photosynthetic rate",
-    "authors": [
-      "Li Wang",
-      "Ning Fu",
-      "Jinyu Zhang",
-      "Ao Shen",
-      "Yuanmeng Yu",
-      "Yanhong Wang",
-      "Xiaoli Guan",
-      "Dan Zhang",
-      "Fang Huang",
-      "Xiaoyong Yang",
-      "Deyue Yu",
-      "Zhongwen Huang",
-      "Yuming Yang"
-    ],
-    "year": 2026,
-    "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
-    "doi": "10.1007/s00122-026-05325-3",
-    "pmid": "42517969",
-    "source_url": "https://pubmed.ncbi.nlm.nih.gov/42517969/",
-    "verification_status": "REJECTED",
-    "reason": "Off-target topic in title: \"hyperspectral\"",
-    "checked_at": "2026-12-27"
-  },
-  {
     "id": "pmid:41567400",
     "title": "Seed yield and nutrition in slow-wilting soybean breeding lines as influenced by irrigated and non-irrigated conditions in the Midsouth USA",
     "authors": [

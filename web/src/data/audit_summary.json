@@ -1,10 +1,18 @@
 {
-  "checked_at": "2026-12-27T08:00:19Z",
+  "checked_at": "2027-01-02T13:00:43Z",
   "soyqtldb_publications_total": 1888,
-  "verified_literature_total": 755,
-  "verified_indexed_in_soyqtldb": 279,
-  "verified_new_not_in_soyqtldb": 476,
-  "pending_review_total": 39,
-  "pending_indexed_in_soyqtldb": 3,
-  "rejected_total": 26
+  "verified_literature_total": 4000,
+  "verified_indexed_in_soyqtldb": 1838,
+  "verified_new_not_in_soyqtldb": 2162,
+  "pending_review_total": 25,
+  "pending_indexed_in_soyqtldb": 0,
+  "rejected_total": 25,
+  "record_type_counts": {
+    "research-article": 3795,
+    "review": 116,
+    "preprint": 80,
+    "erratum": 7,
+    "retracted": 2
+  },
+  "genes_populated_count": 1305
 }
