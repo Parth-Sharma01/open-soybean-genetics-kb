@@ -70,7 +70,11 @@ type ResearchThemeKey =
   | 'seed_quality'
   | 'yield_architecture'
   | 'flowering_maturity'
-  | 'genomic_selection';
+  | 'genomic_selection'
+  | 'symbiosis_nitrogen'
+  | 'epigenetics_ncrna'
+  | 'hormone_signaling'
+  | 'domestication_evolution';
 
 const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp | null }[] = [
   { key: 'all', label: 'All Verified', pattern: null },
@@ -123,6 +127,26 @@ const RESEARCH_THEMES: { key: ResearchThemeKey; label: string; pattern: RegExp |
     key: 'genomic_selection',
     label: 'Genomic Selection & AI',
     pattern: /\b(genomic selection|genomic prediction|machine learning|deep learning|marker-assisted selection|\bmas\b|breeding value|multi-omics|ai-ready)\b/i,
+  },
+  {
+    key: 'symbiosis_nitrogen',
+    label: 'Symbiosis & N-Fixation',
+    pattern: /\b(nodulation|nodule|rhizobi|bradyrhizobium|symbiotic|nitrogen fixation|leghemoglobin)\b/i,
+  },
+  {
+    key: 'epigenetics_ncrna',
+    label: 'Epigenetics & ncRNA',
+    pattern: /\b(methylation|epigenetic|histone|chromatin|microrna|mirna|lncrna|sirna|small rna|acetylation)\b/i,
+  },
+  {
+    key: 'hormone_signaling',
+    label: 'Hormone Signaling',
+    pattern: /\b(auxin|abscisic acid|\baba\b|jasmonate|gibberellin|cytokinin|ethylene|brassinosteroid|salicylic acid|strigolactone)\b/i,
+  },
+  {
+    key: 'domestication_evolution',
+    label: 'Domestication & Evolution',
+    pattern: /\b(domestication|wild soybean|glycine soja|selection sweep|polyploid|paleopolyploid|duplication|phylogen|evolution)\b/i,
   },
 ];
 
@@ -554,6 +578,10 @@ export function App() {
       yield_architecture: 0,
       flowering_maturity: 0,
       genomic_selection: 0,
+      symbiosis_nitrogen: 0,
+      epigenetics_ncrna: 0,
+      hormone_signaling: 0,
+      domestication_evolution: 0,
     };
     for (const p of papers) {
       for (const th of RESEARCH_THEMES) {

@@ -105,6 +105,42 @@ const CARDS: GuideCard[] = [
     steps: ['Collect DNA + trait data', 'Train prediction model', 'Select elite lines'],
     imageSrc: '/images/theme_genomic_selection.jpg',
   },
+  {
+    id: 'symbiosis_nitrogen',
+    title: 'Symbiosis & N-Fixation',
+    subtitle: 'Root Nodules & Rhizobia',
+    problem:
+      'Soybean partners with soil rhizobia to convert atmospheric nitrogen into plant nutrients; improving nodulation reduces synthetic fertilizer needs.',
+    steps: ['Attract rhizobia', 'Form root nodules', 'Fix nitrogen'],
+    imageSrc: '/images/theme_yield.jpg',
+  },
+  {
+    id: 'epigenetics_ncrna',
+    title: 'Epigenetics & ncRNA',
+    subtitle: 'DNA Methylation, miRNA & lncRNA',
+    problem:
+      'Gene activity is controlled not only by DNA sequence, but also by chemical tags and small/long non-coding RNAs that switch genes on or off.',
+    steps: ['Map methylation/ncRNA', 'Track gene regulation', 'Link to traits'],
+    imageSrc: '/images/theme_sequencing.jpg',
+  },
+  {
+    id: 'hormone_signaling',
+    title: 'Hormone Signaling',
+    subtitle: 'Auxin, ABA, Jasmonate & Gibberellin',
+    problem:
+      'Plant hormones coordinate growth, flowering, and stress responses; understanding hormone pathways helps balance yield and resilience.',
+    steps: ['Sense signal', 'Activate pathway', 'Regulate growth'],
+    imageSrc: '/images/theme_abiotic.jpg',
+  },
+  {
+    id: 'domestication_evolution',
+    title: 'Domestication & Evolution',
+    subtitle: 'Wild Soybean (Glycine soja) & Polyploidy',
+    problem:
+      'Modern cultivars lost some stress-tolerance alleles during domestication; wild soybeans and duplicated genes hold valuable diversity.',
+    steps: ['Compare wild & cultivated', 'Find selection sweeps', 'Restore diversity'],
+    imageSrc: '/images/theme_gwas.jpg',
+  },
 ];
 
 const PLANT_PARTS = [
