@@ -359,6 +359,8 @@ export function App() {
 
   // Literature state
   const [papers, setPapers] = useState<LiteraturePaper[]>([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
+  const [abstractsMap, setAbstractsMap] = useState<Record<string, string> | null>(null);
   const [collections, setCollections] = useState<Record<string, string[]>>(() => {
     try {
       const raw = localStorage.getItem('soybean_kb_collections');
@@ -370,15 +372,16 @@ export function App() {
   const [newCollectionName, setNewCollectionName] = useState('');
 
   useEffect(() => {
-    fetch('/data/literature.json')
-      .then((r) => r.json())
+    fetch('/data/literature_index.json')
+      .then((r) => (r.ok ? r.json() : fetch('/data/literature.json').then((r2) => r2.json())))
       .then((data) => {
         const list = (Array.isArray(data) ? data : []).filter(
           (p: LiteraturePaper) => p.verification_status === 'VERIFIED',
         );
         setPapers(list);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoadingPapers(false));
   }, []);
 
   useEffect(() => {
@@ -456,6 +459,30 @@ export function App() {
       // ignore storage errors
     }
   }, [bookmarks]);
+
+  useEffect(() => {
+    if (!activePaper || activePaper.abstract) return;
+    const loadAbstract = async () => {
+      let map = abstractsMap;
+      if (!map) {
+        try {
+          const r = await fetch('/data/abstracts.json');
+          if (r.ok) {
+            map = await r.json();
+            setAbstractsMap(map);
+          }
+        } catch {
+          return;
+        }
+      }
+      if (map && map[activePaper.id]) {
+        setActivePaper((prev) =>
+          prev && prev.id === activePaper.id ? { ...prev, abstract: map![activePaper.id] } : prev,
+        );
+      }
+    };
+    loadAbstract();
+  }, [activePaper, abstractsMap]);
 
   const toggleBookmark = (id: string) => {
     setBookmarks((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -1521,7 +1548,9 @@ export function App() {
                         {pagePapers.length === 0 && (
                           <tr>
                             <td colSpan={8} className="py-10 text-center text-sm text-[var(--text-muted)]">
-                              No verified papers match your current search or filter settings.
+                              {loadingPapers
+                                ? `Loading ${auditSummary.verified_literature_total.toLocaleString()} verified papers...`
+                                : 'No verified papers match your current search or filter settings.'}
                             </td>
                           </tr>
                         )}
