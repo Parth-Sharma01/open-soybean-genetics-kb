@@ -30,7 +30,6 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import literatureData from './data/literature.json';
 import reviewQueueData from './data/review_queue.json';
 import rejectedRecordsData from './data/rejected_records.json';
 import auditSummaryData from './data/audit_summary.json';
@@ -52,9 +51,27 @@ import type {
   RejectedLiteraturePaper,
 } from './types';
 
-const papers = (literatureData as LiteraturePaper[]).filter(
-  (p) => p.verification_status === 'VERIFIED',
-);
+function printPaperSummary(p: LiteraturePaper) {
+  const { objective, finding } = extractObjectiveAndFinding(p.abstract);
+  const win = window.open('', '_blank', 'width=820,height=700');
+  if (!win) return;
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  win.document.write(`<!doctype html><html><head><title>${esc(p.title)}</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:740px;margin:32px auto;padding:0 20px;color:#17271d;line-height:1.55}
+  h1{font-size:20px;margin-bottom:6px} .meta{color:#4a6052;font-size:13px;margin-bottom:16px}
+  .box{background:#f3f7f2;border:1px solid #c9dccb;border-radius:8px;padding:12px;margin:10px 0}
+  .label{font-size:11px;font-weight:700;text-transform:uppercase;color:#17452b;margin-bottom:4px}
+  a{color:#17452b}</style></head><body>
+  <h1>${esc(p.title)}</h1>
+  <div class="meta"><strong>${esc(p.authors.slice(0, 6).join(', '))}${p.authors.length > 6 ? ' et al.' : ''}</strong> · <em>${esc(p.journal)}</em> (${p.year ?? 'n.d.'})<br/>
+  ${p.doi ? `DOI: <a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a>` : ''} ${p.pmid ? `· PubMed: ${esc(p.pmid)}` : ''}</div>
+  ${objective ? `<div class="box"><div class="label">Objective (From Verified Abstract)</div><div>${esc(objective)}</div></div>` : ''}
+  ${finding ? `<div class="box"><div class="label">Key Finding (From Verified Abstract)</div><div>${esc(finding)}</div></div>` : ''}
+  <div class="label" style="margin-top:16px">Full Abstract</div>
+  <p>${esc(p.abstract || 'Abstract not reported.')}</p>
+  <script>window.onload=()=>window.print();</script></body></html>`);
+  win.document.close();
+}
 const pendingPapers = reviewQueueData as LiteraturePaper[];
 const rejectedPapers = rejectedRecordsData as RejectedLiteraturePaper[];
 const auditSummary = auditSummaryData as AuditSummary;
@@ -341,6 +358,45 @@ export function App() {
   const [activeNav, setActiveNav] = useState<ActiveView>(init.view);
 
   // Literature state
+  const [papers, setPapers] = useState<LiteraturePaper[]>([]);
+  const [collections, setCollections] = useState<Record<string, string[]>>(() => {
+    try {
+      const raw = localStorage.getItem('soybean_kb_collections');
+      return raw ? JSON.parse(raw) : { 'Drought Review': [], 'CRISPR Targets': [] };
+    } catch {
+      return { 'Drought Review': [], 'CRISPR Targets': [] };
+    }
+  });
+  const [newCollectionName, setNewCollectionName] = useState('');
+
+  useEffect(() => {
+    fetch('/data/literature.json')
+      .then((r) => r.json())
+      .then((data) => {
+        const list = (Array.isArray(data) ? data : []).filter(
+          (p: LiteraturePaper) => p.verification_status === 'VERIFIED',
+        );
+        setPapers(list);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('soybean_kb_collections', JSON.stringify(collections));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [collections]);
+
+  const togglePaperInCollection = (colName: string, paperId: string) => {
+    setCollections((prev) => {
+      const cur = prev[colName] || [];
+      const next = cur.includes(paperId) ? cur.filter((id) => id !== paperId) : [...cur, paperId];
+      return { ...prev, [colName]: next };
+    });
+  };
+
   const [litTab, setLitTab] = useState<LitTab>(init.litTab);
   const [selectedTheme, setSelectedTheme] = useState<ResearchThemeKey>(init.theme);
   const [searchInput, setSearchInput] = useState(init.query);
@@ -511,7 +567,7 @@ export function App() {
       Array.from(new Set(papers.map((p) => p.year).filter((y): y is number => y !== null))).sort(
         (a, b) => b - a,
       ),
-    [],
+    [papers],
   );
   const yearCounts = useMemo(() => {
     const m = new Map<number, number>();
@@ -519,17 +575,17 @@ export function App() {
       if (p.year !== null) m.set(p.year, (m.get(p.year) ?? 0) + 1);
     }
     return Array.from(m.entries()).sort((a, b) => b[0] - a[0]);
-  }, []);
+  }, [papers]);
   const topTopics = useMemo(() => {
     const m = new Map<string, number>();
     for (const p of papers) {
       for (const t of p.topics) m.set(t, (m.get(t) ?? 0) + 1);
     }
     return Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  }, []);
+  }, [papers]);
   const maxYearCount = useMemo(() => Math.max(...yearCounts.map(([, c]) => c), 1), [yearCounts]);
   const maxTopicCount = useMemo(() => Math.max(...topTopics.map(([, c]) => c), 1), [topTopics]);
-  const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), []);
+  const topics = useMemo(() => Array.from(new Set(papers.flatMap((p) => p.topics))).sort(), [papers]);
   const journalOptions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const counts = new Map<string, number>();
@@ -563,7 +619,7 @@ export function App() {
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([j, c]) => ({ value: j, label: `${j} (${c})` }));
   }, [searchQuery, selectedTheme, savedOnly, oaOnly, bookmarks, selectedYear, selectedTopic, soyMatchFilter]);
-  const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, []);
+  const oaCount = useMemo(() => papers.filter((p) => p.open_access_verified).length, [papers]);
 
   const themeCounts = useMemo(() => {
     const out: Record<ResearchThemeKey, number> = {
@@ -589,7 +645,7 @@ export function App() {
       }
     }
     return out;
-  }, []);
+  }, [papers]);
 
   const filteredPapers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -1926,6 +1982,13 @@ export function App() {
                 >
                   {copiedId === `${activePaper.id}-apa` ? 'Copied APA!' : 'Copy APA'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => printPaperSummary(activePaper)}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--botanical)] cursor-pointer"
+                >
+                  Print / Save PDF
+                </button>
                 {activePaper.doi && (
                   <a
                     href={`https://doi.org/${activePaper.doi}`}
@@ -1978,6 +2041,59 @@ export function App() {
                     PMC Open Access ↗
                   </a>
                 )}
+              </div>
+
+              {/* SAVED READING COLLECTIONS */}
+              <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-[var(--text-primary)]">
+                    Save to Reading Collection:
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={newCollectionName}
+                      onChange={(e) => setNewCollectionName(e.target.value)}
+                      placeholder="New collection..."
+                      className="w-32 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] text-[var(--text-primary)]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const name = newCollectionName.trim();
+                        if (!name) return;
+                        setCollections((prev) => ({
+                          ...prev,
+                          [name]: Array.from(new Set([...(prev[name] || []), activePaper.id])),
+                        }));
+                        setNewCollectionName('');
+                      }}
+                      className="rounded bg-[var(--forest)] px-2 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                    >
+                      + Add
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {Object.entries(collections).map(([colName, ids]) => {
+                    const inCol = ids.includes(activePaper.id);
+                    return (
+                      <button
+                        key={colName}
+                        type="button"
+                        onClick={() => togglePaperInCollection(colName, activePaper.id)}
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                          inCol
+                            ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
+                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {inCol ? '✓ ' : '+ '}
+                        {colName} ({ids.length})
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {(() => {
