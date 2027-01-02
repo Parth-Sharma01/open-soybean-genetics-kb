@@ -302,6 +302,22 @@ html.dark .botanical-bg {
   transform: scaleX(1);
 }
 
+.plant-single-living {
+  transform-origin: 50% 88%;
+  animation: plant-living-breeze 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes plant-living-breeze {
+  0%, 100% {
+    transform: rotate(-0.55deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(0.65deg) translateY(-3px);
+  }
+}
+
+html.dark .plant-single-living,
 html.dark .plant-layer-stem,
 html.dark .plant-layer-ul,
 html.dark .plant-layer-ll,
@@ -392,6 +408,7 @@ html.dark .nav-leaf-ambient-right {
 .hero-enter-4 { animation: hero-fade-up 0.7s ease-out 0.4s both; }
 
 @media (prefers-reduced-motion: reduce) {
+  .plant-single-living,
   .plant-layer-stem,
   .plant-layer-ul,
   .plant-layer-ll,

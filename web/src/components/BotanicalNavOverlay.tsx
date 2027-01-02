@@ -38,42 +38,20 @@ export function BotanicalNavOverlay({ variant }: BotanicalNavOverlayProps) {
           className="nav-leaf-ambient-right absolute -right-7 -top-7 h-28 w-24 object-contain opacity-45 md:hidden"
         />
 
-        {/* Right-side statuesque soybean plant growing UP over the navigation bar (tablet/desktop) */}
-        <div className="pointer-events-none absolute -top-8 right-6 hidden h-[340px] w-[225px] md:block md:right-10 md:h-[395px] md:w-[260px] lg:-top-10 lg:right-[4.5%] lg:h-[445px] lg:w-[295px] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]">
-          {/* Main stem, flowers & pods */}
+        {/* Right-side statuesque soybean plant growing UP over the navigation bar (single crisp PNG, zero ghosting) */}
+        <div className="pointer-events-none absolute -top-8 right-4 hidden h-[340px] w-[220px] md:block md:right-8 md:h-[405px] md:w-[265px] lg:-top-10 lg:right-[3.5%] lg:h-[460px] lg:w-[295px] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]">
           <img
-            src="/images/plant_layers/core.png"
+            src="/images/atlas_hero_plant.png"
             alt=""
-            className="plant-layer-stem absolute inset-0 h-full w-full object-contain object-top"
-          />
-          {/* Independently swaying leaves extending above the nav bar edge */}
-          <img
-            src="/images/plant_layers/leaf_ul.png"
-            alt=""
-            className="nav-leaf-overlap-ul absolute inset-0 h-full w-full object-contain object-top"
-          />
-          <img
-            src="/images/plant_layers/leaf_ur.png"
-            alt=""
-            className="nav-leaf-overlap-ur absolute inset-0 h-full w-full object-contain object-top"
-          />
-          <img
-            src="/images/plant_layers/leaf_ll.png"
-            alt=""
-            className="plant-layer-ll absolute inset-0 h-full w-full object-contain object-top"
-          />
-          <img
-            src="/images/plant_layers/leaf_lr.png"
-            alt=""
-            className="plant-layer-lr absolute inset-0 h-full w-full object-contain object-top"
+            className="plant-single-living h-full w-full object-contain object-top"
           />
         </div>
 
         {/* Soft secondary blurred foliage behind right edge for atmospheric depth */}
         <img
-          src="/images/plant_layers/leaf_ur.png"
+          src="/images/atlas_hero_plant.png"
           alt=""
-          className="nav-leaf-ambient-right absolute -right-12 top-10 hidden h-[280px] w-[180px] object-contain opacity-25 blur-[1px] lg:block"
+          className="nav-leaf-ambient-right absolute -right-14 top-10 hidden h-[280px] w-[175px] object-contain object-top opacity-20 blur-[1.5px] lg:block"
         />
       </div>
     );

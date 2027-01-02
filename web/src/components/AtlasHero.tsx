@@ -27,28 +27,35 @@ const PLANT_HOTSPOTS = [
     label: 'Flowers',
     detail: 'Photoperiod & flowering genes (E1–E4, GmFT2a, Tof11/Tof12)',
     query: 'flowering',
-    pos: 'top-[19%] left-[49%]',
+    region: 'top-[13%] left-[38%] h-[16%] w-[26%] rounded-full',
   },
   {
     id: 'leaves',
     label: 'Leaves',
     detail: 'Photosynthesis, SMV & rust disease resistance',
     query: 'disease resistance',
-    pos: 'top-[32%] left-[24%]',
+    region: 'top-[22%] left-[6%] h-[28%] w-[34%] rounded-full',
+  },
+  {
+    id: 'leaves_right',
+    label: 'Leaves',
+    detail: 'Photosynthesis, SMV & rust disease resistance',
+    query: 'disease resistance',
+    region: 'top-[20%] left-[60%] h-[27%] w-[36%] rounded-full',
   },
   {
     id: 'pods',
     label: 'Pods & Seeds',
     detail: 'Seed protein, oil (GmFAD2), vitamin E & seed weight',
     query: 'seed protein',
-    pos: 'top-[47%] left-[56%]',
+    region: 'top-[40%] left-[34%] h-[29%] w-[40%] rounded-full',
   },
   {
     id: 'roots',
     label: 'Roots & Nodules',
     detail: 'Nitrogen fixation, drought/salt tolerance & SCN (Rhg1)',
     query: 'nodulation',
-    pos: 'top-[84%] left-[50%]',
+    region: 'top-[72%] left-[18%] h-[24%] w-[64%] rounded-full',
   },
 ] as const;
 
@@ -74,9 +81,9 @@ export function AtlasHero({
     <div className="space-y-6">
       {/* MAIN HERO — z-30 so the real soybean plant grows continuously ABOVE the ivory nav bar */}
       <section className="relative z-30 rounded-3xl border border-[var(--border)] bg-[#FAF9F3] shadow-[0_10px_34px_-18px_rgba(18,55,34,0.16)] dark:bg-[#11241a]">
-        {/* Ambient right-side 3D DNA helix placed harmoniously left of the plant */}
-        <div className="pointer-events-none absolute right-[370px] top-12 hidden overflow-hidden lg:block xl:right-[430px]">
-          <AtlasDNA3D width={135} height={230} tiltDeg={22} speed={0.012} opacity={0.32} />
+        {/* Ambient right-side 3D DNA helix filling center-right breathing space */}
+        <div className="pointer-events-none absolute right-[375px] top-12 hidden overflow-hidden lg:block xl:right-[430px]">
+          <AtlasDNA3D width={160} height={270} tiltDeg={22} speed={0.012} opacity={0.34} />
         </div>
 
         <div className="relative z-10 grid min-h-[390px] items-center gap-6 px-6 pt-8 pb-16 sm:px-12 lg:grid-cols-12 lg:min-h-[450px] lg:pb-14">
@@ -164,45 +171,16 @@ export function AtlasHero({
               <circle cx="342" cy="180" r="3" fill="#2E7D4F" opacity="0.55" />
             </svg>
 
-            {/* Continuous layered plant — roots in the wave, real upper canopy rising cleanly between About & theme toggle */}
-            <div className="pointer-events-none relative z-30 -mb-[72px] flex items-end justify-center sm:-mb-[82px] lg:-mt-[135px] lg:-mb-[86px] lg:w-full lg:justify-end lg:pr-[0%]">
-              <div className="pointer-events-none relative h-[390px] w-[240px] sm:h-[495px] sm:w-[300px] lg:h-[605px] lg:w-[340px]">
+            {/* Continuous single-PNG living soybean plant — zero double-image ghosting, dot-free interactive regions */}
+            <div className="pointer-events-none relative z-30 -mb-[72px] flex items-end justify-center sm:-mb-[82px] lg:-mt-[140px] lg:-mb-[86px] lg:w-full lg:justify-end lg:pr-0">
+              <div className="plant-single-living pointer-events-none relative h-[415px] w-[250px] sm:h-[520px] sm:w-[315px] lg:h-[625px] lg:w-[365px] xl:h-[645px] xl:w-[380px]">
                 <img
-                  src="/images/plant_layers/roots.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="plant-layer-roots pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                />
-                <img
-                  src="/images/plant_layers/core.png"
-                  alt="Glycine max soybean plant stem, pods, and flowers"
-                  className="plant-layer-stem pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                />
-                <img
-                  src="/images/plant_layers/leaf_ul.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="plant-layer-ul pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                />
-                <img
-                  src="/images/plant_layers/leaf_ll.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="plant-layer-ll pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                />
-                <img
-                  src="/images/plant_layers/leaf_ur.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="plant-layer-ur pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                />
-                <img
-                  src="/images/plant_layers/leaf_lr.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="plant-layer-lr pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
+                  src="/images/atlas_hero_plant.png"
+                  alt="Glycine max soybean plant — hover over flowers, leaves, pods, or roots to explore literature"
+                  className="pointer-events-none h-full w-full object-contain object-bottom"
                 />
 
+                {/* Invisible organ-level interactive regions — pure botanical art at rest, soft glow highlight on hover */}
                 {PLANT_HOTSPOTS.map((spot) => {
                   const isActive = activeHotspot === spot.id;
                   return (
@@ -211,12 +189,14 @@ export function AtlasHero({
                       type="button"
                       onMouseEnter={() => setActiveHotspot(spot.id)}
                       onMouseLeave={() => setActiveHotspot(null)}
+                      onFocus={() => setActiveHotspot(spot.id)}
+                      onBlur={() => setActiveHotspot(null)}
                       onClick={() => onSearch(spot.query)}
-                      aria-label={`Explore ${spot.label}`}
-                      className={`atlas-hotspot pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 border-white shadow-md ${spot.pos} ${
+                      aria-label={`Explore ${spot.label} literature: ${spot.detail}`}
+                      className={`pointer-events-auto absolute cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D4F] ${spot.region} ${
                         isActive
-                          ? 'h-5 w-5 bg-[#17452B] ring-4 ring-[#2E7D4F]/35'
-                          : 'h-3.5 w-3.5 bg-[#2E7D4F]/90'
+                          ? 'bg-[#2E7D4F]/14 ring-1 ring-[#2E7D4F]/45 shadow-[0_0_28px_rgba(46,125,79,0.28)] dark:bg-[#6fd197]/15 dark:ring-[#6fd197]/50'
+                          : 'bg-transparent ring-0'
                       }`}
                     />
                   );
@@ -225,21 +205,27 @@ export function AtlasHero({
             </div>
 
             {activeSpotObj && (
-              <div className="absolute bottom-3 left-1/2 z-40 w-64 -translate-x-1/2 rounded-xl border border-[#b6c8b2] bg-white/95 px-3.5 py-2 text-center shadow-lg dark:border-[#2e5a40] dark:bg-[#13291d]/95">
-                <p className="text-xs font-bold text-[#17452B] dark:text-[#7ed4a0]">
-                  {activeSpotObj.label} — Click to Explore →
+              <div className="pointer-events-none absolute bottom-10 left-4 z-40 w-64 rounded-xl border border-[#b6c8b2] bg-[#FAF9F3]/95 px-3.5 py-2.5 text-left shadow-lg backdrop-blur-xs transition-all dark:border-[#2e5a40] dark:bg-[#13291d]/95">
+                <p className="font-serif-heading text-[15px] font-bold leading-tight text-[#17452B] dark:text-[#7ed4a0]">
+                  {activeSpotObj.label}
+                  <span className="ml-1.5 font-sans text-[11px] font-semibold">→</span>
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#3e5647] dark:text-[#bdd3c4]">
+                <p className="mt-0.5 text-[11px] leading-snug text-[#3e5647] dark:text-[#bdd3c4]">
                   {activeSpotObj.detail}
                 </p>
               </div>
             )}
 
-            <p className="font-serif-heading pointer-events-none absolute left-0 bottom-12 hidden text-left text-sm italic leading-snug text-[#274c34]/85 xl:block dark:text-[#9dd2b0]">
-              From genes
-              <br />
-              to greener fields
-            </p>
+            {!activeSpotObj && (
+              <p className="font-serif-heading pointer-events-none absolute -left-4 bottom-12 hidden text-left text-[15px] italic leading-snug text-[#274c34]/85 xl:block dark:text-[#9dd2b0]">
+                From genes
+                <br />
+                to greener fields
+                <span className="mt-1.5 block font-sans text-[10px] font-medium not-italic tracking-wide text-[#5a7361] dark:text-[#89ab95]">
+                  Hover plant to explore
+                </span>
+              </p>
+            )}
           </div>
         </div>
 
